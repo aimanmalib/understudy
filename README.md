@@ -170,6 +170,8 @@ docs/         decisions/, MEASURED.md, media/
 - **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) did the work during the event: it fitted the idea
   to the Haunted world from the brief released at kickoff, and wrote the code, the tests, the page copy, the Malay
   and Hindi translations, the drawings (as SVG code) and this README, in small commits.
+- **ElevenLabs** (a voice clone of the author, made by the author) reads the narration of the optional 60-second
+  screen recording. The recording itself is the live site in a real browser.
 - No AI runs on the live site. Every line the understudy says comes from files in `content/`.
 
 ## Credits

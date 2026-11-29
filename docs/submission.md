@@ -51,8 +51,10 @@ font subsets.
 - Claude Code (Anthropic's coding agent, model Claude Opus 5.5): during the event, fitted the idea to the Haunted
   brief and wrote the code, tests, page copy, the Malay and Hindi translations and the SVG drawings, in small
   commits.
+- ElevenLabs: the narration of the 60-second screen recording is my own cloned voice (AI). The recording itself is
+  the live site in a real browser.
 - No AI runs on the live site; everything the understudy says comes from files in the repository.
 
 ## Screen recording (optional, 60 seconds)
 
-See `docs/media/` once recorded.
+58 seconds, the live site in a real browser, narrated in my cloned voice (labelled as AI above).
