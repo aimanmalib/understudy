@@ -192,11 +192,9 @@ export function startStage({ i18n, memory, sound, data }) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
       $('announcer').textContent = fresh.map(lineText).join(' ');
-      // Side-by-side layout: keep the newest line in view so the payoff never lands below the fold.
-      const last = list.lastElementChild;
-      if (last && wide() && last.getBoundingClientRect().bottom > innerHeight) {
-        last.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      }
+      // Side by side, the prompt book scrolls on its own: follow the newest line (the controls sit just below it).
+      const book = list.closest('.book__page');
+      if (book && wide()) book.scrollTo({ top: book.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
   }
 

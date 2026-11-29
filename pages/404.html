@@ -189,6 +189,10 @@
   <section class="book" aria-labelledby="book-title">
     <div class="book__page">
       <h2 class="book__title" id="book-title" data-i18n="stage.promptbook">{{t:stage.promptbook}}</h2>
+      <ol class="script" id="script">
+        <li class="line line--act" data-i18n="script.act">{{t:script.act}}</li>
+        <li class="line line--dir" data-i18n="script.dark">{{t:script.dark}}</li>
+      </ol>
       <div class="book__actions needs-js" id="actions">
         <button type="button" class="btn btn--knock" id="knock"><span class="knocks" aria-hidden="true"><i></i><i></i><i></i></span><span id="knock-label">{{t:stage.knock}}</span></button>
         <button type="button" class="btn btn--quiet" id="pull" hidden>{{t:stage.pull}}</button>
@@ -206,10 +210,6 @@
         <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
         <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>
       </form>
-      <ol class="script" id="script">
-        <li class="line line--act" data-i18n="script.act">{{t:script.act}}</li>
-        <li class="line line--dir" data-i18n="script.dark">{{t:script.dark}}</li>
-      </ol>
       <div class="curtain-call" id="curtain-call" hidden>
         <h3 class="curtain-call__title" data-i18n="stage.curtainCall">{{t:stage.curtainCall}}</h3>
         <ol class="curtain-call__list" id="curtain-call-list"></ol>

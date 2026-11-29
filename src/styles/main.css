@@ -258,10 +258,12 @@ img, svg { max-width: 100%; }
 .book__page {
   background: var(--paper); color: var(--ink); border-radius: 6px 10px 10px 6px; padding: 22px 22px 18px 34px;
   position: relative; box-shadow: 0 24px 50px -28px #000;
-  background-image: repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px);
-  background-position: 0 14px;
+  /* ruled paper and the red margin line, drawn as backgrounds so they scroll with the text */
+  background-image: linear-gradient(90deg, transparent 20px, #d99a95 20px 21.5px, transparent 21.5px),
+    repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px);
+  background-position: 0 0, 0 14px;
+  background-attachment: local;
 }
-.book__page::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1.5px; background: #d99a95; }
 .book__title { margin: 0 0 10px; font: 700 .78rem/1.2 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--cue); }
 .script { list-style: none; margin: 0 0 14px; padding: 0; font: 0.98rem/1.6 var(--mono); }
 .line { margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -375,6 +377,13 @@ img, svg { max-width: 100%; }
 .foot__forget { margin: 4px 0; }
 .foot__done { margin-left: 8px; color: var(--bone); }
 
+/* ---------- Side by side: the prompt book is as tall as the stage and scrolls on its own, so the stage never moves ---------- */
+@media (min-width: 901px) {
+  .theatre { align-items: stretch; }
+  .book { position: relative; min-height: 320px; }
+  .book__page { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+
 /* ---------- Large screens: give the stage the room ---------- */
 @media (min-width: 1400px) {
   .strip__inner, .theatre, .foot__inner { max-width: 1600px; }
@@ -399,8 +408,9 @@ img, svg { max-width: 100%; }
   .theatre { padding-top: 14px; gap: 16px; }
   .exit { padding: 9px 13px; }
   .exit-sign { top: 8px; right: 8px; min-width: 56px; padding: 5px 9px 6px; }
-  .book__page { padding: 18px 14px 14px 28px; }
-  .book__page::before { left: 15px; }
+  .book__page { padding: 18px 14px 14px 28px;
+    background-image: linear-gradient(90deg, transparent 15px, #d99a95 15px 16.5px, transparent 16.5px),
+      repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px); }
   .roles li, .cast li { grid-template-columns: minmax(0, 1fr); }
   .try__slash { display: none; }
   .top__nav { margin-left: 0; }
