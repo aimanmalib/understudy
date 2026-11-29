@@ -118,7 +118,7 @@ files. Numbers below.
 - [x] **The guestbook of the lost.** The call board in the prompt book: notes pinned by the last people who got
       lost here, and a way to leave one for the next. A note is made of phrases only ("Try the exit.", "Praise the
       ghost light!"), so nothing pinned can be unkind, and it reads in the reader's own language: pinned in Malay,
-      read in Hindi. Your own lost addresses come back in the curtain call. See
+      read in Hindi. The home page shows the latest three. Your own lost addresses come back in the curtain call. See
       [`docs/decisions/0004-the-call-board.md`](docs/decisions/0004-the-call-board.md).
 
 ## 404 routing setup
