@@ -1,0 +1,190 @@
+// Reads a missing address and says, in plain words, what most likely went wrong with it.
+// Pure function: data comes in (content/*.json), a verdict comes out. The rules run in a fixed order; the first that fits wins.
+
+import { TRAILING_JUNK, slugWords, fold } from './text.js';
+import { nearest, describeEdit } from './match.js';
+
+const SELF_404 = new Set(['404', '404.html', '404.htm', '404.php', '404.aspx', 'error-404', 'error404', '404-page', 'page-404', 'not-found.html']);
+const LITERAL = new Set([
+  'this-does-not-exist', 'this-page-does-not-exist', 'this-page-doesnt-exist', 'does-not-exist', 'doesnt-exist', 'does-not-exists',
+  'nonexistent', 'non-existent', 'not-found', 'notfound', 'page-not-found', 'missing', 'missing-page', 'nothing', 'nothing-here',
+  'nowhere', 'lost', 'i-am-lost', 'im-lost', 'get-lost', 'broken', 'broken-link', 'dead-link', 'void', 'fake', 'fake-page', 'gone',
+]);
+const JS_VALUES = new Set(['undefined', 'null', 'nan', '[object object]', 'object-object', 'nil', 'none']);
+const TEST_WORDS = new Set([
+  'test', 'testing', 'test123', 'tests', 'foo', 'bar', 'baz', 'foobar', 'hello', 'hello-world', 'helloworld', 'hi', 'hey', 'abc', 'xyz',
+  'sample', 'example', 'demo', 'temp', 'tmp', 'blah', 'whatever', 'random', 'anything', 'something', 'idk', 'lol',
+]);
+const EXTENSIONS = {
+  php: 'PHP', php5: 'PHP', phtml: 'PHP', asp: 'ASP', aspx: 'ASP.NET', jsp: 'Java server pages', do: 'Java Struts', action: 'Java Struts',
+  cgi: 'CGI scripts', pl: 'Perl', py: 'Python files', rb: 'Ruby files', htm: 'old-style .htm pages', html: '.html pages',
+  shtml: 'server-side includes', cfm: 'ColdFusion', json: 'JSON files', xml: 'XML files', txt: 'text files', md: 'Markdown files',
+};
+const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedc', 'poiuytrewq', 'lkjhgfdsa', 'mnbvcxz'];
+const MAX_SANE_LENGTH = 80;
+
+/** Build the lookup tables once per data set. */
+export function prepare(data) {
+  const routes = data.routes.map((r, i) => ({ ...r, slug: r.path.replace(/^\//, ''), rank: i }));
+  const routeBySlug = new Map(routes.map((r) => [r.slug, r]));
+  const synonymOf = new Map();
+  const candidates = [];
+  for (const r of routes) if (r.slug) candidates.push({ word: r.slug, path: r.path, rank: r.rank });
+  for (const [path, words] of Object.entries(data.synonyms)) {
+    if (!path.startsWith('/')) continue;
+    const rank = routes.find((r) => r.path === path)?.rank ?? 99;
+    for (const w of words) {
+      if (!synonymOf.has(w)) synonymOf.set(w, path);
+      if (w.length >= 4) candidates.push({ word: w, path, rank: rank + 0.5 });
+    }
+  }
+  return {
+    routes,
+    routeBySlug,
+    synonymOf,
+    candidates,
+    bots: data.bots,
+    absent: new Set(data.absent),
+    blocked: new Set(data.blocked),
+    longestRoute: Math.max(...routes.map((r) => r.path.length)),
+  };
+}
+
+/** A run along a keyboard row, or one key held down: a hand on the keyboard rather than a word. */
+function isKeyboardRun(word) {
+  const w = word.toLowerCase();
+  if (!/^[a-z0-9]{4,}$/.test(w)) return false;
+  return KEYBOARD_ROWS.some((row) => row.includes(w.slice(0, 4))) || /(.)\1{3,}/.test(w);
+}
+
+/** Almost no vowels in a long word: probably not a word at all. Checked after typos, so "srch" can still be a typo. */
+function isConsonantSoup(word) {
+  const w = word.toLowerCase();
+  if (!/^[a-z]{6,}$/.test(w)) return false;
+  const vowels = (w.match(/[aeiouy]/g) || []).length;
+  return vowels / w.length < 0.12;
+}
+
+function botProbe(lowerPath, segments, bots) {
+  for (const probe of bots) {
+    const m = probe.match.toLowerCase();
+    if (m.includes('/') ? lowerPath.includes(m) : segments.some((s) => s === m || s.startsWith(`${m}.`) || s.startsWith(`${m}-`) || (m.startsWith('.') && s.endsWith(m)))) {
+      return probe;
+    }
+  }
+  return null;
+}
+
+function containsBlocked(segments, blocked) {
+  return segments.some((seg) => slugWords(seg).some((w) => blocked.has(fold(w))));
+}
+
+/**
+ * @param {string} rawPath location.pathname as the browser sent it (still percent-encoded)
+ * @param {ReturnType<typeof prepare>} ctx
+ * @returns {{kind: string, info: object, best: string|null, exits: string[], path: string, segments: string[], blocked: boolean}}
+ */
+export function diagnose(rawPath, ctx) {
+  const raw = String(rawPath || '/');
+  let path;
+  try {
+    path = decodeURIComponent(raw);
+  } catch {
+    return verdict('encoding', {}, null, raw, [], false, ctx);
+  }
+  const lowerFull = path.toLowerCase();
+  const rawSegments = path.split('/').filter(Boolean);
+  const segments = rawSegments.map((s) => s.toLowerCase());
+  const blocked = containsBlocked(segments, ctx.blocked);
+  const first = segments[0] || '';
+  const done = (kind, info = {}, best = null) => verdict(kind, info, best, path, rawSegments, blocked, ctx);
+
+  if (segments.length === 1 && SELF_404.has(first)) return done('self404');
+  if (segments.length === 1 && LITERAL.has(first)) return done('literal', { seg: rawSegments[0] });
+  if (segments.length === 1 && JS_VALUES.has(first)) return done('jsValue', { seg: rawSegments[0] });
+  if (segments.length === 1 && TEST_WORDS.has(first)) return done('testWord', { seg: rawSegments[0] });
+
+  const probe = botProbe(lowerFull, segments, ctx.bots);
+  if (probe) return done('bot', { seg: rawSegments.join('/'), thing: probe.thing });
+
+  if (/[^\x20-\x7e]/.test(path)) {
+    const emoji = /\p{Extended_Pictographic}/u.test(path);
+    return done(emoji ? 'emoji' : 'nonAscii', { seg: rawSegments.join('/') });
+  }
+  if (path.length > MAX_SANE_LENGTH) return done('tooLong', { n: path.length, longest: ctx.longestRoute });
+
+  // Strip what rides along from chat messages; if a real page is left underneath, that was the whole problem.
+  let work = lowerFull;
+  const junk = [];
+  while (work.length > 1 && TRAILING_JUNK.includes(work[work.length - 1])) {
+    junk.unshift(work[work.length - 1]);
+    work = work.slice(0, -1);
+  }
+  if (junk.length && ctx.routeBySlug.has(work.replace(/^\//, '').replace(/\/$/, ''))) {
+    return done('trailingJunk', { ch: junk.join('') }, work.replace(/\/$/, '') || '/');
+  }
+
+  if (/\/\/+/.test(work)) {
+    const collapsed = work.replace(/\/\/+/g, '/');
+    const slug = collapsed.replace(/^\//, '').replace(/\/$/, '');
+    if (ctx.routeBySlug.has(slug)) return done('doubleSlash', {}, ctx.routeBySlug.get(slug).path);
+    work = collapsed;
+  }
+  work = work.replace(/\/$/, '');
+
+  const extMatch = work.match(/^(.*?)\.([a-z0-9]{2,6})$/);
+  if (extMatch && EXTENSIONS[extMatch[2]] && !extMatch[1].includes('.')) {
+    const base = extMatch[1].replace(/^\//, '');
+    const target = ctx.routeBySlug.get(base)?.path ?? ctx.synonymOf.get(base);
+    if (target) return done('extension', { ext: extMatch[2] }, target);
+    if (extMatch[2] !== 'html' && extMatch[2] !== 'htm') return done('extensionUnknown', { ext: extMatch[2], tech: EXTENSIONS[extMatch[2]] }, null);
+    work = extMatch[1];
+  }
+
+  const parts = work.split('/').filter(Boolean);
+  const head = parts[0] || '';
+  const typedHead = rawSegments[0] || '';
+
+  if (parts.length === 1 && typedHead !== head && ctx.routeBySlug.has(head)) {
+    return done('case', { seg: typedHead, lower: head }, ctx.routeBySlug.get(head).path);
+  }
+
+  if (parts.length > 1) {
+    const real = ctx.routeBySlug.get(head);
+    if (real) return done('deepPath', { prefix: real.path, rest: `/${rawSegments.slice(1).join('/')}` }, real.path);
+    const alias = ctx.synonymOf.get(head);
+    if (alias) return done('deepSynonym', { head: `/${typedHead}` }, alias);
+  }
+
+  const seg = head;
+  const plural = seg.endsWith('s') && !seg.endsWith('ss') ? seg.slice(0, -1) : `${seg}s`;
+  if (ctx.routeBySlug.has(plural)) return done('plural', { seg: typedHead }, ctx.routeBySlug.get(plural).path);
+
+  if (ctx.absent.has(seg)) return done('absent', { seg: typedHead }, '/');
+  if (ctx.synonymOf.has(seg)) return done('synonym', { seg: typedHead }, ctx.synonymOf.get(seg));
+
+  if (/^\d+$/.test(seg)) return done('numbers', { seg: typedHead });
+  if (isKeyboardRun(seg)) return done('mash', { seg: typedHead });
+
+  const near = nearest(seg, ctx.candidates);
+  if (near) {
+    const edit = describeEdit(seg, near.word);
+    return done('typo', { seg: typedHead, target: near.word, edit: edit.kind, char: edit.char ?? '', want: edit.want ?? '', chars: edit.chars ?? '' }, near.path);
+  }
+
+  const words = slugWords(seg).map((w) => w.toLowerCase());
+  const absentWord = words.find((w) => ctx.absent.has(w));
+  if (absentWord) return done('absent', { seg: absentWord }, '/');
+  const synWord = words.find((w) => ctx.synonymOf.has(w));
+  if (synWord) return done('synonymWord', { seg: typedHead, word: synWord }, ctx.synonymOf.get(synWord));
+
+  if (isConsonantSoup(seg)) return done('mash', { seg: typedHead });
+  if (parts.length > 1) return done('deepUnknown', { seg: typedHead, depth: parts.length });
+  return done('unknown', { seg: typedHead || path });
+}
+
+function verdict(kind, info, best, path, segments, blocked, ctx) {
+  const exits = [];
+  for (const p of [best, '/', '/search']) if (p && !exits.includes(p)) exits.push(p);
+  return { kind, info, best, exits, path, segments, blocked, longestRoute: ctx.longestRoute };
+}

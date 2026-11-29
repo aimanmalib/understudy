@@ -1,0 +1,8 @@
+{
+  "_note": "Words the understudy will not wear on a costume. A match skips the costume and the page shows the plain 404 instead. Matching is on whole words of the address, lowercase, after removing digits used as letters (0→o, 1→i, 3→e, 4→a, 5→s, 7→t, @→a, $→s). The list is short on purpose: the costume only ever shows words the visitor typed, so this only stops the page from repeating abuse back in big letters.",
+  "words": [
+    "fuck", "fucking", "fucker", "motherfucker", "shit", "bullshit", "bitch", "bastard", "cunt", "dick", "cock", "pussy", "asshole", "arsehole", "wanker", "twat", "slut", "whore", "porn", "porno", "xxx", "sex", "nude", "nudes", "rape", "rapist", "nazi", "hitler", "kkk", "nigger", "nigga", "faggot", "fag", "retard", "retarded", "spastic", "tranny", "chink", "paki", "kike", "spic", "gook", "wetback", "coon",
+    "babi", "bodoh", "pukimak", "puki", "pantat", "kontol", "lancau", "sial", "celaka", "keling", "mampus", "anjing",
+    "chutiya", "chutiye", "madarchod", "behenchod", "bhenchod", "bhosdike", "bhosdi", "gandu", "randi", "harami", "kutta", "kutti", "lund", "lauda", "lawda", "chod"
+  ]
+}

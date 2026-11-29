@@ -1,0 +1,11 @@
+{
+  "_note": "The real pages of the theatre. Every other address is a 404. server.js, the build and the matcher read this file; deploy/nginx.conf lists the same paths (a unit test keeps them in step).",
+  "routes": [
+    { "path": "/", "file": "index.html", "key": "playbill" },
+    { "path": "/shows", "file": "shows.html", "key": "shows" },
+    { "path": "/tickets", "file": "tickets.html", "key": "tickets" },
+    { "path": "/cast", "file": "cast.html", "key": "cast" },
+    { "path": "/notes", "file": "notes.html", "key": "notes" },
+    { "path": "/search", "file": "search.html", "key": "search" }
+  ]
+}
