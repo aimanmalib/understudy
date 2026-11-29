@@ -44,7 +44,7 @@ function fitOnBoard(el, max) {
   }
 }
 
-export function startStage({ i18n, memory, sound, data }) {
+export function startStage({ i18n, memory, sound, data, site }) {
   const ctx = prepare(data);
   const offline = globalThis.navigator?.onLine === false;
   const verdict = diagnose(location.pathname, ctx);
@@ -75,6 +75,13 @@ export function startStage({ i18n, memory, sound, data }) {
   function renderStrip() {
     const shown = clip(verdict.path || location.pathname, 90);
     $('asked-path').textContent = shown;
+    // Followed a link from another site? Then the link is out of date, not the visitor: say where it was.
+    let from = '';
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.origin !== location.origin && /^https?:$/.test(ref.protocol)) from = t('strip.fromLink', { host: clip(ref.hostname, 40) });
+    } catch { from = ''; }
+    $('asked-from').textContent = from ? ` ${from}` : '';
     $('why').textContent = whyText();
     const exitBest = $('exit-best');
     if (verdict.best && verdict.best !== '/') {
@@ -114,6 +121,7 @@ export function startStage({ i18n, memory, sound, data }) {
     const s = SECRET_ROLE_TYPES.filter((r) => seen.includes(r)).length;
     $('repertoire-text').textContent = `${t('stage.repertoire', { n, total: all.length })} (${t('stage.repertoireSecret', { s, secret: SECRET_ROLE_TYPES.length })}).`;
     $('repertoire-link').textContent = t('stage.repertoireLink');
+    $('lost-again').textContent = t('stage.lostAgain');
     $('repertoire').hidden = false;
   }
 
@@ -143,6 +151,7 @@ export function startStage({ i18n, memory, sound, data }) {
       if (e === 'restored') lines.push(['dir', t('script.restored')]);
       if (e === 'lights') lines.push(['dir', t('script.lightsOut')], ['say', who, t('script.lightsLine')]);
       if (e === 'house') lines.push(['dir', t('script.houseUp')], ['say', who, t('script.houseLine')]);
+      if (e === 'returned') lines.push(['dir', t('script.returnedDir')], ['say', who, t('script.returnedLine')]);
     }
     return lines;
   }
@@ -445,6 +454,19 @@ export function startStage({ i18n, memory, sound, data }) {
     else window.addEventListener('load', later, { once: true });
   }
   window.addEventListener('pagehide', () => sound.quiet());
+  // Leave the tab and come back after the show: the understudy is caught rehearsing someone else's page. Once.
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 2500 && state.revealed >= model().length) remember('returned');
+  });
+  // "Get lost again": another missing address, another costume.
+  $('lost-again').addEventListener('click', (e) => {
+    const words = (site?.getLostWords || []).filter((w) => `/${w}` !== location.pathname);
+    if (!words.length) return;
+    e.preventDefault();
+    location.href = `/${words[Math.floor(Math.random() * words.length)]}`;
+  });
   const alive = () => stage.classList.add('is-alive');
   if (document.readyState === 'complete') setTimeout(alive, 1500);
   else window.addEventListener('load', () => setTimeout(alive, 1500), { once: true });

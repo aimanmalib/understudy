@@ -36,7 +36,8 @@
     "search": "Search",
     "soundOn": "Sound: on",
     "soundOff": "Sound: off",
-    "language": "Language"
+    "language": "Language",
+    "fromLink": "via a link on {host}. That link is out of date, not you."
   },
   "why": {
     "encoding": "The address has a broken “%” code in it, so it can't be read as the name of a page.",
@@ -125,7 +126,8 @@
     "cast3a": "You",
     "cast3b": "the audience",
     "psst": "Psst. {path}? I know that one. Knock three times and I'll do it for you.",
-    "psstAny": "Psst. I know every page that isn't here. Knock three times."
+    "psstAny": "Psst. I know every page that isn't here. Knock three times.",
+    "lostAgain": "Get lost again"
   },
   "script": {
     "act": "THE LAST TRANSMISSION. ACT I, SCENE 404.",
@@ -155,7 +157,9 @@
     "visit5Say": "You've been lost here {n} times tonight. Curtain call: the pages you lost are back on stage.",
     "secret": "(A secret role. It isn't on the programme.)",
     "houseUp": "(The house lights come up. Every seat in the auditorium is empty, except one.)",
-    "houseLine": "Oh. The lead came after all. They're watching from row Z."
+    "houseLine": "Oh. The lead came after all. They're watching from row Z.",
+    "returnedDir": "(The understudy jumps, and hides something behind its back.)",
+    "returnedLine": "Oh! You came back. I was rehearsing someone else's page."
   },
   "costumes": {
     "pricing": "pricing page",
@@ -354,7 +358,8 @@
   "footer": {
     "built": "Built during the 404 Hackathon by haX.baby, 29–30 November 2026.",
     "source": "Source code",
-    "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy. Not the Scottish one."
+    "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy, or a status code. Not the Scottish one.",
+    "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code. Or a famous tragedy.)"
   },
   "a11y": {
     "skipToContent": "Skip to content"

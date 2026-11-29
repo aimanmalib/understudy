@@ -36,7 +36,8 @@
     "search": "Cari",
     "soundOn": "Bunyi: hidup",
     "soundOff": "Bunyi: mati",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "fromLink": "melalui pautan di {host}. Pautan itu yang lapuk, bukan awak."
   },
   "why": {
     "encoding": "Alamat ini ada kod “%” yang rosak, jadi ia tak boleh dibaca sebagai nama halaman.",
@@ -125,7 +126,8 @@
     "cast3a": "Awak",
     "cast3b": "penonton",
     "psst": "Psst. {path}? Saya tahu yang itu. Ketuk tiga kali, saya lakonkan untuk awak.",
-    "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali."
+    "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali.",
+    "lostAgain": "Sesat lagi"
   },
   "script": {
     "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",
@@ -155,7 +157,9 @@
     "visit5Say": "Awak dah sesat di sini {n} kali malam ini. Tunduk hormat: halaman yang awak hilangkan kembali ke pentas.",
     "secret": "(Watak rahsia. Ia tiada dalam program.)",
     "houseUp": "(Lampu panggung menyala. Setiap kerusi penonton kosong, kecuali satu.)",
-    "houseLine": "Oh. Pelakon utama datang juga rupanya. Dia menonton dari baris Z."
+    "houseLine": "Oh. Pelakon utama datang juga rupanya. Dia menonton dari baris Z.",
+    "returnedDir": "(Pelakon ganti terkejut, dan menyorok sesuatu di belakangnya.)",
+    "returnedLine": "Oh! Awak datang balik. Saya tengah berlatih halaman orang lain."
   },
   "costumes": {
     "pricing": "halaman harga",
@@ -354,7 +358,8 @@
   "footer": {
     "built": "Dibina semasa 404 Hackathon oleh haX.baby, 29–30 November 2026.",
     "source": "Kod sumber",
-    "consoleNote": "Nota pengurus pentas: beberapa watak tiada dalam program. Cuba satu tragedi terkenal. Bukan yang dari Scotland."
+    "consoleNote": "Nota pengurus pentas: ada watak yang tiada dalam aturcara. Cuba tragedi terkenal, atau kod status. Bukan yang dari Scotland.",
+    "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status. Atau tragedi terkenal.)"
   },
   "a11y": {
     "skipToContent": "Langkau ke kandungan"

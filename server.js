@@ -61,7 +61,7 @@ async function isFile(p) {
 const server = createServer(async (req, res) => {
   const method = req.method || 'GET';
   const rawPath = (req.url || '/').split('?')[0];
-  const notFound = () => send(res, method, 404, path.join(dist, '404.html'), rawPath);
+  const notFound = () => send(res, method, 404, path.join(dist, '404.html'), rawPath, { 'X-Understudy': 'on stage tonight, playing the page you asked for' });
   try {
     if (method !== 'GET' && method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Length': 0, ...SECURITY });

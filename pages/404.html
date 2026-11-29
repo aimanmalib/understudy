@@ -5,7 +5,7 @@
       <p class="strip__code" aria-hidden="true">404</p>
       <div class="strip__text">
         <h1 class="strip__title" data-i18n="strip.title">{{t:strip.title}}</h1>
-        <p class="strip__asked needs-js" id="asked"><span data-i18n="strip.asked">{{t:strip.asked}}</span> <code class="strip__path" id="asked-path"></code></p>
+        <p class="strip__asked needs-js" id="asked"><span data-i18n="strip.asked">{{t:strip.asked}}</span> <code class="strip__path" id="asked-path"></code><span id="asked-from"></span></p>
         <p class="strip__why" id="why">{{t:strip.generic}}</p>
       </div>
     </div>
@@ -225,7 +225,7 @@
         <label class="fader"><span class="fader__name" data-i18n="stage.faderSpot">{{t:stage.faderSpot}}</span><input type="range" id="fader-spot" min="0" max="100" step="5" value="60"></label>
         <label class="fader"><span class="fader__name" data-i18n="stage.faderGhost">{{t:stage.faderGhost}}</span><input type="range" id="fader-ghost" min="0" max="100" step="5" value="100"></label>
       </fieldset>
-      <p class="repertoire" id="repertoire" hidden><span id="repertoire-text"></span> <a href="/shows" id="repertoire-link">{{t:stage.repertoireLink}}</a></p>
+      <p class="repertoire" id="repertoire" hidden><span id="repertoire-text"></span> <a href="/shows" id="repertoire-link">{{t:stage.repertoireLink}}</a> · <a href="/the-velvet-ledger" id="lost-again">{{t:stage.lostAgain}}</a></p>
       <form class="marker" id="marker" action="/search" method="get" role="search" hidden>
         <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
         <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>

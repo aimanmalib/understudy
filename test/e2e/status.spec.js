@@ -58,6 +58,7 @@ test.describe('status codes', () => {
     expect(h['referrer-policy']).toBe('no-referrer');
     expect(h['cache-control']).toBe('no-cache');
     expect(h['set-cookie']).toBeUndefined();
+    expect(h['x-understudy']).toContain('on stage tonight');
   });
 });
 

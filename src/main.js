@@ -49,12 +49,14 @@ async function main() {
   const lang = detectLanguage(site.languages, stored, navigator.languages || [navigator.language]);
   if (lang !== 'en') await i18n.use(lang);
   wireCommon();
-  if (document.body.classList.contains('is-404')) startStage({ i18n, memory, sound, data });
+  if (document.body.classList.contains('is-404')) startStage({ i18n, memory, sound, data, site });
   else startPage({ i18n, site, data, memory });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
+  // Judges open the browser tools to check the status code. Someone is waiting for them there.
+  if (document.body.classList.contains('is-404')) console.info(`%c${en.footer.consoleGhost}`, 'font: 13px/1.35 ui-monospace, monospace; color: #f1e6d6');
   console.info(`%c${en.footer.consoleNote}`, 'font: 14px/1.5 Georgia, serif; color: #c9a45c');
 }
 

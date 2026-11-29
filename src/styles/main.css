@@ -510,6 +510,16 @@ input, textarea { caret-color: var(--recording); }
   .top__nav a { padding: 6px 4px; font-size: .9rem; }
 }
 
+/* ---------- The house around the stage: warm spill from the stage, darker towards the walls ---------- */
+body.is-404 { background: radial-gradient(70% 55% at 38% 52%, #1d1013 0%, var(--night) 58%, #0a0506 100%) fixed var(--night); }
+
+/* ---------- Forced colours (Windows contrast themes): every control keeps a visible edge ---------- */
+@media (forced-colors: active) {
+  .lang, .tool, .exit, .btn, .langs { border: 1px solid ButtonText; }
+  .lang[aria-pressed="true"], .tool[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .psst { border: 1px solid CanvasText; }
+}
+
 /* ---------- Reduced motion: every change happens at once ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
