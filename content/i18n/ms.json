@@ -116,7 +116,9 @@
     "visit4": "(Pelakon ganti menghulurkan sebatang pen penanda.) Awak dah lebih kenal pentas ini daripada saya. Awak tulis babaknya.",
     "visit5": "(Lampu panggung menyala separuh.) Awak dah sesat di sini {n} kali malam ini. Tunduk hormat.",
     "offline": "(Rangkaian terlepas isyaratnya. Pelakon ganti meneruskan dari ingatan.)",
-    "restored": "(Pelakon ganti mengutip semula kadbod itu, menepuk habuknya, dan meneruskan lakonan.)"
+    "restored": "(Pelakon ganti mengutip semula kadbod itu, menepuk habuknya, dan meneruskan lakonan.)",
+    "lightsOut": "(Seseorang memadam lampu hantu. Dalam gelap, terdengar satu suara kecil.)",
+    "lightsLine": "Tolonglah jangan. Itu saja lampu yang kami ada. (Lampu menyala semula.)"
   },
   "costumes": {
     "pricing": "halaman harga",
@@ -243,7 +245,7 @@
     "aiTitle": "Bantuan AI",
     "ai": "Claude (Anthropic) membantu menulis pelan sebelum acara bermula. Semasa acara, Claude Code (ejen pengekodan Anthropic, model Claude Opus 5.5) menulis kod, ujian, teks halaman dan terjemahan Bahasa Melayu dan Hindi, mengikut pelan itu. Aiman Malib memilih idea dan dunia teater berhantu. Tiada AI berjalan di laman hidup: setiap ayat pelakon ganti datang daripada fail dalam repositori awam.",
     "creditsTitle": "Sumber terbuka",
-    "credits": "Dihidangkan oleh nginx. Dibina dengan esbuild. Diuji dengan Playwright dan axe-core. Semua yang anda lihat di pentas dilukis dengan kod: tiada imej, fon atau bunyi dimuat turun."
+    "credits": "Dihidangkan oleh nginx. Dibina dengan esbuild. Diuji dengan Playwright dan axe-core. Tulisan pada kadbod ialah fon Permanent Marker oleh Font Diner (Lesen Apache 2.0). Selebihnya di pentas dilukis dengan kod: tiada fail imej atau bunyi dimuat turun."
   },
   "notesPage": {
     "title": "Nota pengarah",

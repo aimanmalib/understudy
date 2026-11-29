@@ -116,7 +116,9 @@
     "visit4": "(The understudy hands you a marker.) You know this stage better than I do by now. You write the scene.",
     "visit5": "(The house lights come up halfway.) You've been lost here {n} times tonight. Curtain call.",
     "offline": "(The network missed its cue. The understudy carries on from memory.)",
-    "restored": "(The understudy picks the cardboard back up, brushes it off, and carries on.)"
+    "restored": "(The understudy picks the cardboard back up, brushes it off, and carries on.)",
+    "lightsOut": "(Someone switches off the ghost light. In the dark, a small voice.)",
+    "lightsLine": "Please don't. It's the only light we have. (The light comes back on.)"
   },
   "costumes": {
     "pricing": "pricing page",
@@ -243,7 +245,7 @@
     "aiTitle": "AI assistance",
     "ai": "Claude (Anthropic) helped write the plan before kickoff. During the event, Claude Code (Anthropic's coding agent, model Claude Opus 5.5) wrote the code, the tests, the page copy and the Malay and Hindi translations, following that plan. Aiman Malib chose the idea and the haunted-theatre world. No AI runs on the live site: every line the understudy says comes from files in the public repository.",
     "creditsTitle": "Open source",
-    "credits": "Served by nginx. Built with esbuild. Tested with Playwright and axe-core. Everything you see on stage is drawn in code: no images, fonts or sounds are downloaded."
+    "credits": "Served by nginx. Built with esbuild. Tested with Playwright and axe-core. The cardboard lettering is Permanent Marker by Font Diner (Apache License 2.0). Everything else on stage is drawn in code: no images or sound files are downloaded."
   },
   "notesPage": {
     "title": "Director's notes",

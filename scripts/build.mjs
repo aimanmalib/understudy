@@ -57,6 +57,8 @@ async function main() {
     target: ['es2020', 'safari15', 'chrome90', 'firefox90'],
     outdir: path.join(dist, 'assets'),
     entryNames: '[name].[hash]',
+    assetNames: 'fonts/[name].[hash]',
+    loader: { '.woff2': 'file' },
     metafile: true,
     legalComments: 'none',
     define: { __I18N_FILES__: JSON.stringify(i18nFiles) },

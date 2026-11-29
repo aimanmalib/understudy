@@ -5,7 +5,7 @@
 import { diagnose, prepare } from './diagnose.js';
 import { pickCostume, costumeLine } from './costume/index.js';
 import { costumeArt, boardPath } from './costume/art.js';
-import { clip } from './text.js';
+import { clip, slugWords } from './text.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
@@ -64,6 +64,8 @@ export function startStage({ i18n, memory, sound, data }) {
       exitBest.hidden = true;
     }
     $('back').hidden = !(history.length > 1);
+    const words = verdict.segments.flatMap((seg) => slugWords(seg)).filter((w) => /^[a-z]{2,}$/i.test(w)).slice(0, 3).join(' ');
+    $('exit-search').href = words && !verdict.blocked && verdict.kind !== 'bot' ? `/search?q=${encodeURIComponent(words)}` : '/search';
     document.title = t('titles.404path', { path: clip(shown, 40) });
     const sign = $('exit-sign');
     sign.href = best;
@@ -99,6 +101,7 @@ export function startStage({ i18n, memory, sound, data }) {
     for (const e of state.events) {
       if (e === 'pulled') lines.push(['dir', t('script.pulled')], ['say', who, t('script.pulledLine')]);
       if (e === 'restored') lines.push(['dir', t('script.restored')]);
+      if (e === 'lights') lines.push(['dir', t('script.lightsOut')], ['say', who, t('script.lightsLine')]);
     }
     return lines;
   }
@@ -228,8 +231,43 @@ export function startStage({ i18n, memory, sound, data }) {
     $('curtain-call').hidden = false;
   }
 
+  // ---- Small life on stage: the ghost's eyes follow the pointer and blink; the ghost light can be switched off.
+  function liven() {
+    const svg = stage.querySelector('svg');
+    const eyes = [...stage.querySelectorAll('.ghost__eye')];
+    if (prefersReducedMotion() || !svg || !eyes.length) return;
+    let frame = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = svg.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * 0.55)) / (r.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.3)) / (r.height / 2)));
+        for (const eye of eyes) eye.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
+      });
+    }, { passive: true });
+    const blink = () => {
+      for (const eye of eyes) eye.setAttribute('ry', '1.5');
+      setTimeout(() => { for (const eye of eyes) eye.setAttribute('ry', '10'); }, 140);
+      setTimeout(blink, 2600 + Math.random() * 4200);
+    };
+    setTimeout(blink, 2000);
+  }
+
+  function lightsOut() {
+    if (stage.classList.contains('is-dark')) return;
+    stage.classList.add('is-dark');
+    sound.play('fall');
+    state.events.push('lights');
+    state.revealed = model().length;
+    renderScript();
+    setTimeout(() => stage.classList.remove('is-dark'), 1800);
+  }
+
   // ---- Wire up.
   dress();
+  liven();
   renderStrip();
   $('tools').hidden = false;
   $('actions').hidden = false;
@@ -253,7 +291,10 @@ export function startStage({ i18n, memory, sound, data }) {
   $('back').addEventListener('click', () => history.back());
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && state.open && !state.pulled) togglePull();
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+    if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key || '').toLowerCase() === 'l') lightsOut();
   });
+  $('ghostlight').addEventListener('click', lightsOut);
   $('sound').addEventListener('click', async () => {
     const on = await sound.setOn(!sound.on);
     $('sound').setAttribute('aria-pressed', String(on));

@@ -1,6 +1,12 @@
 /* The Understudy: a dark theatre with one bulb on. Tokens first; every colour pair below is checked for contrast
    (docs/MEASURED.md). No web fonts, no animated filters (WebKit), transform/opacity animations only. */
 
+@font-face {
+  font-family: "Understudy Marker";
+  src: url("../fonts/permanent-marker-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   --night: #0d0a09;
   --night-2: #151110;
@@ -23,7 +29,7 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --marker-font: "Marker Felt", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --marker-font: "Understudy Marker", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
   --radius: 10px;
   --gutter: clamp(16px, 4vw, 40px);
   color-scheme: dark;
@@ -136,7 +142,7 @@ img, svg { max-width: 100%; }
 .stage-wrap { position: relative; min-width: 0; }
 .stage { margin: 0; border-radius: var(--radius); overflow: hidden; background: #0a0807; box-shadow: 0 30px 60px -30px #000, 0 0 0 1px #2c211a; }
 .stage__svg { display: block; width: 100%; height: auto; }
-.stage .mk { font-family: var(--marker-font); font-weight: 700; }
+.stage .mk { font-family: var(--marker-font); font-weight: 400; }
 .stage .mono { font-family: var(--mono); font-weight: 600; }
 .stage .print { font-family: var(--sans); font-weight: 700; letter-spacing: .12em; }
 .easel__tonight { font: 700 13px var(--sans); letter-spacing: .3em; fill: #8a1426; }
@@ -173,6 +179,9 @@ img, svg { max-width: 100%; }
 .motes circle:nth-child(3n) { animation-duration: 15s; animation-delay: -6s; }
 .is-knocked .stage__svg { animation: thud .32s ease-out; }
 .is-secret .bulb { fill: #fff; }
+.ghostlight { cursor: pointer; }
+.glow, .bulb { transition: opacity .25s; }
+.is-dark .glow, .is-dark .bulb { opacity: .04; animation: none; }
 .ghost-shadow { opacity: 0; transition: opacity 1.2s .8s; }
 .is-open .ghost-shadow { opacity: 1; }
 .is-instant .ghost-shadow { transition: none; }
