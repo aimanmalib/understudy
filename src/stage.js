@@ -265,8 +265,10 @@ export function startStage({ i18n, memory, sound, data }) {
   function showStageControls() {
     $('knock').hidden = true;
     $('knock-hint').hidden = true;
+    $('tonight').hidden = true;
     $('pull').hidden = costume.blocked;
     $('desk').hidden = false;
+    stage.parentElement.classList.add('is-live');
   }
 
   function openCurtain() {

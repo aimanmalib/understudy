@@ -4,7 +4,7 @@
   "meta": {
     "siteName": "The Understudy",
     "tagline": "Bila sesuatu halaman tak muncul, pelakon gantinya naik pentas.",
-    "description": "Halaman 404 teater berhantu. Bila sesuatu halaman tak muncul, pelakon gantinya naik pentas dalam kostum kadbod, menerangkan apa yang salah pada alamat itu, dan menunjukkan jalan keluar."
+    "description": "Halaman 404 teater berhantu untuk The Last Transmission: teater yang menyiarkan dramanya secara langsung sehingga malam ia menjadi gelap. Bila sesuatu halaman tak muncul, pelakon gantinya bersiaran dalam kostum kadbod, menerangkan apa yang salah pada alamat itu, dan menunjukkan jalan keluar."
   },
   "pages": {
     "/": "Utama",
@@ -115,14 +115,21 @@
     "deskTitle": "Meja lampu",
     "faderHouse": "Lampu panggung",
     "faderSpot": "Lampu sorot",
-    "faderGhost": "Lampu hantu"
+    "faderGhost": "Lampu hantu",
+    "castTitle": "Pelakon malam ini",
+    "cast1a": "Pelakon ganti",
+    "cast1b": "halaman yang awak cari",
+    "cast2a": "Lampu hantu",
+    "cast2b": "dirinya sendiri",
+    "cast3a": "Awak",
+    "cast3b": "penonton"
   },
   "script": {
-    "act": "BABAK I, ADEGAN 404.",
-    "dark": "(Panggung gelap. Satu lampu hantu menyala di pentas yang kosong. Lampu ON AIR sudah bertahun-tahun padam.)",
+    "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",
+    "dark": "(Panggung gelap. Satu lampu hantu menyala di pentas yang kosong. Lampu ON AIR padam sejak malam siaran terakhir.)",
     "knock1": "(Satu ketukan bergema di seluruh teater yang kosong.)",
     "knock2": "(Ketukan kedua. Sesuatu bergerak di sebalik tabir.)",
-    "knock3": "(Ketukan ketiga. Tirai naik. Lampu ON AIR berkelip menyala.)",
+    "knock3": "(Ketukan ketiga. Tirai naik. Lampu ON AIR berkelip menyala: teater ini bersiaran semula, secara langsung.)",
     "enter": "(PELAKON GANTI melayang masuk, memakai {costume} daripada kadbod.)",
     "who": "PELAKON GANTI",
     "whisper": "(berhenti berlakon, kepada anda)",

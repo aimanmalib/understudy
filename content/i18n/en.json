@@ -4,7 +4,7 @@
   "meta": {
     "siteName": "The Understudy",
     "tagline": "When a page doesn't show up, its understudy goes on.",
-    "description": "A haunted-theatre 404 page. When a page doesn't show up, its understudy goes on in a cardboard costume, explains what went wrong with the address, and points to the way out."
+    "description": "A haunted-theatre 404 for The Last Transmission: the theatre that broadcast its plays live until the night it went dark. When a page doesn't show up, its understudy goes on air in a cardboard costume, explains what went wrong with the address, and points to the way out."
   },
   "pages": {
     "/": "Home",
@@ -115,14 +115,21 @@
     "deskTitle": "Lighting desk",
     "faderHouse": "House lights",
     "faderSpot": "Spotlight",
-    "faderGhost": "Ghost light"
+    "faderGhost": "Ghost light",
+    "castTitle": "Tonight's cast",
+    "cast1a": "The understudy",
+    "cast1b": "the page you asked for",
+    "cast2a": "The ghost light",
+    "cast2b": "itself",
+    "cast3a": "You",
+    "cast3b": "the audience"
   },
   "script": {
-    "act": "ACT I, SCENE 404.",
-    "dark": "(The house is dark. A single ghost light burns on the empty stage. The ON AIR lamp has been off for years.)",
+    "act": "THE LAST TRANSMISSION. ACT I, SCENE 404.",
+    "dark": "(The house is dark. A single ghost light burns on the empty stage. The ON AIR lamp has been off since the night of the last transmission.)",
     "knock1": "(A knock echoes through the empty theatre.)",
     "knock2": "(A second knock. Something stirs in the wings.)",
-    "knock3": "(The third knock. The curtain rises. The ON AIR lamp flickers on.)",
+    "knock3": "(The third knock. The curtain rises. The ON AIR lamp flickers on: the theatre is broadcasting again, live.)",
     "enter": "(THE UNDERSTUDY glides on, wearing a cardboard {costume}.)",
     "who": "THE UNDERSTUDY",
     "whisper": "(dropping the act, to you)",

@@ -93,7 +93,7 @@ input, textarea { caret-color: var(--recording); }
   min-height: 44px; padding: 10px 18px;
   font: 600 1rem/1.2 var(--sans);
   color: var(--bone); background: var(--night-2);
-  border: 1.5px solid #6c5f52; border-radius: 999px;
+  border: 1.5px solid #6c5f52; border-radius: 8px;
   cursor: pointer; text-decoration: none;
   transition: background-color .15s, border-color .15s, transform .15s;
 }
@@ -114,7 +114,11 @@ input, textarea { caret-color: var(--recording); }
 .linkish { font: inherit; color: var(--ghostlight); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; min-height: 24px; }
 
 /* ---------- The honest strip (404) ---------- */
-.strip { background: linear-gradient(#1a1311, #120e0c); border-bottom: 1px solid #3a2c22; }
+/* Lit from the corner by the same bulb as the stage; a brass rule where the strip meets the house. */
+.strip {
+  background: radial-gradient(48% 170% at 5% 0%, rgba(255, 217, 138, .1), transparent 64%), linear-gradient(#1a1311, #120e0c);
+  border-bottom: 1px solid #3a2c22; box-shadow: inset 0 -2px 0 rgba(212, 176, 106, .16);
+}
 .strip__inner {
   max-width: 1240px; margin: 0 auto; padding: 18px var(--gutter) 16px;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center;
@@ -123,34 +127,39 @@ input, textarea { caret-color: var(--recording); }
 .strip__code {
   flex: 0 0 auto; width: 1.8em; white-space: nowrap; /* fixed width: the font swap must not rewrap the text beside it */
   margin: 0; font: 400 clamp(2.9rem, 6.5vw, 4rem)/0.9 var(--display); color: var(--ghostlight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.02em; text-shadow: 0 0 26px rgba(255, 217, 138, .38);
 }
 .strip__text { min-width: 0; }
-.strip__title { margin: 2px 0 4px; font: 400 clamp(1.4rem, 2.8vw, 1.8rem)/1.15 var(--display); }
-.strip__asked { margin: 0 0 2px; color: var(--bone-dim); overflow-wrap: anywhere; }
+.strip__title { margin: 2px 0 6px; font: 400 clamp(1.5rem, 2.9vw, 2rem)/1.12 var(--display); }
+.strip__asked { margin: 0 0 4px; color: var(--bone-dim); font-size: .95rem; overflow-wrap: anywhere; }
 .strip__path { color: var(--bone); background: #2a211c; padding: 1px 6px; border-radius: 5px; }
-.strip__why { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+/* Two lines reserved: the script fills in the diagnosis after the first paint, and the stage must not jump. */
+.strip__why { margin: 0; max-width: 68ch; min-height: 3.1em; font: 1.06rem/1.55 var(--serif); overflow-wrap: anywhere; }
 .exits { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
 .exit {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 16px;
-  font: 600 1rem/1.2 var(--sans); color: var(--bone); text-decoration: none;
-  background: #211915; border: 1.5px solid #5c4c3f; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; min-width: 44px; padding: 9px 15px;
+  font: 600 .98rem/1.2 var(--sans); color: var(--bone); text-decoration: none;
+  background: #1a1310; border: 1px solid #5c4c3f; border-radius: 8px; cursor: pointer;
 }
-.exit:hover { border-color: var(--brass); color: #fff; }
+.exit:hover { border-color: var(--brass); background: #221915; color: #fff; }
 .exit__icon { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.exit--best { background: var(--exit); border-color: #34a26c; color: #fff; }
-.exit--best:hover { background: #23905a; color: #fff; }
+/* The way out looks like the theatre's own exit sign: phosphor green on dark green, the brief's tuning colour. */
+.exit--best {
+  background: linear-gradient(#0f2c1b, #0a1f12); color: var(--phosphor); border: 1.5px solid var(--phosphor);
+  font-weight: 800; letter-spacing: .03em; box-shadow: 0 0 0 3px rgba(157, 255, 122, .08), 0 0 22px -6px rgba(157, 255, 122, .55);
+}
+.exit--best:hover { background: #13381f; color: #d4ffc0; border-color: #d4ffc0; }
 .tools { display: flex; gap: 10px; align-items: center; justify-self: end; grid-row: 1; grid-column: 2; flex-wrap: wrap; justify-content: flex-end; }
 .tool, .lang {
-  min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 999px;
-  font: 600 .9rem/1 var(--sans); color: var(--bone-dim); background: transparent; border: 1.5px solid #4a3d33; cursor: pointer;
+  min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px;
+  font: 600 .9rem/1 var(--sans); color: var(--bone-dim); background: transparent; border: 1px solid #4a3d33; cursor: pointer;
 }
 .tool { display: inline-flex; align-items: center; gap: 8px; }
 .tool__icon { width: 16px; height: 16px; background: currentColor; display: inline-block;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .tool[aria-pressed="true"] { color: var(--ink); background: var(--ghostlight); border-color: var(--ghostlight); }
-.langs { display: inline-flex; border: 1.5px solid #4a3d33; border-radius: 999px; padding: 2px; gap: 2px; }
+.langs { display: inline-flex; border: 1px solid #4a3d33; border-radius: 10px; padding: 2px; gap: 2px; }
 .lang { border: 0; min-height: 44px; padding: 6px 12px; }
 .lang[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
 .lang:hover { color: #fff; }
@@ -213,12 +222,17 @@ input, textarea { caret-color: var(--recording); }
 .is-pulled .onair__box, .is-dark .onair__box { fill: #2a1114; stroke: #4b2227; transition-delay: 0s; }
 .is-pulled .onair__text, .is-dark .onair__text { fill: #6c393d; transition-delay: 0s; }
 .surtitle { display: none; }
+/* On a phone the prompt book is below the fold, so the understudy's line is shown as a surtitle under the stage
+   (not over it: the costume and the easel stay in sight). Once the show is on, the stage stays pinned while the
+   book scrolls, so the faders on the lighting desk play against the picture. */
 @media (max-width: 900px) {
+  .stage-wrap { display: flex; flex-direction: column; }
+  .stage { order: 1; }
   .surtitle:not(:empty) {
-    display: block; position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; margin: 0;
-    padding: 7px 10px; border-radius: 6px; background: rgba(18, 9, 12, .88); color: var(--bone);
-    font: 600 .9rem/1.35 var(--sans); text-align: center;
+    order: 2; display: block; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px;
+    background: #1b1311; border: 1px solid #3a2c22; color: var(--bone); font: 600 .95rem/1.4 var(--sans); text-align: center;
   }
+  .stage-wrap.is-live { position: sticky; top: 0; z-index: 4; background: var(--night); padding-bottom: 8px; }
 }
 .curtain, .peek { cursor: pointer; }
 .is-open .curtain { cursor: default; }
@@ -268,25 +282,34 @@ input, textarea { caret-color: var(--recording); }
   background-position: 0 0, 0 14px;
   background-attachment: local;
 }
-.book__title { margin: 0 0 10px; font: 700 .78rem/1.2 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--cue); }
-.script { list-style: none; margin: 0 0 14px; padding: 0; font: 0.98rem/1.6 var(--mono); }
-.line { margin: 0 0 8px; overflow-wrap: anywhere; }
+/* Typed on the ruled lines: every line box is 28px, the same as the ruling, and blocks keep to whole lines. */
+.book__title { margin: 0; font: 700 .78rem/28px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--cue); }
+.script { list-style: none; margin: 0; padding: 0; font: 0.98rem/28px var(--mono); }
+.line { margin: 0; overflow-wrap: anywhere; }
 .line--new { animation: rise-in .45s ease-out both; }
 .line--act { font-weight: 800; letter-spacing: .06em; }
 .line--dir { color: var(--cue); font-style: italic; }
 .line__who { font-weight: 800; letter-spacing: .04em; }
 .line__how { color: var(--cue); font-style: italic; }
-.line__how--block { display: block; margin-bottom: 6px; }
+.line__how--block { display: block; }
 .line--whisper .line__words { background: #fff4c7; box-shadow: 0 0 0 3px #fff4c7; border-radius: 2px; }
-.line--exit { margin-top: 12px; }
 .line__exit {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 6px;
-  background: var(--exit); color: #fff; font: 700 1rem/1.2 var(--sans); letter-spacing: .04em; text-decoration: none;
+  display: flex; width: fit-content; align-items: center; min-height: 44px; margin: 6px 0; padding: 8px 14px; border-radius: 6px;
+  background: linear-gradient(#0f2c1b, #0a1f12); color: var(--phosphor); border: 1.5px solid #0a1f12;
+  font: 800 1rem/1.2 var(--sans); letter-spacing: .04em; text-decoration: none;
 }
-.line__exit:hover { background: #23905a; color: #fff; }
+.line__exit:hover { background: #13381f; color: #d4ffc0; }
 .book a:not(.btn):not(.line__exit) { color: #7d1424; }
-.book__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 8px; }
-.book__hint { margin: 6px 0 0; font: italic .9rem/1.5 var(--serif); color: var(--ink-soft); }
+.book__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.book__hint { margin: 0; font: italic .9rem/28px var(--serif); color: var(--ink-soft); }
+/* Before the show, the empty page is the evening's programme. */
+.tonight { margin-top: 28px; font: .92rem/28px var(--mono); }
+.tonight__title { margin: 0; font: 700 .74rem/28px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--cue); }
+.tonight__list { margin: 0; }
+.tonight__list div { display: flex; align-items: baseline; gap: 8px; }
+.tonight__list dt { font-weight: 800; white-space: nowrap; }
+.tonight__list div::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted #b9a98a; transform: translateY(-5px); }
+.tonight__list dd { order: 2; margin: 0; font-style: italic; text-align: right; }
 .book :focus-visible { outline-color: var(--velvet); }
 .marker { margin-top: 14px; }
 .desk { margin: 6px 0 12px; padding: 8px 12px 10px; border: 1.5px dashed #b9a98a; border-radius: 8px; display: grid; gap: 2px; }
@@ -396,7 +419,14 @@ input, textarea { caret-color: var(--recording); }
 
 /* ---------- Side by side: the prompt book is as tall as the stage and scrolls on its own, so the stage never moves ---------- */
 @media (min-width: 901px) {
-  .theatre { align-items: stretch; }
+  /* The stage is as wide as the screen is tall allows: on a 1366x768 or 1536x730 laptop the whole picture,
+     easel included, fits under the strip. The prompt book takes the rest of the width. */
+  .theatre { align-items: stretch; grid-template-columns: minmax(0, min(62%, calc((100vh - 215px) * 1.5))) minmax(300px, 1fr); }
+  /* The ways out hang top right, like the exit sign on a theatre wall; the sound and languages sit under them. */
+  .strip__inner { grid-template-rows: auto auto; align-items: start; }
+  .strip__msg { grid-row: 1 / span 2; }
+  .exits { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .tools { grid-column: 2; grid-row: 2; }
   .book { position: relative; min-height: 320px; }
   .book__page { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
@@ -404,7 +434,7 @@ input, textarea { caret-color: var(--recording); }
 /* ---------- Large screens: give the stage the room ---------- */
 @media (min-width: 1400px) {
   .strip__inner, .theatre, .foot__inner { max-width: 1600px; }
-  .theatre { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+  .theatre { grid-template-columns: minmax(0, min(68%, calc((100vh - 215px) * 1.5))) minmax(320px, 1fr); }
 }
 
 /* ---------- Narrow screens ---------- */
@@ -412,6 +442,14 @@ input, textarea { caret-color: var(--recording); }
   .theatre { grid-template-columns: minmax(0, 1fr); }
   .strip__inner { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-row: auto; grid-column: 1; justify-self: start; justify-content: flex-start; }
+  /* The knock comes first in the book, right under the stage: on a phone it is on the first screen, and the
+     knock lines appear below it instead of pushing it down. The programme is left out; the page is short. */
+  .book__page { display: flex; flex-direction: column; }
+  .book__actions { order: 1; }
+  .book__hint { order: 2; margin-bottom: 6px; }
+  .script { order: 3; }
+  .desk, .repertoire, .marker, .curtain-call { order: 4; }
+  .tonight { display: none; }
 }
 /* Narrow header: the brand and the languages share one row, the five pages fill the next. */
 @media (max-width: 900px) {
@@ -420,20 +458,30 @@ input, textarea { caret-color: var(--recording); }
   .top__nav { order: 3; flex: 1 0 100%; margin-left: -10px; }
 }
 @media (max-width: 560px) {
-  .strip__inner { padding-top: 12px; padding-bottom: 12px; gap: 10px 16px; }
-  .strip__msg { gap: 12px; }
-  .strip__code { font-size: 2.3rem; }
-  .strip__title { font-size: 1.15rem; margin-top: 0; }
-  .exits { gap: 6px; min-height: 94px; align-content: flex-start; } /* two rows reserved: buttons added by the script don't push the stage down */
-  .strip__why { min-height: 4.8em; }
+  /* Phone strip: the 404 and the title share a row, the explanation gets the full width, and the ways out fit
+     one row: the best page by name, then Home, Back and Search as icons (their names stay for screen readers). */
+  .strip__inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }
+  .strip__msg { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .strip__text { display: contents; }
+  .strip__code { font-size: 2.1rem; }
+  .strip__title { grid-column: 2; font-size: 1.3rem; margin: 0; }
+  .strip__asked, .strip__why { grid-column: 1 / -1; }
+  .strip__asked { margin: 4px 0 0; }
+  .strip__why { font-size: 1rem; }
+  .exits { gap: 6px; flex-wrap: nowrap; }
+  .exit--best { flex: 1 1 auto; min-width: 0; }
+  .exit:not(.exit--best) { padding: 0; width: 44px; flex: none; }
+  .exit:not(.exit--best) .exit__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .exit--best[hidden] + .exit { width: auto; padding: 9px 14px; flex: 1 1 auto; }
+  .exit--best[hidden] + .exit .exit__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .tool #sound-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tool { padding: 8px 13px; }
   .theatre { padding-top: 14px; gap: 16px; }
-  .exit { padding: 9px 13px; }
   .exit-sign { top: 8px; right: 8px; min-width: 56px; padding: 5px 9px 6px; }
-  .book__page { padding: 18px 14px 14px 28px;
+  .book__page { padding: 10px 14px 14px 28px;
     background-image: linear-gradient(90deg, transparent 15px, #d99a95 15px 16.5px, transparent 16.5px),
-      repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px); }
+      repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px);
+    background-position: 0 0, 0 2px; }
   .roles li, .cast li { grid-template-columns: minmax(0, 1fr); }
   .try__slash { display: none; }
   .top__nav { justify-content: space-between; gap: 0; margin: 0 -6px; }

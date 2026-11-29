@@ -11,9 +11,9 @@
     </div>
     <nav class="exits" id="exits" aria-label="{{t:strip.exits}}" data-i18n-label="strip.exits">
       <a class="exit exit--best" id="exit-best" href="/" hidden></a>
-      <a class="exit" href="/"><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 7.6 8 3l5.5 4.6M4.2 6.4V13h7.6V6.4M6.6 13V9.6h2.8V13"/></svg><span data-i18n="strip.home">{{t:strip.home}}</span></a>
-      <button class="exit" type="button" id="back" hidden><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.4M7.4 4 3.4 8l4 4"/></svg><span data-i18n="strip.back">{{t:strip.back}}</span></button>
-      <a class="exit" id="exit-search" href="/search"><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.4"/><path d="m10.3 10.3 3.2 3.2"/></svg><span data-i18n="strip.search">{{t:strip.search}}</span></a>
+      <a class="exit" href="/"><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 7.6 8 3l5.5 4.6M4.2 6.4V13h7.6V6.4M6.6 13V9.6h2.8V13"/></svg><span class="exit__label" data-i18n="strip.home">{{t:strip.home}}</span></a>
+      <button class="exit" type="button" id="back" hidden><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.4M7.4 4 3.4 8l4 4"/></svg><span class="exit__label" data-i18n="strip.back">{{t:strip.back}}</span></button>
+      <a class="exit" id="exit-search" href="/search"><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.4"/><path d="m10.3 10.3 3.2 3.2"/></svg><span class="exit__label" data-i18n="strip.search">{{t:strip.search}}</span></a>
     </nav>
     <div class="tools needs-js" id="tools">
       <button type="button" class="tool" id="sound" aria-pressed="false"><span class="tool__icon" aria-hidden="true"></span><span id="sound-label">{{t:strip.soundOff}}</span></button>
@@ -35,6 +35,8 @@
           <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1513"/><stop offset="1" stop-color="#0b0807"/></linearGradient>
           <linearGradient id="g-apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a281c"/><stop offset="1" stop-color="#1e150f"/></linearGradient>
           <linearGradient id="g-velvet" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#4e0a15"/><stop offset=".32" stop-color="#8f1a2b"/><stop offset=".5" stop-color="#b3283b"/><stop offset=".68" stop-color="#851626"/><stop offset="1" stop-color="#4e0a15"/></linearGradient>
+          <linearGradient id="g-velvet-b" x1="0" y1="0" x2="97" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#2a0309" stop-opacity=".55"/><stop offset=".42" stop-color="#2a0309" stop-opacity="0"/><stop offset=".62" stop-color="#ff9aa4" stop-opacity=".13"/><stop offset="1" stop-color="#2a0309" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="g-velvet-c" x1="0" y1="0" x2="151" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#1c0206" stop-opacity="0"/><stop offset=".5" stop-color="#1c0206" stop-opacity=".38"/><stop offset="1" stop-color="#1c0206" stop-opacity="0"/></linearGradient>
           <linearGradient id="g-velvet-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
           <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".62"/><stop offset=".18" stop-color="#ffd58a" stop-opacity=".26"/><stop offset=".55" stop-color="#ffc36b" stop-opacity=".07"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-pool"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
@@ -101,6 +103,8 @@
 
         <g id="curtain" class="curtain">
           <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet)"/>
+          <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet-b)"/>
+          <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet-c)"/>
           <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet-shade)"/>
           <line x1="480" y1="40" x2="480" y2="482" stroke="#2c050b" stroke-width="4"/>
           <rect x="70" y="474" width="820" height="8" fill="#c9a45c" opacity=".85"/>
@@ -196,9 +200,16 @@
       <div class="book__actions needs-js" id="actions">
         <button type="button" class="btn btn--knock" id="knock"><span class="knocks" aria-hidden="true"><i></i><i></i><i></i></span><span id="knock-label">{{t:stage.knock}}</span></button>
         <button type="button" class="btn btn--quiet" id="pull" hidden>{{t:stage.pull}}</button>
-
       </div>
       <p class="book__hint needs-js" id="knock-hint" data-i18n="stage.knockHint">{{t:stage.knockHint}}</p>
+      <div class="tonight" id="tonight">
+        <h3 class="tonight__title" data-i18n="stage.castTitle">{{t:stage.castTitle}}</h3>
+        <dl class="tonight__list">
+          <div><dt data-i18n="stage.cast1a">{{t:stage.cast1a}}</dt><dd data-i18n="stage.cast1b">{{t:stage.cast1b}}</dd></div>
+          <div><dt data-i18n="stage.cast2a">{{t:stage.cast2a}}</dt><dd data-i18n="stage.cast2b">{{t:stage.cast2b}}</dd></div>
+          <div><dt data-i18n="stage.cast3a">{{t:stage.cast3a}}</dt><dd data-i18n="stage.cast3b">{{t:stage.cast3b}}</dd></div>
+        </dl>
+      </div>
       <fieldset class="desk" id="desk" hidden>
         <legend class="desk__title" data-i18n="stage.deskTitle">{{t:stage.deskTitle}}</legend>
         <label class="fader"><span class="fader__name" data-i18n="stage.faderHouse">{{t:stage.faderHouse}}</span><input type="range" id="fader-house" min="0" max="100" step="5" value="0"></label>
