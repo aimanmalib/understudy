@@ -12,10 +12,10 @@ const dist = path.join(root, 'dist');
 const port = Number(process.env.PORT || 4040);
 const { routes } = JSON.parse(await readFile(path.join(root, 'content/routes.json'), 'utf8'));
 const pageFile = new Map(routes.map((r) => [r.path, r.file]));
-const STATIC = new Set(['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/sitemap.xml', '/og.png', '/sw.js']);
+const STATIC = new Set(['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/sitemap.xml', '/og.jpg', '/sw.js']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
 };
 const SECURITY = {

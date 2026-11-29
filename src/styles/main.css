@@ -103,7 +103,7 @@ img, svg { max-width: 100%; }
 .strip__why { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
 .exits { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
 .exit {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 16px;
   font: 600 1rem/1.2 var(--sans); color: var(--bone); text-decoration: none;
   background: #211915; border: 1.5px solid #5c4c3f; border-radius: 999px; cursor: pointer;
 }
@@ -171,6 +171,11 @@ img, svg { max-width: 100%; }
 .motes circle:nth-child(3n) { animation-duration: 15s; animation-delay: -6s; }
 .is-knocked .stage__svg { animation: thud .32s ease-out; }
 .is-secret .bulb { fill: #fff; }
+.ghost-shadow { opacity: 0; transition: opacity 1.2s .8s; }
+.is-open .ghost-shadow { opacity: 1; }
+.is-instant .ghost-shadow { transition: none; }
+.moon { animation: sway 11s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
 
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes flicker {

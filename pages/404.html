@@ -37,6 +37,7 @@
           <linearGradient id="g-velvet-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
           <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".62"/><stop offset=".18" stop-color="#ffd58a" stop-opacity=".26"/><stop offset=".55" stop-color="#ffc36b" stop-opacity=".07"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-pool"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-vignette" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
           <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b27a"/><stop offset="1" stop-color="#b48d55"/></linearGradient>
           <linearGradient id="g-ghost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e7"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
@@ -45,12 +46,33 @@
 
         <rect width="960" height="640" fill="#0a0807"/>
         <rect x="70" y="40" width="820" height="440" fill="url(#g-wall)"/>
+        <g class="backstage" aria-hidden="true">
+          <g stroke="#140f0c" stroke-width="2" opacity=".55">
+            <line x1="150" y1="40" x2="150" y2="446"/><line x1="260" y1="40" x2="260" y2="446"/><line x1="370" y1="40" x2="370" y2="446"/>
+            <line x1="590" y1="40" x2="590" y2="446"/><line x1="700" y1="40" x2="700" y2="446"/><line x1="810" y1="40" x2="810" y2="446"/>
+          </g>
+          <line x1="70" y1="100" x2="890" y2="100" stroke="#2c221c" stroke-width="4"/>
+          <line x1="70" y1="126" x2="890" y2="126" stroke="#241b16" stroke-width="3"/>
+          <g class="moon">
+            <line x1="176" y1="100" x2="176" y2="168" stroke="#5d5148" stroke-width="1.5"/>
+            <path d="M176 168a40 40 0 1 0 34 58a32 32 0 1 1-34-58z" fill="#6f5c45" stroke="#4d3f31" stroke-width="2" opacity=".75"/>
+          </g>
+          <g class="sandbags" stroke="#3b2f27" stroke-width="2">
+            <line x1="842" y1="126" x2="842" y2="286"/><rect x="830" y="286" width="24" height="34" rx="8" fill="#3d3127"/>
+            <line x1="118" y1="100" x2="118" y2="248"/><rect x="106" y="248" width="24" height="30" rx="8" fill="#3a2e25"/>
+          </g>
+          <g class="old-set" opacity=".55">
+            <path d="M650 446l20-92 18 92zM700 446l26-128 24 128zM760 446l18-80 16 80z" fill="#1d2a1f" stroke="#141c15" stroke-width="2"/>
+            <rect x="640" y="440" width="170" height="8" fill="#2a1f18"/>
+          </g>
+          <ellipse class="ghost-shadow" cx="640" cy="300" rx="110" ry="150" fill="url(#g-shadow)"/>
+        </g>
         <g class="upstage" stroke="#120c09" stroke-width="2">
           <polygon points="70,480 890,480 862,446 98,446" fill="#24180f"/>
           <line x1="98" y1="458" x2="862" y2="458"/><line x1="84" y1="469" x2="876" y2="469"/>
         </g>
 
-        <g id="actor" class="actor">
+        <g id="actor" class="actor" transform="translate(530 474) scale(1.18) translate(-530 -474)">
           <g class="ghost" id="ghost">
             <path class="ghost__body" d="M530 176c-54 0-88 42-88 98v190l18-14 20 16 18-15 18 16 18-16 18 16 18-16 18 15 20-16 18 14V274c0-56-34-98-88-98z" fill="url(#g-ghost)" opacity=".94"/>
             <ellipse class="ghost__eye" cx="511" cy="224" rx="6.5" ry="10" fill="#1d1613"/>
