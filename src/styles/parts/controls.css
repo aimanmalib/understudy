@@ -13,6 +13,8 @@
 .btn:active { transform: translateY(1px); }
 .btn--knock { background: var(--velvet); border-color: #c24256; color: #fff; }
 .btn--knock:hover { background: #a3233a; border-color: #e3798a; }
+.btn--knock.is-calling { animation: calling 1.3s ease-out 3; }
+@keyframes calling { 0% { box-shadow: 0 0 0 0 rgba(255, 92, 97, .55); } 100% { box-shadow: 0 0 0 14px rgba(255, 92, 97, 0); } }
 .btn--quiet { background: transparent; }
 .book .btn { color: var(--ink); background: var(--paper); border-color: #9a8a73; }
 .book .btn:hover { background: #fff8ea; border-color: var(--ink); color: var(--ink); }

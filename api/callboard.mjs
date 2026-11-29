@@ -80,6 +80,7 @@ export async function handleNotes(req, res, board, headers = {}) {
   }
   const key = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anyone');
   const result = board.pin(body, key);
-  const status = result.ok ? 201 : result.error === 'invalid' ? 400 : 429;
+  // A refused pin (too soon, the same note, a busy minute) is a normal answer, not an error: 200 with ok:false.
+  const status = result.ok ? 201 : result.error === 'invalid' ? 400 : 200;
   return send(status, { ...result, notes: board.list() });
 }

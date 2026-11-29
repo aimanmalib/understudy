@@ -297,7 +297,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
   if (state.open) dress();
   else dressSoon();
   liven();
-  const extras = wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue });
+  const extras = wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock });
   renderStrip();
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');

@@ -129,7 +129,8 @@
     "psst": "Psst. {path}? Saya tahu yang itu. Ketuk tiga kali, saya lakonkan untuk awak.",
     "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali.",
     "lostAgain": "Sesat lagi",
-    "moreBelow": "Meja lampu dan papan notis di bawah"
+    "moreBelow": "Meja lampu dan papan notis di bawah",
+    "psst2": "Psst. Masih di situ? Tiga ketukan, dan tirai naik."
   },
   "script": {
     "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",

@@ -48,6 +48,21 @@ way home. The original place invented inside it:
 | [`/radio`](https://understudy.sasateguh.com/radio) | A secret role from the brief's own world: a cardboard radio set tuned to 404 kHz, "the last transmission, live from a page that isn't here" |
 | `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
 
+## For the judges: every check, and where it is proven
+
+| The brief asks | Here | Proven by |
+|---|---|---|
+| Gate 1: invented URLs on the live host load the custom 404 | nginx sends every address that isn't one of six real pages to the theatre (`deploy/nginx.conf`) | `status.spec.js` "missing addresses answer 404 with the theatre": 105 addresses locally, 102 on the live site |
+| Gate 2: the document status is 404 (Network panel, Doc; `curl -I`) | `error_page 404 /404.html` keeps the status; `/404` and `/404.html` are 404 too | the same test, "HEAD on a missing address is 404 too", "the browser sees a 404 document, and a service worker does not change that" |
+| Gate 3: built in the 24-hour window | first commit `f31dc38` at 11:49 UTC on 29 November, two minutes after kickoff | `git log --reverse` |
+| Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
+| A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
+| Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the visit arc to a curtain call | `costume.test.js`, "the show…", "secret roles", "returning visitors…" |
+| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 27 kinds of mistake | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…" |
+| Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors | `npm run check`; every browser test fails on a console error |
+| Delight (15) | the knock, the curtain, the costume, the lighting desk, the call board, the secrets, the voice, the on-air tab | "the lighting desk…", "the call board…", "secrets for the curious…" |
+| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 98–99 on the 404 (mobile); the ways out on screen in 1.8 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
+
 ## The judge's visit, in about a minute
 
 1. Open `/tickts`. Before anything moves, the first screen says what went wrong in plain words and offers four ways
@@ -89,7 +104,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 35 unit tests (100 labelled addresses, all classified correctly) and 22 browser tests run in
+`docs/decisions/`. 35 unit tests (100 labelled addresses, all classified correctly) and 23 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a

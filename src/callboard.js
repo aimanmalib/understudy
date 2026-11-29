@@ -47,6 +47,7 @@ export function createCallboard({ i18n, $ }) {
   let reachable = true;
   let started = false;
   let pinned = false;
+  let status = ''; // the key of the last message under the board, so it follows a change of language
   // The note being written: start from a random phrase; the two buttons step through the phrases and the words.
   const draft = {
     t: phrases.templates[Math.floor(Math.random() * phrases.templates.length)],
@@ -58,7 +59,8 @@ export function createCallboard({ i18n, $ }) {
     $('callboard-notes').replaceChildren(...noteItems(notes, t));
     $('cb-draft').textContent = sayNote(t, draft);
     $('cb-pin').disabled = !reachable || pinned;
-    if (!reachable) $('callboard-status').textContent = t('callboard.backstage');
+    if (!reachable) status = 'callboard.backstage';
+    $('callboard-status').textContent = status ? t(status) : '';
   }
 
   async function load() {
@@ -78,7 +80,7 @@ export function createCallboard({ i18n, $ }) {
       const body = await res.json();
       if (body.notes) notes = body.notes;
       if (body.ok) pinned = true;
-      $('callboard-status').textContent = body.ok ? t('callboard.pinned') : t(body.error === 'same' ? 'callboard.same' : 'callboard.slowDown');
+      status = body.ok ? 'callboard.pinned' : body.error === 'same' ? 'callboard.same' : 'callboard.slowDown';
     } catch {
       reachable = false;
     }

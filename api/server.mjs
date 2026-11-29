@@ -10,7 +10,7 @@ const port = Number(process.env.PORT || 8090);
 
 http
   .createServer((req, res) => {
-    if (new URL(req.url, 'http://x').pathname !== '/api/notes') {
+    if (String(req.url || '').split('?')[0] !== '/api/notes') {
       res.writeHead(404, { 'Content-Length': 0 });
       res.end();
       return;

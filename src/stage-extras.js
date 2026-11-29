@@ -6,13 +6,17 @@
 import { $, prefersReducedMotion } from './stage-kit.js';
 import { clip } from './text.js';
 
-export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue }) {
+export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock }) {
   const t = i18n.t;
 
   // ---- Before the show: a whisper through the curtain seam. The understudy already knows which page you wanted.
   // Decoration only (aria-hidden): the same invitation is the knock button and its hint in the prompt book.
   let psstTimer = 0;
-  const psstText = () => (costume.blocked ? t('stage.psstAny') : t('stage.psst', { path: clip(verdict.path || location.pathname, 22) }));
+  let calling = false; // nobody has knocked after a while: the second whisper, and the knock button calls
+  const psstText = () => {
+    if (calling) return t('stage.psst2');
+    return costume.blocked ? t('stage.psstAny') : t('stage.psst', { path: clip(verdict.path || location.pathname, 22) });
+  };
   function showPsst() {
     if (state.open || state.knocks > 0) return;
     const bubble = document.createElement('p');
@@ -20,11 +24,21 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
     bubble.id = 'psst';
     bubble.setAttribute('aria-hidden', 'true');
     bubble.textContent = psstText();
+    // A tap on the note knocks, like a tap on the curtain (the knock button in the book is the keyboard's way).
+    bubble.addEventListener('click', knock);
     stage.parentElement.append(bubble);
+    // Still no knock after a while: the understudy asks once more, and the knock button pulses (not under reduced motion).
+    psstTimer = setTimeout(() => {
+      if (state.open || state.knocks > 0) return;
+      calling = true;
+      bubble.textContent = psstText();
+      $('knock').classList.add('is-calling');
+    }, 9000);
   }
   function hidePsst() {
     clearTimeout(psstTimer);
     $('psst')?.remove();
+    $('knock').classList.remove('is-calling');
   }
   const afterLoad = (fn) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn, { once: true }));
   if (!state.open) afterLoad(() => { psstTimer = setTimeout(showPsst, 1200); });

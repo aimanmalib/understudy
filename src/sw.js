@@ -14,7 +14,7 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE);
       await cache.addAll(PRECACHE);
       // Any missing address returns the theatre with status 404; keep one copy for offline use.
-      const theatre = await fetch('/__offline-understudy-check', { cache: 'no-store' });
+      const theatre = await fetch('/__the-understudy-keeps-a-copy-of-this-404-for-offline', { cache: 'no-store' });
       if (theatre.status === 404) await cache.put(THEATRE, theatre);
       await self.skipWaiting();
     })(),

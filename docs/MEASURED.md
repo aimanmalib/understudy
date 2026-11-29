@@ -33,14 +33,15 @@ below 90%).
 npx playwright test
 ```
 
-22 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 38 runs pass, 8 are skipped where one engine cannot
+23 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 40 runs pass, 8 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
 requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
 stage coming alive (and staying still under reduced motion), the `X-Understudy` header on the 404, pinning a
-note on the call board, the call board API refusing anything but JSON, and the secrets (typing boo, the moon).
+note on the call board, the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
+cover the prompt book.
 
 ## Accessibility
 

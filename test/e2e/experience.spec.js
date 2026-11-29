@@ -141,6 +141,34 @@ test('secrets for the curious: a code (type boo) and a click (the moon)', async 
   await expect(page.locator('#script')).toContainText('It was cardboard too.');
 });
 
+test('short or sideways screens: the stage never covers the prompt book, and the knock is in reach', async ({ browser }) => {
+  for (const viewport of [{ width: 860, height: 650 }, { width: 750, height: 342 }]) {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto('/tickts');
+    // Before the show, a way to knock is on the first screen: the button, or the whisper (a tap on it knocks).
+    await expect(page.locator('#psst')).toBeVisible({ timeout: 6_000 });
+    const knockable = await page.evaluate(() => ['knock', 'psst'].some((id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
+    }));
+    // A phone turned sideways is only 342px tall: there the knock is one short scroll away, never under the stage.
+    if (viewport.height >= 600) expect(knockable, `${viewport.width}x${viewport.height}`).toBe(true);
+    await page.locator('#psst').click();
+    await expect(page.locator('#callboard')).toBeVisible({ timeout: 15_000 });
+    await page.locator('#callboard').scrollIntoViewIfNeeded();
+    const onTop = await page.evaluate(() => {
+      const board = document.getElementById('callboard');
+      const r = board.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = Math.min(Math.max(r.top + 20, 0), innerHeight - 1);
+      return board.contains(document.elementFromPoint(x, y));
+    });
+    expect(onTop, `${viewport.width}x${viewport.height}`).toBe(true);
+    await context.close();
+  }
+});
+
 test('home page: the stage comes alive after load, and the understudy blinks', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-stage')).toHaveClass(/is-alive/, { timeout: 5_000 });
