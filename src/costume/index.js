@@ -83,5 +83,6 @@ export function costumeLine(costume, lines, visit = 1) {
   const options = lines(costume.type === 'blank' ? 'generic' : costume.type);
   const start = seeded(`${costume.seed}#line`).int(options.length);
   const line = options[(start + visit - 1) % options.length];
-  return fill(line, { title: costume.title, n: costume.n ?? '', thing: costume.thing ?? '' });
+  // A clipped title ends in "…"; the sentence's own full stop after it would make "…." of it.
+  return fill(line, { title: costume.title, n: costume.n ?? '', thing: costume.thing ?? '' }).replace(/…\./g, '…');
 }

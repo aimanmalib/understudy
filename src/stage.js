@@ -14,6 +14,7 @@ const LINE_GAP_MS = 750;
 const wide = () => globalThis.matchMedia?.('(min-width: 901px)').matches ?? true;
 const touch = () => globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
 const KNOCK_GAP_MS = 520;
+const RELIGHT_MS = 2400; // the ghost light never stays off for long: someone always switches it back on
 /** Which performance it is, by the visitor's own clock. */
 function showTime(hour = new Date().getHours()) {
   if (hour < 5) return 'late';
@@ -106,8 +107,8 @@ export function startStage({ i18n, memory, sound, data }) {
   }
 
   // ---- The repertoire: which roles this visitor has seen, out of all of them (secret ones counted apart).
-  function showRepertoire() {
-    const seen = costume.blocked || costume.type === 'offline' ? memory.load().seen : memory.markSeen(costume.type);
+  function showRepertoire({ mark = true } = {}) {
+    const seen = !mark || costume.blocked || costume.type === 'offline' ? memory.load().seen : memory.markSeen(costume.type);
     const all = [...ORDINARY_ROLES, ...SECRET_ROLE_TYPES];
     const n = all.filter((r) => seen.includes(r)).length;
     const s = SECRET_ROLE_TYPES.filter((r) => seen.includes(r)).length;
@@ -133,7 +134,7 @@ export function startStage({ i18n, memory, sound, data }) {
     } else {
       lines.push(['dir', t('script.enter', { costume: t(`costumes.${costume.type}`) })]);
       if (costume.secret) lines.push(['dir', t('script.secret')]);
-      lines.push(['say', who, costumeLine(costume, i18n.lines, visit)]);
+      lines.push(['say', who, costumeLine(costume, i18n.lines, visit), 'costume']);
     }
     lines.push(['whisper', who, t('script.whisper'), whyText()]);
     lines.push(['exit', t('script.exit', { page: pageName(best) }), best, t('script.points')]);
@@ -148,7 +149,7 @@ export function startStage({ i18n, memory, sound, data }) {
 
   function lineNode([kind, a, b, c]) {
     const li = document.createElement('li');
-    li.className = `line line--${kind}`;
+    li.className = `line line--${kind}${kind === 'say' && c === 'costume' ? ' line--costume' : ''}`;
     if (kind === 'say' || kind === 'whisper') {
       const name = document.createElement('span');
       name.className = 'line__who';
@@ -200,9 +201,17 @@ export function startStage({ i18n, memory, sound, data }) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
       $('announcer').textContent = fresh.map(lineText).join(' ');
-      // Side by side, the prompt book scrolls on its own: follow the newest line (the controls sit just below it).
+      // Side by side, the prompt book scrolls on its own: follow the newest line, but never past the line that
+      // matters. During the show that is the costume's line (the joke); after it, the first line of each new beat.
       const book = list.closest('.book__page');
-      if (book && wide()) book.scrollTo({ top: book.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      if (book && wide()) {
+        const top = (el) => el.getBoundingClientRect().top - book.getBoundingClientRect().top + book.scrollTop;
+        const newest = list.children[shown - 1];
+        let target = top(newest) + newest.offsetHeight + 16 - book.clientHeight;
+        const anchor = state.events.length ? list.children[before] : list.querySelector('.line--costume');
+        if (anchor) target = Math.min(target, top(anchor) - 12);
+        book.scrollTo({ top: Math.max(0, target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
     }
   }
 
@@ -263,6 +272,11 @@ export function startStage({ i18n, memory, sound, data }) {
   function openCurtain() {
     const hadFocus = state.knockHadFocus || document.activeElement === $('knock');
     state.open = true;
+    // Nobody performs in the dark: if the ghost light was switched off before the knock, it comes back on now.
+    if (stage.classList.contains('is-dark')) {
+      $('fader-ghost').value = '100';
+      applyLights();
+    }
     stage.classList.add('is-open');
     sound.play('curtain');
     showStageControls();
@@ -376,6 +390,13 @@ export function startStage({ i18n, memory, sound, data }) {
       if (dark) {
         sound.play('fall');
         remember('lights');
+        // "(The light comes back on.)" The script says so, and the stage keeps its word.
+        clearTimeout(state.relight);
+        state.relight = setTimeout(() => {
+          if (Number($('fader-ghost').value) >= 5) return;
+          $('fader-ghost').value = '100';
+          applyLights();
+        }, RELIGHT_MS);
       }
     }
     if (house >= 0.6) remember('house');
@@ -425,8 +446,12 @@ export function startStage({ i18n, memory, sound, data }) {
     renderStrip();
     if (on && visit >= 5) sound.play('applause');
   });
+  // "Forget me" empties the memory: the repertoire count starts again from nothing, without a reload.
+  document.addEventListener('memory:forgotten', () => {
+    if (state.open) showRepertoire({ mark: false });
+  });
   i18n.onChange(() => {
-    if (state.open) showRepertoire();
+    if (state.open) showRepertoire({ mark: false });
     renderStrip();
     dress();
     renderScript({ announce: false });

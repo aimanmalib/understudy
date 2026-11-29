@@ -39,6 +39,7 @@ function wireCommon() {
     forget.addEventListener('click', () => {
       memory.forget();
       document.getElementById('forget-done').textContent = i18n.t('stage.forgotten');
+      document.dispatchEvent(new CustomEvent('memory:forgotten'));
     });
   }
 }

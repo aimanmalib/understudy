@@ -82,6 +82,7 @@ export function startPage({ i18n, site, data, memory }) {
   if (memory) {
     markProgramme(i18n, memory);
     i18n.onChange(() => markProgramme(i18n, memory));
+    document.addEventListener('memory:forgotten', () => markProgramme(i18n, memory));
   }
   const getLost = document.getElementById('get-lost');
   if (getLost) {
