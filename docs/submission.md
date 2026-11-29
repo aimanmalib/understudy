@@ -48,12 +48,13 @@ seat is empty except one. Mash the keyboard and the understudy wears the keys yo
 cardboard teapot, /null and it plays nothing at all, an emoji and it wears that. Turn the sound on and it speaks its
 lines on air in your browser's own voice. Leave the tab and come back, and you catch it rehearsing someone else's
 page. Open the browser tools and there's a ghost in the console. Thirty-three roles to collect, seventeen of them
-secret.
+secret. And on the call board you can pin a note for the next lost visitor: phrases only, so it stays kind, and it
+reads in their language, not yours.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
 nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 26 kinds of mistake and
-finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 31 unit
-tests and 20 browser tests (Chromium and iPhone WebKit), zero axe violations, about 42 KB compressed plus two small
+finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 35 unit
+tests and 21 browser tests (Chromium and iPhone WebKit), zero axe violations, about 44 KB compressed plus two small
 font subsets.
 
 ## AI tools used, and what each helped with

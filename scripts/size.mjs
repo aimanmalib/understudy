@@ -17,7 +17,7 @@ const rows = { html: gz(html), css: gz(css), js: gz(js) };
 const page = rows.html + rows.css + rows.js;
 const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // 40 KB until 29 Nov 2026, 16:00 UTC. Raised to 45 KB then for the status-code and emoji roles, the curtain whisper, the
-// spoken lines and the console ghost: the page went from 39.1 to 42.3 KB.
+// spoken lines, the console ghost and the call board: the page went from 39.1 to 44.2 KB.
 const budget = { page: 45 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);

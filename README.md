@@ -65,6 +65,7 @@ way home. The original place invented inside it:
    where each one leads. The prompt book counts the roles you've seen (33 in all, 17 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
 6. Switch to another tab for a few seconds and come back: the understudy was rehearsing someone else's page.
+7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor.
 
 ## How it answers the score sheet
 
@@ -84,7 +85,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 31 unit tests (96 labelled addresses, all classified correctly) and 20 browser tests run in
+`docs/decisions/`. 35 unit tests (96 labelled addresses, all classified correctly) and 21 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -99,7 +100,7 @@ understudy's lines spoken on air.
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 42 KB compressed before its two small font subsets (92 KB with them), with no images or audio
+and the 404 is about 44 KB compressed before its two small font subsets (94 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -111,8 +112,11 @@ files. Numbers below.
 - [x] **A secret for the curious.** Seventeen roles that aren't on the programme (the programme counts the ones
       you've found), a lead hiding in the audience, a ghost and a hint in the console, and an `X-Understudy` header.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
-- [~] **The guestbook of the lost.** Kept in your own browser as the curtain call. There is no shared guestbook:
-      no backend, nothing to moderate during judging.
+- [x] **The guestbook of the lost.** The call board in the prompt book: notes pinned by the last people who got
+      lost here, and a way to leave one for the next. A note is made of phrases only ("Try the exit.", "Praise the
+      ghost light!"), so nothing pinned can be unkind, and it reads in the reader's own language: pinned in Malay,
+      read in Hindi. Your own lost addresses come back in the curtain call. See
+      [`docs/decisions/0004-the-call-board.md`](docs/decisions/0004-the-call-board.md).
 
 ## 404 routing setup
 
@@ -147,13 +151,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 42 KB compressed (budget 45 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 44 KB compressed (budget 45 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 96 of 96 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 98 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Accessibility 100 · Best practices 100, Performance 82–90 (see notes) |
-| First load of the 404, compressed | about 42 KB (HTML 6 KB, CSS 7 KB, JS 29 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 44 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it
@@ -174,6 +178,8 @@ docker build -f deploy/Dockerfile -t understudy .
 docker run --rm -p 8080:8080 understudy      # http://localhost:8080/anything
 ```
 
+That image is the static theatre only; the call board then says it is backstage. `npm start` runs both.
+
 ## How it works
 
 ```text
@@ -187,7 +193,8 @@ GET /tickts
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
   ├─ src/costume/art.js    the drawing on the cardboard, as a list of SVG shapes (text only ever in text nodes)
-  └─ src/stage.js          strip, prompt book, knocks, curtain, costume, exit, return visits
+  ├─ src/stage.js          strip, prompt book, knocks, curtain, costume, exit, return visits
+  └─ src/callboard.js      the call board; notes come from /api/notes (api/server.mjs, behind the same nginx)
 ```
 
 Everything someone may want to change without touching code is in `content/`: the real routes, other names for
@@ -197,7 +204,8 @@ every costume's lines. `site.json` holds the address, repository and the "Get lo
 ```text
 content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
 pages/        page templates; the build fills in the copy
-src/          ES modules (diagnosis, matching, costumes, stage, sound, languages, memory, service worker)
+src/          ES modules (diagnosis, matching, costumes, stage, sound, languages, memory, call board, service worker)
+api/          the call board's store and its tiny server (no dependencies)
 scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage)
 deploy/       nginx.conf, headers.inc, Dockerfile
 test/unit/    node:test; test/e2e/: Playwright
@@ -214,7 +222,8 @@ docs/         decisions/, MEASURED.md, media/
   from one system to the next.
 - The Malay and Hindi copy was translated with AI assistance and checked for meaning, not by a professional
   translator.
-- Return-visit memory and the curtain call live in your browser only; the theatre has no backend.
+- Return-visit memory and the curtain call live in your browser only. The one shared thing is the call board, a
+  tiny API that keeps the last 200 phrase notes (no IP addresses); if it is down, the page says so and carries on.
 
 ## AI disclosure
 
