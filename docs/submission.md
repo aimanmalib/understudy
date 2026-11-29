@@ -67,4 +67,6 @@ Diner (Apache License 2.0), subsets in the repository; knock sounds in the scree
 
 ## Screen recording (optional, 60 seconds)
 
-58 seconds, the live site in a real browser, narrated in my cloned voice (labelled as AI above).
+55 seconds, the live site in a real browser, narrated in my cloned voice (labelled as AI above): the first screen, the
+show, the keyboard, three languages, a secret role, the curtain call, and `curl -I` returning 404 for a shallow and a
+nested missing address.
