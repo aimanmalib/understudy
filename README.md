@@ -161,6 +161,7 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 98–99 · Accessibility 100 · Best practices 100 |
 | First load of the 404, compressed | about 45 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
+| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.7–1.8 s, diagnosis at 2.7 s, 83 KB in all |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it

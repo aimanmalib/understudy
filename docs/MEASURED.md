@@ -72,6 +72,18 @@ repainted the stage every frame from 1.5 s after load) and the costume behind th
 drawn when the browser is idle. SEO is not scored for the 404: the page asks not to be indexed, on purpose. The layout
 shift that remains (0.007) is the EXIT sign's label changing from "Home" to the closest page.
 
+## On a slow connection
+
+Chromium with the network throttled through DevTools Protocol, cold cache, a phone-sized window, the live 404
+(`/tickts-…`, a fresh address each run), two runs each, 29 November 2026 at 17:47 UTC:
+
+| Network | First paint (the strip and the ways out) | Diagnosis filled in | Load | Transferred |
+|---|---|---|---|---|
+| Slow 3G (400 ms, 400 kbit/s) | 1.7–1.8 s | 2.7 s | 2.7 s | 83 KB |
+| Fast 3G (150 ms, 1.6 Mbit/s) | 0.7–0.8 s | 0.8 s | 0.8 s | 83 KB |
+
+The first paint already has a way out: the strip's links are plain HTML and work before any script runs.
+
 ## Size
 
 ```sh
