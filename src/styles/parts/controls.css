@@ -1,0 +1,26 @@
+/* Buttons and the small controls shared by every page. */
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 10px 18px;
+  font: 600 1rem/1.2 var(--sans);
+  color: var(--bone); background: var(--night-2);
+  border: 1.5px solid #6c5f52; border-radius: 8px;
+  cursor: pointer; text-decoration: none;
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.btn:hover { background: #221b18; border-color: var(--brass); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn--knock { background: var(--velvet); border-color: #c24256; color: #fff; }
+.btn--knock:hover { background: #a3233a; border-color: #e3798a; }
+.btn--quiet { background: transparent; }
+.book .btn { color: var(--ink); background: var(--paper); border-color: #9a8a73; }
+.book .btn:hover { background: #fff8ea; border-color: var(--ink); color: var(--ink); }
+.book .btn--knock { background: var(--velvet); border-color: var(--velvet-deep); color: #fff; }
+.book .btn--knock:hover { background: #a3233a; color: #fff; }
+
+.knocks { display: inline-flex; gap: 5px; }
+.knocks i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; display: block; transition: background-color .2s, transform .2s; }
+.knocks i.on { background: currentColor; transform: scale(1.15); }
+
+.linkish { font: inherit; color: var(--ghostlight); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; min-height: 24px; }

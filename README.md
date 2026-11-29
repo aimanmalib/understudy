@@ -199,8 +199,11 @@ GET /tickts
   │                        "tickts" → typo, missing "e" → best page /tickets
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
-  ├─ src/costume/art.js    the drawing on the cardboard, as a list of SVG shapes (text only ever in text nodes)
-  ├─ src/stage.js          strip, prompt book, knocks, curtain, costume, exit, return visits
+  ├─ src/costume/art.js    the drawing on the cardboard, as a list of SVG shapes (text only ever in text nodes);
+  │                        the drawings are in draw-ordinary.js and draw-secret.js, the marker kit in shapes.js
+  ├─ src/stage.js          the strip, the knocks, the curtain, the costume, the lighting desk, return visits
+  ├─ src/prompt-book.js    the script: built from the show's state, revealed line by line, announced, spoken
+  ├─ src/stage-extras.js   the whisper, the secrets, the idle nudge, the tab return, the ambient motion
   └─ src/callboard.js      the call board; notes come from /api/notes (api/server.mjs, behind the same nginx)
 ```
 
@@ -211,7 +214,8 @@ every costume's lines. `site.json` holds the address, repository and the "Get lo
 ```text
 content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
 pages/        page templates; the build fills in the copy
-src/          ES modules (diagnosis, matching, costumes, stage, sound, languages, memory, call board, service worker)
+src/          ES modules, none over 400 lines (diagnosis, matching, costumes, stage, prompt book, sound, languages,
+              memory, call board, service worker); styles/ is one stylesheet in seven ordered parts
 api/          the call board's store and its tiny server (no dependencies)
 scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage)
 deploy/       nginx.conf, headers.inc, Dockerfile

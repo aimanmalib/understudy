@@ -1,0 +1,88 @@
+/* The Understudy: a dark theatre with one bulb on. Tokens first; colour contrast is checked by axe in the browser
+   tests. Two small web fonts, both subsets: IM Fell English for the playbill headings (32 KB) and Permanent
+   Marker for the cardboard (19 KB). No animated filters (WebKit crashes on them); transform and opacity only. */
+
+@font-face {
+  font-family: "Understudy Display";
+  src: url("../../fonts/im-fell-english-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Understudy Marker";
+  src: url("../../fonts/permanent-marker-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* Haunted world palette from the brief: blackout cabinet, station lettering, recording ink, tuning phosphor. */
+  --night: #12090c;
+  --night-2: #151110;
+  --wood: #241a14;
+  --bone: #f1e6d6;
+  --recording: #ff5c61;
+  --phosphor: #9dff7a;
+  --bone-dim: #c4baa8;
+  --velvet: #8f1a2b;
+  --velvet-deep: #5c0d19;
+  --brass: #d4b06a;
+  --ghostlight: #ffd98a;
+  --exit: #1e7a4c;
+  --exit-glow: #2fd47f;
+  --paper: #f2ead9;
+  --paper-line: #d9cdb4;
+  --ink: #1f1a17;
+  --ink-soft: #4f463e;
+  --cue: #a3201c;
+  --marker: #25314d;
+  --focus: #ffd98a;
+  --display: "Understudy Display", "Iowan Old Style", Palatino, Georgia, "Noto Serif", serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --marker-font: "Understudy Marker", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
+  --radius: 10px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--night);
+  color: var(--bone);
+  font: 1rem/1.6 var(--sans);
+  overflow-x: hidden;
+}
+:lang(hi) { line-height: 1.75; }
+:lang(hi) :is(.strip__title, .page__title, .page__h2, .sheet__title, .playbill__lede) { font-family: var(--serif); font-weight: 700; }
+:lang(hi) :is(.book__title, .desk__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who, .ticket__admit, .cast .pair__a),
+:is(.book__title, .desk__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who):lang(hi) { letter-spacing: 0; }
+a { color: var(--ghostlight); text-underline-offset: 0.2em; }
+a:hover { color: #fff1c9; }
+code { font-family: var(--mono); font-size: 0.92em; }
+h1, h2, h3 { text-wrap: balance; }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: default; }
+[hidden] { display: none !important; }
+/* Controls that only work with JavaScript keep their space (no layout shift) but stay invisible without it. */
+html:not(.js) .needs-js { visibility: hidden; }
+img, svg { max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgba(255, 92, 97, .38); }
+html { scrollbar-color: #5a4636 #12090c; }
+input, textarea { caret-color: var(--recording); }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 20;
+  background: var(--ghostlight); color: var(--ink); padding: 10px 14px; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+.skip:hover { color: var(--ink); background: #ffe7b0; }
