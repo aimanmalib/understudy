@@ -23,7 +23,7 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
 keyboard, reduced motion and offline.
 
-### Full (about 330 words)
+### Full (about 370 words)
 
 World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
 until the night it went dark. Theatres leave one bare bulb burning on the empty stage overnight, the ghost light, so
