@@ -57,16 +57,20 @@ npx lighthouse@13.6.0 https://understudy.sasateguh.com/ --preset=desktop --only-
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|---|
-| `/` (live) | mobile | 98 | 100 | 100 | 100 | 1.0 s | 0 | 180 ms |
+| `/` (live) | mobile | 100 | 100 | 100 | 100 | 0.9–1.0 s | 0 | 10–30 ms |
 | `/` (live) | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
-| 404 page | desktop | 100 | 100 | 100 | – | 0.4 s | 0.004 | 10 ms |
-| 404 page | mobile | 82–90 over 5 runs | 100 | 100 | – | 1.5–1.8 s | 0–0.014 | 400–710 ms |
+| 404 page | desktop | 100 | 100 | 100 | – | 0.4 s | 0.007 | 50 ms |
+| 404 page | mobile | 98–99 over 2 runs | 100 | 100 | – | 0.8 s | 0 | 100–170 ms |
+
+Measured on 29 November 2026 between 17:33 and 17:40 UTC (the code of commit `9bc4c6b`), load average 11–25 on the build
+server.
 
 Lighthouse refuses to audit a document whose status is 404 (`ERRORED_DOCUMENT_REQUEST`), so the 404 rows were measured
 on the same `dist/404.html`, CSS, JS and fonts served with status 200 by a throwaway local server. The mobile runs of
-the 404 happened while the build server was under heavy load (load average 19–30), which is where the spread in Total
-Blocking Time comes from: Lighthouse's mobile preset slows the CPU four times on top of that. The layout shift that
-remains (0.014 at most) is the EXIT sign's label changing from "Home" to the closest page.
+the 404 went from 82–90 to 98–99 when the drifting dust stopped animating before the visitor's first move (it had
+repainted the stage every frame from 1.5 s after load) and the costume behind the closed curtain started being
+drawn when the browser is idle. SEO is not scored for the 404: the page asks not to be indexed, on purpose. The layout
+shift that remains (0.007) is the EXIT sign's label changing from "Home" to the closest page.
 
 ## Size
 

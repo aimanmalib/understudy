@@ -157,8 +157,8 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 96 of 96 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
-| Lighthouse, home page (live) | Mobile: Performance 98 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
-| Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Accessibility 100 · Best practices 100, Performance 82–90 (see notes) |
+| Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
+| Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 98–99 · Accessibility 100 · Best practices 100 |
 | First load of the 404, compressed | about 44 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
