@@ -32,6 +32,17 @@ function drawShapes(group, shapes) {
   }
 }
 
+// Squeeze a line on the easel only when it is wider than the board in the font this browser actually has.
+function fitOnBoard(el, max) {
+  el.removeAttribute('textLength');
+  let width = 0;
+  try { width = el.getComputedTextLength(); } catch { width = 0; }
+  if (width > max) {
+    el.setAttribute('textLength', String(max));
+    el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  }
+}
+
 export function startStage({ i18n, memory, sound, data }) {
   const ctx = prepare(data);
   const offline = globalThis.navigator?.onLine === false;
@@ -81,14 +92,11 @@ export function startStage({ i18n, memory, sound, data }) {
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
     const label = (costume.secret ? t('stage.secretRole') : t(`stage.${showTime()}`)).toUpperCase();
     $('easel-tonight').textContent = label;
-    if (label.length > 8) $('easel-tonight').setAttribute('textLength', '112');
-    else $('easel-tonight').removeAttribute('textLength');
+    fitOnBoard($('easel-tonight'), 112);
     const by = [costume.blocked ? t('stage.performedBy') : t('stage.easelBy1'), costume.blocked ? '' : t('stage.easelBy2', { costume: t(`costumes.${costume.type}`) })];
     for (const [id, text] of [['easel-by', by[0]], ['easel-by2', by[1]]]) {
-      const el = $(id);
-      el.textContent = text;
-      if (text.length > 24) el.setAttribute('textLength', '118');
-      else el.removeAttribute('textLength');
+      $(id).textContent = text;
+      fitOnBoard($(id), 118);
     }
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
     $('knock-label').textContent = t('stage.knock');
