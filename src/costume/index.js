@@ -54,6 +54,11 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'numbers') return make('numbers', { n: clip(segs[0], 12) });
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
+  // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was.
+  if (['typo', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash'].includes(verdict.kind)) {
+    if (verdict.info.target) words.push(String(verdict.info.target).toLowerCase());
+    if (verdict.best) words.push(...slugWords(verdict.best.slice(1)).map((w) => w.toLowerCase()));
+  }
   for (const [type, list] of COSTUME_WORDS) {
     if (words.some((w) => list.includes(w))) return make(type);
   }
@@ -62,9 +67,10 @@ export function pickCostume(verdict, { offline = false } = {}) {
   return make('generic');
 }
 
-/** The understudy's line in this costume, in the current language. */
-export function costumeLine(costume, lines) {
+/** The understudy's line in this costume, in the current language. A return visit gets a different line. */
+export function costumeLine(costume, lines, visit = 1) {
   const options = lines(costume.type === 'blank' ? 'generic' : costume.type);
-  const line = seeded(`${costume.seed}#line`).pick(options);
+  const start = seeded(`${costume.seed}#line`).int(options.length);
+  const line = options[(start + visit - 1) % options.length];
   return fill(line, { title: costume.title, n: costume.n ?? '', thing: costume.thing ?? '' });
 }

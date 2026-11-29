@@ -11,6 +11,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
 const prefersReducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 const LINE_GAP_MS = 750;
+const wide = () => globalThis.matchMedia?.('(min-width: 901px)').matches ?? true;
 
 function drawShapes(group, shapes) {
   group.replaceChildren();
@@ -53,7 +54,6 @@ export function startStage({ i18n, memory, sound, data }) {
   function renderStrip() {
     const shown = clip(verdict.path || location.pathname, 90);
     $('asked-path').textContent = shown;
-    $('asked').hidden = false;
     $('why').textContent = whyText();
     const exitBest = $('exit-best');
     if (verdict.best && verdict.best !== '/') {
@@ -70,11 +70,13 @@ export function startStage({ i18n, memory, sound, data }) {
     const sign = $('exit-sign');
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
-    $('easel-tonight').textContent = t('stage.tonight').toUpperCase();
+    $('easel-tonight').textContent = (costume.secret ? t('stage.secretRole') : t('stage.tonight')).toUpperCase();
     $('easel-by').textContent = t('stage.performedBy');
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
-    $('knock-label').textContent = state.knocks === 0 ? t('stage.knock') : t('stage.knockAgain', { n: state.knocks + 1 });
+    $('knock-label').textContent = state.knocks === 0 ? t('stage.knock') : t('stage.knockAgain', { n: Math.min(state.knocks + 1, 3) });
+    $('knock').disabled = state.knocks >= 3;
     $('pull').textContent = state.pulled ? t('stage.putBack') : t('stage.pull');
+    $('lights').textContent = t('stage.lightsOff');
     $('sound-label').textContent = sound.on ? t('strip.soundOn') : t('strip.soundOff');
   }
 
@@ -86,18 +88,19 @@ export function startStage({ i18n, memory, sound, data }) {
     if (visit === 1) {
       for (let k = 1; k <= state.knocks; k += 1) lines.push(['dir', t(`script.knock${k}`)]);
     } else {
-      lines.push(['dir', t(`script.visit${Math.min(visit, 5)}`, { n: visit })]);
+      const v = Math.min(visit, 5);
+      lines.push(['dir', t(`script.visit${v}Dir`)], ['say', t('script.who'), t(`script.visit${v}Say`, { n: visit })]);
     }
     if (!state.open) return lines;
     if (costume.blocked) {
       lines.push(['dir', t('script.blocked')]);
     } else {
       lines.push(['dir', t('script.enter', { costume: t(`costumes.${costume.type}`) })]);
-      lines.push(['say', who, costumeLine(costume, i18n.lines)]);
+      if (costume.secret) lines.push(['dir', t('script.secret')]);
+      lines.push(['say', who, costumeLine(costume, i18n.lines, visit)]);
     }
     lines.push(['whisper', who, t('script.whisper'), whyText()]);
-    lines.push(['dir', t('script.points')]);
-    lines.push(['exit', t('script.exit', { page: pageName(best) }), best]);
+    lines.push(['exit', t('script.exit', { page: pageName(best) }), best, t('script.points')]);
     for (const e of state.events) {
       if (e === 'pulled') lines.push(['dir', t('script.pulled')], ['say', who, t('script.pulledLine')]);
       if (e === 'restored') lines.push(['dir', t('script.restored')]);
@@ -125,6 +128,10 @@ export function startStage({ i18n, memory, sound, data }) {
       words.textContent = kind === 'whisper' ? c : b;
       li.append(words);
     } else if (kind === 'exit') {
+      const how = document.createElement('span');
+      how.className = 'line__how line__how--block';
+      how.textContent = c;
+      li.append(how);
       const link = document.createElement('a');
       link.href = b;
       link.className = 'line__exit';
@@ -138,6 +145,7 @@ export function startStage({ i18n, memory, sound, data }) {
 
   function lineText([kind, a, b, c]) {
     if (kind === 'whisper') return `${a}, ${b}: ${c}`;
+    if (kind === 'exit') return `${c} ${a}`;
     if (kind === 'say') return `${a}: ${b}`;
     return a;
   }
@@ -152,6 +160,11 @@ export function startStage({ i18n, memory, sound, data }) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
       $('announcer').textContent = fresh.map(lineText).join(' ');
+      // Side-by-side layout: keep the newest line in view so the payoff never lands below the fold.
+      const last = list.lastElementChild;
+      if (last && wide() && last.getBoundingClientRect().bottom > innerHeight) {
+        last.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
     }
   }
 
@@ -172,20 +185,53 @@ export function startStage({ i18n, memory, sound, data }) {
   }
 
   // ---- The stage picture.
+  function lostFlats() {
+    const group = $('lost-flats');
+    group.replaceChildren();
+    if (visit < 5) return;
+    const here = verdict.path || location.pathname;
+    const others = memory.load().lost.filter((item) => item.path !== here).slice(0, 2);
+    const spots = [[92, 386, -4], [176, 392, 3]];
+    others.forEach((item, i) => {
+      const [x, y, angle] = spots[i];
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.setAttribute('transform', `translate(${x} ${y}) rotate(${angle} 36 26)`);
+      const shapes = [
+        { tag: 'rect', attrs: { width: 72, height: 54, fill: '#c9a46c', stroke: '#8a6a3e', 'stroke-width': 1.5 } },
+        { tag: 'rect', attrs: { x: 22, y: -5, width: 28, height: 9, fill: '#eee6cf', opacity: 0.8 } },
+        { tag: 'text', attrs: { x: 36, y: 31, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#25314d', class: 'mk' }, text: clip(item.path, 12) },
+      ];
+      drawShapes(g, shapes);
+      group.append(g);
+    });
+  }
+
   function dress() {
     $('flat-board').setAttribute('d', boardPath(costume.seed, visit >= 3));
     drawShapes($('costume-art'), costumeArt(costume));
     stage.classList.toggle('is-torn', visit >= 3);
     stage.classList.toggle('is-secret', Boolean(costume.secret));
+    stage.classList.toggle('is-house-up', visit >= 5);
+    lostFlats();
   }
 
-  function openCurtain() {
-    state.open = true;
-    stage.classList.add('is-open');
-    sound.play('curtain');
+  function showStageControls() {
     $('knock').hidden = true;
     $('knock-hint').hidden = true;
     $('pull').hidden = costume.blocked;
+    $('lights').hidden = false;
+  }
+
+  function openCurtain() {
+    const hadFocus = document.activeElement === $('knock');
+    state.open = true;
+    stage.classList.add('is-open');
+    sound.play('curtain');
+    showStageControls();
+    // The knock button disappears; hand keyboard focus to the next thing to do instead of dropping it.
+    if (hadFocus) ($('pull').hidden ? $('lights') : $('pull')).focus({ preventScroll: true });
+    const r = stage.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     revealAll();
   }
 
@@ -231,10 +277,14 @@ export function startStage({ i18n, memory, sound, data }) {
     $('curtain-call').hidden = false;
   }
 
-  // ---- Small life on stage: the ghost's eyes follow the pointer and blink; the ghost light can be switched off.
+  // ---- Small life on stage: eyes follow the pointer and blink (through the curtain seam before the show).
   function liven() {
     const svg = stage.querySelector('svg');
-    const eyes = [...stage.querySelectorAll('.ghost__eye')];
+    const eyes = [...stage.querySelectorAll('.ghost__eye, .peek__eye')].map((el) => ({
+      el,
+      ry: el.getAttribute('ry'),
+      reach: el.classList.contains('peek__eye') ? 1.2 : 4,
+    }));
     if (prefersReducedMotion() || !svg || !eyes.length) return;
     let frame = 0;
     window.addEventListener('pointermove', (e) => {
@@ -242,40 +292,42 @@ export function startStage({ i18n, memory, sound, data }) {
       frame = requestAnimationFrame(() => {
         frame = 0;
         const r = svg.getBoundingClientRect();
-        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * 0.55)) / (r.width / 2)));
-        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.3)) / (r.height / 2)));
-        for (const eye of eyes) eye.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * 0.53)) / (r.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.35)) / (r.height / 2)));
+        for (const eye of eyes) eye.el.setAttribute('transform', `translate(${(dx * eye.reach).toFixed(1)} ${(dy * eye.reach * 0.75).toFixed(1)})`);
       });
     }, { passive: true });
     const blink = () => {
-      for (const eye of eyes) eye.setAttribute('ry', '1.5');
-      setTimeout(() => { for (const eye of eyes) eye.setAttribute('ry', '10'); }, 140);
+      for (const eye of eyes) eye.el.setAttribute('ry', String(eye.ry * 0.15));
+      setTimeout(() => { for (const eye of eyes) eye.el.setAttribute('ry', eye.ry); }, 140);
       setTimeout(blink, 2600 + Math.random() * 4200);
     };
     setTimeout(blink, 2000);
   }
 
+  // The superstition says never switch off the ghost light. Someone always does.
   function lightsOut() {
     if (stage.classList.contains('is-dark')) return;
     stage.classList.add('is-dark');
     sound.play('fall');
-    state.events.push('lights');
-    state.revealed = model().length;
-    renderScript();
-    setTimeout(() => stage.classList.remove('is-dark'), 1800);
+    if (state.open) {
+      state.events.push('lights');
+      state.revealed = model().length;
+      renderScript();
+    }
+    setTimeout(() => stage.classList.remove('is-dark'), 2400);
   }
 
   // ---- Wire up.
   dress();
   liven();
+  const alive = () => stage.classList.add('is-alive');
+  if (document.readyState === 'complete') setTimeout(alive, 1500);
+  else window.addEventListener('load', () => setTimeout(alive, 1500), { once: true });
   renderStrip();
-  $('tools').hidden = false;
-  $('actions').hidden = false;
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');
-    $('knock').hidden = true;
-    $('knock-hint').hidden = true;
-    $('pull').hidden = costume.blocked;
+    showStageControls();
     state.revealed = 2;
     renderScript({ announce: false });
     revealAll(prefersReducedMotion() ? 0 : 450);
@@ -291,10 +343,11 @@ export function startStage({ i18n, memory, sound, data }) {
   $('back').addEventListener('click', () => history.back());
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && state.open && !state.pulled) togglePull();
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-    if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key || '').toLowerCase() === 'l') lightsOut();
   });
+  // Pointer shortcuts on the picture; every one of them also has a real button in the prompt book.
   $('ghostlight').addEventListener('click', lightsOut);
+  $('lights').addEventListener('click', lightsOut);
+  for (const id of ['curtain', 'peek']) $(id).addEventListener('click', () => { if (!state.open) knock(); });
   $('sound').addEventListener('click', async () => {
     const on = await sound.setOn(!sound.on);
     $('sound').setAttribute('aria-pressed', String(on));

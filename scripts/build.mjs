@@ -67,6 +67,8 @@ async function main() {
   const outputs = Object.keys(result.metafile.outputs).map((p) => `/${path.relative(dist, path.join(root, p)).split(path.sep).join('/')}`);
   const js = outputs.find((p) => p.endsWith('.js'));
   const css = outputs.find((p) => p.endsWith('.css'));
+  const displayFont = outputs.find((p) => p.includes('/fonts/im-fell-english'));
+  const preload = displayFont ? `<link rel="preload" href="${displayFont}" as="font" type="font/woff2" crossorigin>` : '';
 
   // 3. Static files.
   await cp(path.join(root, 'public'), dist, { recursive: true });
@@ -122,6 +124,7 @@ async function main() {
       .replaceAll('{{title}}', escapeHtml(title))
       .replace(/\{\{description\}\}/g, escapeHtml(en.meta.description))
       .replaceAll('{{canonical}}', p.path === null ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.origin}${p.path}">`)
+      .replace('{{preload}}', preload)
       .replace('{{css}}', css)
       .replace('{{js}}', js)
       .replace('{{bodyClass}}', p.path === null ? 'is-404' : 'is-page')

@@ -13,7 +13,7 @@ test('the address picks the costume', () => {
   const cases = {
     '/pricing': 'pricing', '/our-pricing-plans': 'pricing', '/login': 'login', '/admin/settings': 'login', '/shop/cart': 'shop',
     '/careers': 'careers', '/events/2026': 'events', '/contact': 'contact', '/docs/api': 'docs', '/about': 'about',
-    '/blog/my-first-post': 'article', '/how-i-learned-to-stop-worrying': 'article', '/tickts': 'generic', '/12345': 'numbers',
+    '/blog/my-first-post': 'article', '/how-i-learned-to-stop-worrying': 'article', '/tickts': 'pricing', '/Cast': 'about', '/contcat': 'contact', '/xkcdq': 'generic', '/12345': 'numbers',
     '/wp-admin': 'vault', '/.env': 'vault', '/404': 'self404', '/this-does-not-exist': 'literal',
   };
   for (const [p, type] of Object.entries(cases)) assert.equal(dress(p).type, type, p);
@@ -44,6 +44,12 @@ test('blocked words: no costume, nothing repeated in big letters', () => {
   assert.equal(c.type, 'blank');
   const text = costumeArt(c).filter((s) => s.tag === 'text').map((s) => s.text).join(' ');
   assert.ok(!/fuck/i.test(text));
+});
+
+test('a return visit gets a different line from the same costume', () => {
+  const c = dress('/pricing-for-teams');
+  const seen = new Set([1, 2, 3].map((v) => costumeLine(c, lines, v)));
+  assert.equal(seen.size, 3);
 });
 
 test('offline gets the radio', () => {

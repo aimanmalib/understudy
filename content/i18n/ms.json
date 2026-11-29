@@ -81,7 +81,7 @@
     "knock": "Ketuk tiga kali",
     "knockAgain": "Ketuk lagi ({n} daripada 3)",
     "knockHint": "Di teater lama, tiga ketukan pada lantai pentas memulakan persembahan.",
-    "pull": "Tarik kostum",
+    "pull": "Tarik kostum (Esc)",
     "putBack": "Biar dia cuba lagi",
     "forget": "Lupakan saya",
     "forgotten": "Sudah dilupakan. Pelakon ganti tak pernah kenal anda.",
@@ -95,7 +95,9 @@
     "curtainCall": "Tunduk hormat: alamat sesat malam ini",
     "curtainCallEmpty": "Tiada orang lain sesat malam ini. Cuma anda.",
     "leadsTo": "menuju ke",
-    "secretFound": "Watak rahsia. Ia tiada dalam program."
+    "secretFound": "Watak rahsia. Ia tiada dalam program.",
+    "lightsOff": "Padam lampu hantu",
+    "secretRole": "Watak rahsia"
   },
   "script": {
     "act": "BABAK I, ADEGAN 404.",
@@ -111,14 +113,19 @@
     "pulled": "(Kadbod jatuh rata. Di belakangnya, memang tak pernah ada halaman.)",
     "pulledLine": "Yalah. Ini 404. Tapi 404 yang bagus, kan?",
     "blocked": "(Pelakon ganti memandang alamat itu, dan enggan memakai kostum yang itu.)",
-    "visit2": "(Pelakon ganti mengenali anda.) Awak lagi? Kadbod ni dah makin lembik, tapi persembahan diteruskan.",
-    "visit3": "(Satu bucu kostum terkoyak dan melayang jatuh ke dalam pit.) Kali ketiga malam ini. Kadbod sudah kalah.",
-    "visit4": "(Pelakon ganti menghulurkan sebatang pen penanda.) Awak dah lebih kenal pentas ini daripada saya. Awak tulis babaknya.",
-    "visit5": "(Lampu panggung menyala separuh.) Awak dah sesat di sini {n} kali malam ini. Tunduk hormat.",
     "offline": "(Rangkaian terlepas isyaratnya. Pelakon ganti meneruskan dari ingatan.)",
     "restored": "(Pelakon ganti mengutip semula kadbod itu, menepuk habuknya, dan meneruskan lakonan.)",
     "lightsOut": "(Seseorang memadam lampu hantu. Dalam gelap, terdengar satu suara kecil.)",
-    "lightsLine": "Tolonglah jangan. Itu saja lampu yang kami ada. (Lampu menyala semula.)"
+    "lightsLine": "Tolonglah jangan. Itu saja lampu yang kami ada. (Lampu menyala semula.)",
+    "visit2Dir": "(Pelakon ganti mengenali anda.)",
+    "visit2Say": "Awak lagi? Kadbod ni dah makin lembik, tapi persembahan diteruskan.",
+    "visit3Dir": "(Satu bucu kostum terkoyak dan melayang jatuh ke dalam pit.)",
+    "visit3Say": "Kali ketiga malam ini. Kadbod sudah kalah.",
+    "visit4Dir": "(Pelakon ganti menghulurkan sebatang pen penanda.)",
+    "visit4Say": "Awak dah lebih kenal pentas ini daripada saya. Awak tulis babaknya.",
+    "visit5Dir": "(Lampu panggung menyala separuh. Pelakon ganti tunduk hormat.)",
+    "visit5Say": "Awak dah sesat di sini {n} kali malam ini. Tunduk hormat: halaman yang awak hilangkan kembali ke pentas.",
+    "secret": "(Watak rahsia. Ia tiada dalam program.)"
   },
   "costumes": {
     "pricing": "halaman harga",

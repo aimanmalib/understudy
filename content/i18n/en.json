@@ -81,7 +81,7 @@
     "knock": "Knock three times",
     "knockAgain": "Knock again ({n} of 3)",
     "knockHint": "In old theatres, three knocks on the stage floor start the show.",
-    "pull": "Pull the costume off",
+    "pull": "Pull the costume off (Esc)",
     "putBack": "Let it try again",
     "forget": "Forget me",
     "forgotten": "Forgotten. The understudy has never met you.",
@@ -95,7 +95,9 @@
     "curtainCall": "Curtain call: tonight's lost addresses",
     "curtainCallEmpty": "Nobody else got lost tonight. Just you.",
     "leadsTo": "leads to",
-    "secretFound": "A secret role. It isn't on the programme."
+    "secretFound": "A secret role. It isn't on the programme.",
+    "lightsOff": "Switch off the ghost light",
+    "secretRole": "Secret role"
   },
   "script": {
     "act": "ACT I, SCENE 404.",
@@ -111,14 +113,19 @@
     "pulled": "(The cardboard falls flat. Behind it, there was never a page.)",
     "pulledLine": "Fine. It's a 404. But it was a good 404, wasn't it?",
     "blocked": "(The understudy looks at the address, and declines to wear that one.)",
-    "visit2": "(The understudy recognises you.) You again? The cardboard is getting soft, but the show goes on.",
-    "visit3": "(A corner of the costume tears off and drifts into the pit.) Third time tonight. The cardboard is losing.",
-    "visit4": "(The understudy hands you a marker.) You know this stage better than I do by now. You write the scene.",
-    "visit5": "(The house lights come up halfway.) You've been lost here {n} times tonight. Curtain call.",
     "offline": "(The network missed its cue. The understudy carries on from memory.)",
     "restored": "(The understudy picks the cardboard back up, brushes it off, and carries on.)",
     "lightsOut": "(Someone switches off the ghost light. In the dark, a small voice.)",
-    "lightsLine": "Please don't. It's the only light we have. (The light comes back on.)"
+    "lightsLine": "Please don't. It's the only light we have. (The light comes back on.)",
+    "visit2Dir": "(The understudy recognises you.)",
+    "visit2Say": "You again? The cardboard is getting soft, but the show goes on.",
+    "visit3Dir": "(A corner of the costume tears off and drifts into the pit.)",
+    "visit3Say": "Third time tonight. The cardboard is losing.",
+    "visit4Dir": "(The understudy hands you a marker.)",
+    "visit4Say": "You know this stage better than I do by now. You write the scene.",
+    "visit5Dir": "(The house lights come up halfway. The understudy takes a bow.)",
+    "visit5Say": "You've been lost here {n} times tonight. Curtain call: the pages you lost are back on stage.",
+    "secret": "(A secret role. It isn't on the programme.)"
   },
   "costumes": {
     "pricing": "pricing page",

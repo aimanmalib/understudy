@@ -5,7 +5,7 @@
       <p class="strip__code" aria-hidden="true">404</p>
       <div class="strip__text">
         <h1 class="strip__title" data-i18n="strip.title">{{t:strip.title}}</h1>
-        <p class="strip__asked" id="asked" hidden><span data-i18n="strip.asked">{{t:strip.asked}}</span> <code class="strip__path" id="asked-path"></code></p>
+        <p class="strip__asked needs-js" id="asked"><span data-i18n="strip.asked">{{t:strip.asked}}</span> <code class="strip__path" id="asked-path"></code></p>
         <p class="strip__why" id="why">{{t:strip.generic}}</p>
       </div>
     </div>
@@ -15,7 +15,7 @@
       <button class="exit" type="button" id="back" hidden><span aria-hidden="true">← </span><span data-i18n="strip.back">{{t:strip.back}}</span></button>
       <a class="exit" id="exit-search" href="/search"><span aria-hidden="true">⌕ </span><span data-i18n="strip.search">{{t:strip.search}}</span></a>
     </nav>
-    <div class="tools" id="tools" hidden>
+    <div class="tools needs-js" id="tools">
       <button type="button" class="tool" id="sound" aria-pressed="false"><span class="tool__icon" aria-hidden="true"></span><span id="sound-label">{{t:strip.soundOff}}</span></button>
       <div class="langs" role="group" aria-label="{{t:strip.language}}" data-i18n-label="strip.language">
         <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
@@ -38,6 +38,7 @@
           <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".62"/><stop offset=".18" stop-color="#ffd58a" stop-opacity=".26"/><stop offset=".55" stop-color="#ffc36b" stop-opacity=".07"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-pool"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-house" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".2"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-vignette" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
           <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b27a"/><stop offset="1" stop-color="#b48d55"/></linearGradient>
           <linearGradient id="g-ghost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e7"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
@@ -65,6 +66,7 @@
             <path d="M650 446l20-92 18 92zM700 446l26-128 24 128zM760 446l18-80 16 80z" fill="#1d2a1f" stroke="#141c15" stroke-width="2"/>
             <rect x="640" y="440" width="170" height="8" fill="#2a1f18"/>
           </g>
+          <g id="lost-flats" class="lost-flats"></g>
           <ellipse class="ghost-shadow" cx="640" cy="300" rx="110" ry="150" fill="url(#g-shadow)"/>
         </g>
         <g class="upstage" stroke="#120c09" stroke-width="2">
@@ -97,6 +99,13 @@
           <rect x="70" y="474" width="820" height="8" fill="#c9a45c" opacity=".85"/>
         </g>
 
+        <g id="peek" class="peek">
+          <path d="M480 236c-7 18-9 44-9 66s2 48 9 66c7-18 9-44 9-66s-2-48-9-66z" fill="#0b0605"/>
+          <path d="M480 262c-5 12-6 26-6 40s1 28 6 40c5-12 6-26 6-40s-1-28-6-40z" fill="#e8e1d4"/>
+          <ellipse class="peek__eye" cx="477.5" cy="296" rx="1.9" ry="4.2" fill="#1d1613"/>
+          <ellipse class="peek__eye" cx="483.5" cy="296" rx="1.9" ry="4.2" fill="#1d1613"/>
+        </g>
+
         <path class="pelmet" d="M0 0H960V58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0Z" fill="#6d0f1d"/>
         <path d="M960 58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0" fill="none" stroke="#c9a45c" stroke-width="3"/>
         <rect x="0" y="0" width="70" height="640" fill="url(#g-pillar)"/>
@@ -122,7 +131,7 @@
           <line x1="762" y1="422" x2="862" y2="422" stroke="#8a1426" stroke-width="1.5"/>
           <text x="812" y="450" class="easel__path" text-anchor="middle" id="easel-path">/ . . .</text>
           <text x="812" y="505" class="easel__code" text-anchor="middle">404</text>
-          <text x="812" y="528" class="easel__by" text-anchor="middle" id="easel-by">performed by the understudy</text>
+          <text x="812" y="528" class="easel__by" text-anchor="middle" id="easel-by" textLength="118" lengthAdjust="spacingAndGlyphs">performed by the understudy</text>
         </g>
 
         <g id="ghostlight" class="ghostlight">
@@ -145,7 +154,15 @@
           </g>
         </g>
 
+        <rect class="house-wash" width="960" height="640" fill="url(#g-house)" pointer-events="none"/>
         <rect width="960" height="640" fill="url(#g-vignette)" pointer-events="none"/>
+        <rect class="blackout" width="960" height="640" fill="#030202" pointer-events="none"/>
+        <g class="dark-eyes dark-eyes--stage" pointer-events="none">
+          <ellipse cx="507.6" cy="179" rx="7.7" ry="11.8" fill="#fff4cf"/><ellipse cx="552.4" cy="179" rx="7.7" ry="11.8" fill="#fff4cf"/>
+        </g>
+        <g class="dark-eyes dark-eyes--peek" pointer-events="none">
+          <ellipse cx="477.5" cy="296" rx="2.4" ry="4.6" fill="#fff4cf"/><ellipse cx="483.5" cy="296" rx="2.4" ry="4.6" fill="#fff4cf"/>
+        </g>
       </svg>
     </figure>
   </div>
@@ -153,19 +170,20 @@
   <section class="book" aria-labelledby="book-title">
     <div class="book__page">
       <h2 class="book__title" id="book-title" data-i18n="stage.promptbook">{{t:stage.promptbook}}</h2>
-      <ol class="script" id="script">
-        <li class="line line--act" data-i18n="script.act">{{t:script.act}}</li>
-        <li class="line line--dir" data-i18n="script.dark">{{t:script.dark}}</li>
-      </ol>
-      <div class="book__actions" id="actions" hidden>
+      <div class="book__actions needs-js" id="actions">
         <button type="button" class="btn btn--knock" id="knock"><span class="knocks" aria-hidden="true"><i></i><i></i><i></i></span><span id="knock-label">{{t:stage.knock}}</span></button>
         <button type="button" class="btn btn--quiet" id="pull" hidden>{{t:stage.pull}}</button>
+        <button type="button" class="btn btn--quiet" id="lights" hidden>{{t:stage.lightsOff}}</button>
       </div>
-      <p class="book__hint" id="knock-hint" data-i18n="stage.knockHint">{{t:stage.knockHint}}</p>
+      <p class="book__hint needs-js" id="knock-hint" data-i18n="stage.knockHint">{{t:stage.knockHint}}</p>
       <form class="marker" id="marker" action="/search" method="get" role="search" hidden>
         <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
         <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>
       </form>
+      <ol class="script" id="script">
+        <li class="line line--act" data-i18n="script.act">{{t:script.act}}</li>
+        <li class="line line--dir" data-i18n="script.dark">{{t:script.dark}}</li>
+      </ol>
       <div class="curtain-call" id="curtain-call" hidden>
         <h3 class="curtain-call__title" data-i18n="stage.curtainCall">{{t:stage.curtainCall}}</h3>
         <ol class="curtain-call__list" id="curtain-call-list"></ol>
