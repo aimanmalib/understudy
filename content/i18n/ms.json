@@ -72,7 +72,8 @@
     "deepUnknown": "Tiada satu pun daripada {depth} bahagian alamat ini sepadan dengan halaman di sini.",
     "unknown": "Tiada halaman di sini pernah bernama “{seg}”. Mungkin ia sudah berpindah, tak pernah wujud, atau tersalah taip.",
     "offline": "Anda di luar talian, dan alamat ini tidak disimpan untuk kegunaan luar talian. Halaman yang pernah anda lawati masih boleh dibuka.",
-    "blockedWord": "Tiada halaman di sini dengan nama itu."
+    "blockedWord": "Tiada halaman di sini dengan nama itu.",
+    "statusCode": "{code} ialah kod status HTTP ({name}), bukan halaman. Halaman di sini ada nama, bukan nombor."
   },
   "pageRef": "{name} ({path})",
   "stage": {
@@ -182,7 +183,12 @@
     "chandelier": "candelier",
     "roses": "jambak bunga",
     "interval": "papan rehat",
-    "greenroom": "pintu bilik hijau"
+    "greenroom": "pintu bilik hijau",
+    "teapot": "teko (status 418)",
+    "faint": "ralat pelayan (status 500)",
+    "gone": "nota pindah (status 410)",
+    "fine": "papan semuanya OK (status 200)",
+    "void": "tiada apa-apa (null)"
   },
   "playbill": {
     "easel1": "setiap alamat",

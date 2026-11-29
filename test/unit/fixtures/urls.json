@@ -83,6 +83,8 @@
     { "path": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "kind": "tooLong", "best": null },
     { "path": "/12345", "kind": "numbers", "best": null },
     { "path": "/42", "kind": "numbers", "best": null },
+    { "path": "/418", "kind": "statusCode", "best": null },
+    { "path": "/500", "kind": "statusCode", "best": null },
     { "path": "/asdf", "kind": "mash", "best": null },
     { "path": "/asdfgh", "kind": "mash", "best": null },
     { "path": "/qwerty", "kind": "mash", "best": null },

@@ -20,6 +20,13 @@ const EXTENSIONS = {
   cgi: 'CGI scripts', pl: 'Perl', py: 'Python files', rb: 'Ruby files', htm: 'old-style .htm pages', html: '.html pages',
   shtml: 'server-side includes', cfm: 'ColdFusion', json: 'JSON files', xml: 'XML files', txt: 'text files', md: 'Markdown files',
 };
+// Status codes people type to test a 404 page. The name stays in English: it is the code's name, not prose.
+const STATUS_CODES = {
+  200: 'OK', 201: 'Created', 204: 'No Content', 301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified',
+  400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 405: 'Method Not Allowed', 408: 'Request Timeout', 410: 'Gone',
+  418: "I'm a teapot", 429: 'Too Many Requests', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error',
+  502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout',
+};
 const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedc', 'poiuytrewq', 'lkjhgfdsa', 'mnbvcxz'];
 const MAX_SANE_LENGTH = 80;
 
@@ -163,7 +170,9 @@ export function diagnose(rawPath, ctx) {
   if (ctx.absent.has(seg)) return done('absent', { seg: typedHead }, '/');
   if (ctx.synonymOf.has(seg)) return done('synonym', { seg: typedHead }, ctx.synonymOf.get(seg));
 
-  if (/^\d+$/.test(seg)) return done('numbers', { seg: typedHead });
+  if (/^\d+$/.test(seg)) {
+    return STATUS_CODES[seg] ? done('statusCode', { code: seg, name: STATUS_CODES[seg] }) : done('numbers', { seg: typedHead });
+  }
   if (isKeyboardRun(seg)) return done('mash', { seg: typedHead });
 
   const near = nearest(seg, ctx.candidates);

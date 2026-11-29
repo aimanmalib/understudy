@@ -72,7 +72,8 @@
     "deepUnknown": "None of the {depth} parts of this address match a page here.",
     "unknown": "No page here has ever been called “{seg}”. It may have moved, never existed, or been mistyped.",
     "offline": "You're offline, and this address wasn't saved for offline use. Pages you've already visited still open.",
-    "blockedWord": "No page here goes by that name."
+    "blockedWord": "No page here goes by that name.",
+    "statusCode": "{code} is an HTTP status code ({name}), not a page. Pages here have names, not numbers."
   },
   "pageRef": "{name} ({path})",
   "stage": {
@@ -182,7 +183,12 @@
     "chandelier": "chandelier",
     "roses": "bouquet",
     "interval": "interval sign",
-    "greenroom": "green room door"
+    "greenroom": "green room door",
+    "teapot": "teapot (status 418)",
+    "faint": "server error (status 500)",
+    "gone": "forwarding note (status 410)",
+    "fine": "everything-is-OK sign (status 200)",
+    "void": "nothing at all (null)"
   },
   "playbill": {
     "easel1": "every missing",

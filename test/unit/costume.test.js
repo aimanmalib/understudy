@@ -24,6 +24,7 @@ test('secret roles are found, and are not on the programme', () => {
   const secrets = {
     '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost',
     '/understudy': 'mirror', '/romeo': 'balcony', '/phantom': 'chandelier', '/encore': 'roses', '/intermission': 'interval', '/backstage': 'greenroom',
+    '/418': 'teapot', '/500': 'faint', '/410': 'gone', '/200': 'fine', '/null': 'void', '/undefined': 'void', '/503': 'interval',
   };
   for (const [p, type] of Object.entries(secrets)) {
     const c = dress(p);
@@ -32,7 +33,8 @@ test('secret roles are found, and are not on the programme', () => {
   }
   const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
   for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room']) assert.ok(!programme.includes(word), word);
-  assert.equal(SECRET_ROLE_TYPES.length, 11);
+  assert.equal(SECRET_ROLE_TYPES.length, 16);
+  assert.equal(dress('/NaN').title, 'NaN');
   assert.equal(new Set([...ORDINARY_ROLES, ...SECRET_ROLE_TYPES]).size, ORDINARY_ROLES.length + SECRET_ROLE_TYPES.length);
 });
 

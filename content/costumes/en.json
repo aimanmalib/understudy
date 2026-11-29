@@ -112,6 +112,21 @@
     ],
     "greenroom": [
       "You found the green room. It isn't green. Nobody knows why. Please don't tell the lead I let you in."
+    ],
+    "teapot": [
+      "Four-eighteen: I'm a teapot. Short and stout, and made of cardboard. I will not brew your coffee, and I will not be your page."
+    ],
+    "faint": [
+      "Five hundred. Internal server error. (The understudy faints. A long pause. The understudy gets up.) Sorry. Something went wrong backstage. The show goes on."
+    ],
+    "gone": [
+      "Four-ten: gone. Not missing. Gone. It packed its bags and left no forwarding address. Late submissions get this one too."
+    ],
+    "fine": [
+      "Two hundred: OK! Everything is OK! This page definitely exists and I am definitely it. (Your browser's tools say 404. Your browser's tools are right.)"
+    ],
+    "void": [
+      "Tonight, in the role of {title}: nobody. (The understudy stands very still and plays nothing at all. It is a moving performance.)"
     ]
   }
 }

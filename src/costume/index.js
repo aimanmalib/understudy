@@ -17,7 +17,15 @@ export const SECRET_ROLES = {
   encore: 'roses', bravo: 'roses', 'standing-ovation': 'roses', applause: 'roses',
   intermission: 'interval', interval: 'interval', 'the-interval': 'interval',
   'green-room': 'greenroom', greenroom: 'greenroom', backstage: 'greenroom', 'dressing-room': 'greenroom',
+  // What developers type first on a 404 page: status codes and the values code writes when something is missing.
+  418: 'teapot', teapot: 'teapot', 'im-a-teapot': 'teapot', coffee: 'teapot',
+  500: 'faint', 502: 'faint', 'internal-server-error': 'faint', 'server-error': 'faint', crash: 'faint',
+  410: 'gone',
+  200: 'fine', '200-ok': 'fine',
+  null: 'void', undefined: 'void', nan: 'void', nil: 'void',
+  503: 'interval',
 };
+const CODE_VALUES = { null: 'null', undefined: 'undefined', nan: 'NaN', nil: 'nil' };
 
 /** Every role, for the repertoire count: ordinary costumes first, then the secret ones. */
 export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal'];
@@ -56,10 +64,10 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.blocked) return make('blank', { blocked: true, title: '' });
   if (verdict.kind === 'self404') return make('self404');
   if (verdict.kind === 'literal') return make('literal');
-  const secret = segs.map((s) => SECRET_ROLES[s]).find(Boolean);
-  if (secret) return make(secret, { secret: true });
+  const hit = segs.find((s) => Object.prototype.hasOwnProperty.call(SECRET_ROLES, s));
+  if (hit) return make(SECRET_ROLES[hit], { secret: true, ...(CODE_VALUES[hit] ? { title: CODE_VALUES[hit] } : {}) });
   if (verdict.kind === 'bot') return make('vault', { thing: verdict.info.thing });
-  if (verdict.kind === 'numbers') return make('numbers', { n: clip(segs[0], 12) });
+  if (verdict.kind === 'numbers' || verdict.kind === 'statusCode') return make('numbers', { n: clip(segs[0], 12) });
   // What judges type most: a hand across the keyboard, or "test". Both get a costume of their own.
   if (verdict.kind === 'mash') return make('keyboard', { title: clip(segs[0].replace(/[^a-z0-9]/g, ''), 24) });
   if (verdict.kind === 'testWord') return make('testcard', { title: clip(verdict.segments[0], 24) });

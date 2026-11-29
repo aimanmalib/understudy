@@ -320,6 +320,47 @@ const DRAW = {
     s.push(textShape(W / 2, 156, 'GREEN ROOM', { size: 14, fill: '#f2ead8' }));
     s.push(textShape(W / 2, 222, 'Cast only (and you)', { size: 12, fill: FADED }));
   },
+  teapot(s) {
+    s.push(textShape(W / 2, 30, '418', { size: 20, fill: RED }));
+    s.push(path('M232 108c22-4 30-22 34-40l10 3c-4 26-18 46-44 52z', { fill: '#efe6d2', sw: 3 }));
+    s.push(path('M86 104c-34-2-40 50 6 58', { sw: 6 }));
+    s.push({ tag: 'ellipse', attrs: { cx: 158, cy: 128, rx: 78, ry: 56, fill: '#efe6d2', stroke: INK, 'stroke-width': 3.2 } });
+    s.push(path('M112 82q46-30 92 0z', { fill: '#d8cbb0', sw: 3 }), circle(158, 62, 8, { fill: '#d8cbb0', sw: 2.6 }));
+    s.push(path('M268 56q-8-10 0-20t0-20M282 62q-8-10 0-20', { stroke: FADED, sw: 2.2 }));
+    s.push(textShape(158, 136, "I'm a teapot", { size: 18 }));
+    s.push(textShape(W / 2, 214, 'short and stout', { size: 13, fill: FADED }));
+  },
+  faint(s) {
+    s.push(textShape(W / 2, 34, '500', { size: 26, fill: RED }));
+    s.push(textShape(W / 2, 56, 'Internal Server Error', { size: 13, fill: FADED }));
+    s.push(path('M92 186c-34 0-34-50 0-50h104l8 7-8 7 8 7-8 7 8 7-8 7 8 8z', { fill: '#efe6d2', sw: 2.6 }));
+    s.push(path('M84 148l10 10M94 148l-10 10M84 166l10 10M94 166l-10 10', { sw: 2.4 }));
+    s.push(path('M66 120q8-12 16 0t16 0M106 110q8-12 16 0', { stroke: FADED, sw: 2 }));
+    s.push(line(40, 192, 260, 192, { sw: 2 }));
+    s.push(textShape(W / 2, 220, '(faints)', { size: 15, fill: RED }));
+  },
+  gone(s, c, rng) {
+    s.push(rough(rng, 50, 30, 200, 112, { fill: '#efe6d2', sw: 3 }));
+    s.push(circle(150, 40, 6, { fill: RED, sw: 0 }));
+    s.push(textShape(W / 2, 92, 'GONE', { size: 42, fill: RED }));
+    s.push(textShape(W / 2, 120, 'no forwarding address', { size: 13 }));
+    s.push(rough(rng, 186, 164, 64, 42, { fill: '#8a5a33', sw: 2.6 }), path('M206 164v-9h24v9', { sw: 2.6 }));
+    s.push(path('M60 196h104M150 188l14 8-14 8', { stroke: FADED, sw: 2.2 }));
+    s.push(textShape(110, 224, 'status 410', { size: 12, fill: FADED, font: 'mono' }));
+  },
+  fine(s) {
+    const green = '#2f7d4f';
+    s.push(textShape(W / 2, 40, '200', { size: 24, fill: green }));
+    s.push(textShape(W / 2, 122, 'OK', { size: 76, fill: green }));
+    s.push(path('M214 70q-9 13 0 18q9-5 0-18z', { fill: '#9cc9e8', stroke: INK, sw: 1.6 }));
+    s.push(textShape(W / 2, 168, 'everything is fine', { size: 17 }));
+    s.push(textShape(W / 2, 200, '(it is not)', { size: 13, fill: RED }));
+  },
+  void(s, c) {
+    s.push({ tag: 'rect', attrs: { x: 56, y: 34, width: 188, height: 132, rx: 6, fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '12 9' } });
+    s.push(textShape(W / 2, 112, String(c.title || 'null').slice(0, 12), { size: 30, fill: FADED, font: 'mono' }));
+    s.push(textShape(W / 2, 206, '(nothing, played beautifully)', { size: 13, fill: RED }));
+  },
   blank(s) {
     s.push(textShape(W / 2, 128, '…', { size: 44, fill: FADED }));
   },
