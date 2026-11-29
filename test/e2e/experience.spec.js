@@ -114,6 +114,7 @@ test('before the show, the understudy whispers the address through the curtain (
 });
 
 test('the call board: notes from earlier visitors, and pinning one for the next', async ({ page }, testInfo) => {
+  test.skip(Boolean(process.env.BASE_URL), 'pins a note; never on the live board, where visitors read them');
   await page.goto('/blog/my-first-post');
   await knockThrice(page);
   const board = page.locator('#callboard');
