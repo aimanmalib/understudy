@@ -192,7 +192,7 @@ const DRAW = {
       s.push(textShape(252, 170 + i * 18, 'BUSY', { size: 10, fill: RED }));
     }
   },
-  vault(s, c) {
+  vault(s) {
     s.push(textShape(W / 2, 30, 'VAULT', { size: 18 }));
     s.push(circle(150, 124, 82, { sw: 5 }), circle(150, 124, 64, { sw: 2.4 }));
     s.push(circle(150, 124, 22, { sw: 3 }));

@@ -1,5 +1,4 @@
 // Entry point for every page. The pages work without this file; it adds the show, languages and offline support.
-/* global __I18N_FILES__ */
 
 import routes from '../content/routes.json';
 import synonyms from '../content/synonyms.json';

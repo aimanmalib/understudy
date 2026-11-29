@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diagnose, prepare } from '../../src/diagnose.js';
-import { editDistance, describeEdit, nearest } from '../../src/match.js';
+import { editDistance, describeEdit } from '../../src/match.js';
 import { contentData, readJson } from './load.js';
 
 const ctx = prepare(contentData());
