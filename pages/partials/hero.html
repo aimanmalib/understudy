@@ -1,0 +1,51 @@
+<figure class="hero-stage" aria-hidden="true">
+  <svg viewBox="0 0 800 290" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <linearGradient id="h-velvet" x1="0" y1="0" x2="56" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#4e0a15"/><stop offset=".32" stop-color="#8f1a2b"/><stop offset=".5" stop-color="#b3283b"/><stop offset=".68" stop-color="#851626"/><stop offset="1" stop-color="#4e0a15"/></linearGradient>
+      <linearGradient id="h-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+      <radialGradient id="h-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".6"/><stop offset=".2" stop-color="#ffd58a" stop-opacity=".24"/><stop offset=".6" stop-color="#ffc36b" stop-opacity=".05"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="h-vig" cx=".5" cy=".55" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+      <linearGradient id="h-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a281c"/><stop offset="1" stop-color="#1b120d"/></linearGradient>
+    </defs>
+    <rect width="800" height="290" fill="#0b0607"/>
+    <rect x="44" y="26" width="712" height="206" fill="url(#h-velvet)"/>
+    <rect x="44" y="26" width="712" height="206" fill="url(#h-shade)"/>
+    <line x1="400" y1="26" x2="400" y2="232" stroke="#2c050b" stroke-width="3"/>
+    <rect x="44" y="227" width="712" height="6" fill="#c9a45c" opacity=".85"/>
+    <g class="peek peek--hero">
+      <path d="M400 104c-6 15-8 36-8 54s2 39 8 54c6-15 8-36 8-54s-2-39-8-54z" fill="#0b0605"/>
+      <path d="M400 126c-4 10-5 21-5 32s1 22 5 32c4-10 5-21 5-32s-1-22-5-32z" fill="#e8e1d4"/>
+      <g id="hero-eyes">
+        <ellipse class="peek__eye" cx="397.6" cy="153" rx="1.7" ry="3.8" fill="#1d1613"/>
+        <ellipse class="peek__eye" cx="402.6" cy="153" rx="1.7" ry="3.8" fill="#1d1613"/>
+      </g>
+    </g>
+    <path d="M0 0H800V36q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0Z" fill="#6d0f1d"/>
+    <path d="M800 36q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0q-33 24-66.7 0" fill="none" stroke="#c9a45c" stroke-width="2.5"/>
+    <rect x="0" y="0" width="44" height="290" fill="#120c0a"/>
+    <rect x="756" y="0" width="44" height="290" fill="#120c0a"/>
+    <rect x="0" y="233" width="800" height="57" fill="url(#h-floor)"/>
+    <g stroke="#140d09" stroke-width="2" opacity=".85"><line x1="0" y1="252" x2="800" y2="252"/><line x1="0" y1="272" x2="800" y2="272"/><line x1="150" y1="233" x2="150" y2="252"/><line x1="520" y1="252" x2="520" y2="272"/><line x1="300" y1="272" x2="300" y2="290"/></g>
+    <g class="onair onair--hero"><rect class="onair__box" x="56" y="44" width="96" height="28" rx="4"/><text class="onair__text onair__text--hero" x="104" y="63" text-anchor="middle">ON AIR</text></g>
+    <g><rect x="652" y="44" width="96" height="30" rx="4" fill="#0d2618" stroke="#9dff7a" stroke-width="2"/><text x="700" y="65" text-anchor="middle" class="hero-exit" data-i18n="stage.exitSign">{{t:stage.exitSign}}</text></g>
+    <g class="hero-easel">
+      <line x1="586" y1="150" x2="572" y2="284" stroke="#2b211a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="626" y1="150" x2="640" y2="284" stroke="#2b211a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="606" y1="150" x2="606" y2="280" stroke="#231b15" stroke-width="4" stroke-linecap="round"/>
+      <rect x="558" y="122" width="96" height="104" rx="3" fill="#ebe3d2" stroke="#2c221b" stroke-width="3"/>
+      <text x="606" y="140" text-anchor="middle" class="easel__tonight hero-easel__tonight" data-i18n="stage.tonight">{{t:stage.tonight}}</text>
+      <line x1="570" y1="147" x2="642" y2="147" stroke="#8a1426" stroke-width="1.2"/>
+      <text x="606" y="164" text-anchor="middle" class="hero-easel__line" data-i18n="playbill.easel1">{{t:playbill.easel1}}</text>
+      <text x="606" y="178" text-anchor="middle" class="hero-easel__line" data-i18n="playbill.easel2">{{t:playbill.easel2}}</text>
+      <text x="606" y="214" text-anchor="middle" class="easel__code hero-easel__code">404</text>
+    </g>
+    <g class="ghostlight">
+      <g class="glows"><circle class="glow" cx="210" cy="170" r="170" fill="url(#h-glow)"/></g>
+      <g stroke="#2d2622" stroke-width="5" stroke-linecap="round"><line x1="210" y1="232" x2="184" y2="284"/><line x1="210" y1="232" x2="236" y2="284"/><line x1="210" y1="232" x2="211" y2="286"/></g>
+      <rect x="207" y="184" width="6" height="52" rx="2" fill="#3a322d"/>
+      <circle cx="210" cy="170" r="10" fill="#fff6dc"/>
+      <g fill="none" stroke="#5b514a" stroke-width="1.8"><circle cx="210" cy="169" r="16"/><path d="M194 169h32M210 153v32"/></g>
+    </g>
+    <rect width="800" height="290" fill="url(#h-vig)"/>
+  </svg>
+</figure>

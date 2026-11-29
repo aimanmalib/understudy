@@ -58,8 +58,8 @@ body {
 }
 :lang(hi) { line-height: 1.75; }
 :lang(hi) :is(.strip__title, .page__title, .page__h2, .sheet__title, .playbill__lede) { font-family: var(--serif); font-weight: 700; }
-:lang(hi) :is(.book__title, .exit-sign__word, .easel__tonight, .line--act, .line__who, .playbill__kicker, .ticket__admit, .cast .pair__a),
-:is(.book__title, .exit-sign__word, .easel__tonight, .line--act, .line__who, .playbill__kicker):lang(hi) { letter-spacing: 0; }
+:lang(hi) :is(.book__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who, .ticket__admit, .cast .pair__a),
+:is(.book__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who):lang(hi) { letter-spacing: 0; }
 a { color: var(--ghostlight); text-underline-offset: 0.2em; }
 a:hover { color: #fff1c9; }
 code { font-family: var(--mono); font-size: 0.92em; }
@@ -71,6 +71,9 @@ html:not(.js) .needs-js { visibility: hidden; }
 img, svg { max-width: 100%; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgba(255, 92, 97, .38); }
+html { scrollbar-color: #5a4636 #12090c; }
+input, textarea { caret-color: var(--recording); }
 
 .sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -311,7 +314,7 @@ img, svg { max-width: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bone); text-decoration: none; font: 400 1.25rem/1 var(--display); min-height: 44px; }
 .brand__mark { width: 30px; height: 30px; }
 .top__nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: auto; }
-.top__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 10px; color: var(--bone-dim); text-decoration: none; border-radius: 8px; }
+.top__nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px 10px; color: var(--bone-dim); text-decoration: none; border-radius: 8px; }
 .top__nav a:hover { color: #fff; background: #1e1714; }
 .top__nav a[aria-current="page"] { color: var(--ghostlight); text-decoration: underline; text-underline-offset: .35em; }
 .page { max-width: 760px; margin: 0 auto; padding: 36px var(--gutter) 48px; }
@@ -329,13 +332,28 @@ img, svg { max-width: 100%; }
 .rules li, .steps li { margin-bottom: 8px; }
 
 .page--playbill { max-width: 900px; }
+.hero-stage { margin: -6px -8px 26px; border-radius: 6px; overflow: hidden; box-shadow: 0 24px 50px -30px #000, 0 0 0 1px #2c211a; }
+.hero-stage svg { display: block; width: 100%; height: auto; }
+.hero-stage .glow { animation: flicker 7s steps(1, end) infinite; }
+.hero-stage .peek__eye { animation: blink 5.5s infinite; transform-box: fill-box; transform-origin: center; }
+.hero-stage .peek, .hero-stage .ghostlight { cursor: default; }
+.hero-stage .onair__box { animation: onair-box 13s steps(1, end) 4s infinite; }
+.hero-stage .onair__text { animation: onair-text 13s steps(1, end) 4s infinite; }
+.onair__text--hero { font-size: 13.5px; }
+.hero-easel__tonight { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+.hero-easel__line { font: italic 11.5px var(--serif); fill: #1f1a17; }
+.hero-easel__code { font-size: 30px; }
+.hero-exit { font: 800 15px var(--sans); letter-spacing: .2em; fill: var(--phosphor); }
+@keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.12); } }
+/* The last transmission still tries, now and then: the dead ON AIR lamp stutters on and goes out again. */
+@keyframes onair-box { 0%, 89%, 93%, 100% { fill: #2a1114; stroke: #4b2227; } 88%, 90.5% { fill: #ff5c61; stroke: #ffc9c9; } }
+@keyframes onair-text { 0%, 89%, 93%, 100% { fill: #6c393d; } 88%, 90.5% { fill: #fff6f2; } }
 .playbill {
   text-align: center; padding: clamp(28px, 6vw, 56px) clamp(18px, 5vw, 56px); margin-bottom: 26px;
   border: 1.5px solid #4c3b2e; border-radius: 4px; position: relative;
   background: radial-gradient(120% 80% at 50% 0%, rgba(255, 217, 138, .13), transparent 60%), #120e0c;
   box-shadow: inset 0 0 0 6px #120e0c, inset 0 0 0 7.5px #3b2d23;
 }
-.playbill__kicker { margin: 0 0 10px; font: 700 .8rem/1.4 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--brass); }
 .playbill__title { margin: 0; font: 400 clamp(3rem, 11vw, 5.8rem)/.95 var(--display); }
 .playbill__tagline { margin: 12px auto 0; font: italic 1.2rem/1.5 var(--serif); color: var(--ghostlight); max-width: 34ch; }
 .playbill__rule { width: 120px; height: 2px; margin: 22px auto; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
@@ -396,6 +414,12 @@ img, svg { max-width: 100%; }
   .strip__inner { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-row: auto; grid-column: 1; justify-self: start; justify-content: flex-start; }
 }
+/* Narrow header: the brand and the languages share one row, the five pages fill the next. */
+@media (max-width: 900px) {
+  .top__inner { gap: 2px 12px; padding-top: 6px; padding-bottom: 2px; }
+  .langs { margin-left: auto; }
+  .top__nav { order: 3; flex: 1 0 100%; margin-left: -10px; }
+}
 @media (max-width: 560px) {
   .strip__inner { padding-top: 12px; padding-bottom: 12px; gap: 10px 16px; }
   .strip__msg { gap: 12px; }
@@ -413,7 +437,15 @@ img, svg { max-width: 100%; }
       repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px); }
   .roles li, .cast li { grid-template-columns: minmax(0, 1fr); }
   .try__slash { display: none; }
-  .top__nav { margin-left: 0; }
+  .top__nav { justify-content: space-between; gap: 0; margin: 0 -6px; }
+  .top__nav a { padding: 6px; font-size: .95rem; }
+  .lang { padding: 6px 10px; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 8px; font-size: 1.05rem; }
+  .brand__mark { width: 26px; height: 26px; }
+  .lang { padding: 6px 8px; }
+  .top__nav a { padding: 6px 4px; font-size: .9rem; }
 }
 
 /* ---------- Reduced motion: every change happens at once ---------- */

@@ -178,7 +178,8 @@
     "greenroom": "pintu bilik hijau"
   },
   "playbill": {
-    "kicker": "Kini ditayangkan di setiap alamat yang hilang",
+    "easel1": "setiap alamat",
+    "easel2": "yang hilang",
     "title": "The Understudy",
     "lede": "Teater ini dahulu menyiarkan dramanya secara langsung di radio, sehingga malam ia menjadi gelap. Lampu hantu tetap menyala. Begitu juga pelakon ganti: hantu yang sudah menghafal setiap halaman yang tak pernah ditulis, dan bersiaran dalam kadbod setiap kali satu halaman tak muncul.",
     "getLost": "Sesatkan saya",

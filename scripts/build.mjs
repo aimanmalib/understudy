@@ -90,12 +90,12 @@ async function main() {
 
   // 5. Pages.
   const layout = await read('pages/layout.html');
-  const partials = { top: await read('pages/partials/top.html'), footer: await read('pages/partials/footer.html') };
+  const partials = { top: await read('pages/partials/top.html'), footer: await read('pages/partials/footer.html'), hero: await read('pages/partials/hero.html') };
   const host = new URL(site.origin).host;
 
   const render = (template, pagePath) => {
     let out = template;
-    out = out.replace(/\{\{(top|footer)\}\}/g, (m, name) => partials[name]);
+    out = out.replace(/\{\{(top|footer|hero)\}\}/g, (m, name) => partials[name]);
     out = out.replace(/\{\{current:([^}]+)\}\}/g, (m, p) => (p === pagePath ? ' aria-current="page"' : ''));
     out = out.replace(/\{\{list:([\w.]+)\}\}/g, (m, key) =>
       lookup(en, key).map((item, i) => `<li><span data-i18n="${key}.${i}">${escapeHtml(item)}</span></li>`).join(''));

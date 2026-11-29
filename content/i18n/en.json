@@ -178,7 +178,8 @@
     "greenroom": "green room door"
   },
   "playbill": {
-    "kicker": "Now playing at every missing address",
+    "easel1": "every missing",
+    "easel2": "address",
     "title": "The Understudy",
     "lede": "This theatre broadcast its plays live on the radio, until the night it went dark. The ghost light stayed on. So did the understudy: a ghost who has learned every page that was never written, and goes on air in cardboard whenever one doesn't show up.",
     "getLost": "Get lost",

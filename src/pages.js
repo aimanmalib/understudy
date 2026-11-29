@@ -45,7 +45,26 @@ function markProgramme(i18n, memory) {
   box.hidden = false;
 }
 
+// On the home page the understudy peeks through the curtain and watches the pointer, like on the stage.
+function followEyes() {
+  const svg = document.querySelector('.hero-stage svg');
+  const eyes = document.getElementById('hero-eyes');
+  if (!svg || !eyes || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let frame = 0;
+  window.addEventListener('pointermove', (e) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const r = svg.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.53)) / (r.height / 2)));
+      eyes.setAttribute('transform', `translate(${dx.toFixed(2)} ${(dy * 2.5).toFixed(2)})`);
+    });
+  }, { passive: true });
+}
+
 export function startPage({ i18n, site, data, memory }) {
+  followEyes();
   if (memory) {
     markProgramme(i18n, memory);
     i18n.onChange(() => markProgramme(i18n, memory));
