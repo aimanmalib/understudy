@@ -50,10 +50,8 @@ async function visit(p, text) {
 await visit('/tickts', 'A typo. Status 404. The first screen says what went wrong and offers the way out.');
 await wait(5000);
 await caption(`${shown}/tickts`, 'Want the show? In old theatres, three knocks start it.');
-for (let i = 0; i < 3; i += 1) {
-  await page.click('#knock');
-  await wait(900);
-}
+await page.click('#knock');
+await wait(2700);
 await caption(`${shown}/tickts`, 'The understudy plays the page you wanted, in cardboard, then drops the act.');
 await wait(8500);
 await page.evaluate(() => document.querySelector('.book').scrollIntoView({ block: 'end', behavior: 'smooth' }));
