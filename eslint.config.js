@@ -7,12 +7,12 @@ export default [
   js.configs.recommended,
   {
     files: ['src/**/*.js'],
-    languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.browser, __I18N_FILES__: 'readonly' } },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.browser, __I18N_FILES__: 'readonly' } },
   },
   { files: ['src/sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
   {
     files: ['api/**/*.mjs', 'scripts/**/*.mjs', 'server.js', 'test/**/*.js', '*.config.js'],
-    languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node } },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node } },
   },
   { files: ['scripts/images.mjs', 'scripts/record.mjs', 'test/e2e/**/*.js'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
 ];

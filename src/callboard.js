@@ -1,9 +1,46 @@
-// The call board in the prompt book: notes pinned by the last people who got lost here, and a way to leave one for
-// the next. A note is two phrase ids (content/callboard.json), so it can't be unkind and it reads in the reader's
-// own language: pinned in Malay, read in Hindi. Without the API (offline, or the board is down) the board still shows
-// the notes the cast pinned before opening night, and says why it can't take a new one.
-import phrases from '../content/callboard.json';
+// The call board: notes pinned by the last people who got lost here, and a way to leave one for the next. A note is
+// two phrase ids (content/callboard.json), so it can't be unkind and it reads in the reader's own language: pinned in
+// Malay, read in Hindi. Without the API (offline, or the board is down) the board still shows the notes the cast
+// pinned before opening night, and says why it can't take a new one.
+import phrases from '../content/callboard.json' with { type: 'json' };
 
+const sayNote = (t, { t: tpl, w }) => t(`callboard.templates.${tpl}`, { word: t(`callboard.words.${w}`) });
+
+/** List items for notes (newest first), padded with the cast's notes to three. Shared by the book and the home page. */
+export function noteItems(notes, t) {
+  const when = (at) => {
+    if (!at) return t('callboard.seeded');
+    const age = Date.now() - at;
+    if (age < 5 * 60_000) return t('callboard.justNow');
+    if (age < 6 * 3600_000) return t('callboard.earlier');
+    return t('callboard.longAgo');
+  };
+  const shown = notes.length >= 3 ? notes : [...notes, ...phrases.seed.map(([tpl, w]) => ({ t: tpl, w, at: 0 }))].slice(0, 3);
+  return shown.map((n) => {
+    const li = document.createElement('li');
+    li.className = 'callboard__note';
+    const words = document.createElement('span');
+    words.textContent = sayNote(t, n);
+    const stamp = document.createElement('span');
+    stamp.className = 'callboard__when';
+    stamp.textContent = when(n.at);
+    li.append(words, stamp);
+    return li;
+  });
+}
+
+/** The notes on the board now (newest first), or null when the board can't be reached. */
+export async function fetchNotes() {
+  try {
+    const res = await fetch('/api/notes', { cache: 'no-store' });
+    if (!res.ok) return null;
+    return (await res.json()).notes || [];
+  } catch {
+    return null;
+  }
+}
+
+/** The board in the prompt book, shown once the show is on. */
 export function createCallboard({ i18n, $ }) {
   const t = i18n.t;
   let notes = [];
@@ -17,42 +54,17 @@ export function createCallboard({ i18n, $ }) {
   };
   const step = (list, id) => list[(list.indexOf(id) + 1) % list.length];
 
-  const say = ({ t: tpl, w }) => t(`callboard.templates.${tpl}`, { word: t(`callboard.words.${w}`) });
-  const when = (at) => {
-    if (!at) return t('callboard.seeded');
-    const age = Date.now() - at;
-    if (age < 5 * 60_000) return t('callboard.justNow');
-    if (age < 6 * 3600_000) return t('callboard.earlier');
-    return t('callboard.longAgo');
-  };
-
   function render() {
-    const shown = notes.length >= 3 ? notes : [...notes, ...phrases.seed.map(([tpl, w]) => ({ t: tpl, w, at: 0 }))].slice(0, 3);
-    $('callboard-notes').replaceChildren(...shown.map((n) => {
-      const li = document.createElement('li');
-      li.className = 'callboard__note';
-      const words = document.createElement('span');
-      words.textContent = say(n);
-      const stamp = document.createElement('span');
-      stamp.className = 'callboard__when';
-      stamp.textContent = when(n.at);
-      li.append(words, stamp);
-      return li;
-    }));
-    $('cb-draft').textContent = say(draft);
+    $('callboard-notes').replaceChildren(...noteItems(notes, t));
+    $('cb-draft').textContent = sayNote(t, draft);
     $('cb-pin').disabled = !reachable || pinned;
     if (!reachable) $('callboard-status').textContent = t('callboard.backstage');
   }
 
   async function load() {
-    try {
-      const res = await fetch('/api/notes', { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      notes = (await res.json()).notes || [];
-      reachable = true;
-    } catch {
-      reachable = false;
-    }
+    const got = await fetchNotes();
+    reachable = got !== null;
+    if (got) notes = got;
     render();
   }
 
@@ -74,14 +86,19 @@ export function createCallboard({ i18n, $ }) {
   }
 
   return {
-    /** Show the board once the show is on (first call loads the notes). */
     show() {
       $('callboard').hidden = false;
       if (started) return;
       started = true;
       $('callboard-form').addEventListener('submit', pin);
-      $('cb-template').addEventListener('click', () => { draft.t = step(phrases.templates, draft.t); render(); });
-      $('cb-word').addEventListener('click', () => { draft.w = step(phrases.words, draft.w); render(); });
+      $('cb-template').addEventListener('click', () => {
+        draft.t = step(phrases.templates, draft.t);
+        render();
+      });
+      $('cb-word').addEventListener('click', () => {
+        draft.w = step(phrases.words, draft.w);
+        render();
+      });
       render();
       load();
     },

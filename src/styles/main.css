@@ -354,6 +354,8 @@ input, textarea { caret-color: var(--recording); }
 .callboard__buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .callboard__status { margin: 6px 0 0; min-height: 1.4em; font: italic .9rem/1.4 var(--serif); color: var(--ink-soft); }
 :lang(hi) :is(.callboard__note, .callboard__draft) { font-family: var(--sans); font-weight: 600; }
+.callboard__notes--home { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0 8px; }
+.home-notes__more { margin: 0; color: var(--bone-dim); font-style: italic; }
 .desk { margin: 6px 0 12px; padding: 8px 12px 10px; border: 1.5px dashed #b9a98a; border-radius: 8px; display: grid; gap: 2px; }
 .desk__title { padding: 0 6px; font: 700 .74rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--cue); }
 .fader { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); align-items: center; gap: 10px; min-height: 44px; font: 600 .92rem/1.2 var(--sans); }
@@ -425,7 +427,7 @@ input, textarea { caret-color: var(--recording); }
 .playbill__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
 .try { max-width: 560px; margin: 0 auto; text-align: left; }
 .try__label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--bone-dim); }
-.try__row { display: flex; align-items: center; gap: 8px; background: #0c0908; border: 1.5px solid #5b4b3e; border-radius: 999px; padding: 4px 4px 4px 14px; }
+.try__row { display: flex; align-items: center; gap: 8px; background: #0c0908; border: 1.5px solid #5b4b3e; border-radius: 12px; padding: 4px 4px 4px 14px; }
 .try__row:focus-within { border-color: var(--ghostlight); }
 .try__slash { font: 600 .95rem var(--mono); color: var(--bone-dim); white-space: nowrap; max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
 .try__input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--bone); font: 600 1.02rem var(--mono); }

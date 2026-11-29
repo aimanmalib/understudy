@@ -2,6 +2,7 @@
 
 import { seeded } from './hash.js';
 import { ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
+import { noteItems, fetchNotes } from './callboard.js';
 
 /** Turn whatever someone typed into an address on this site. */
 export function addressFrom(input) {
@@ -77,8 +78,24 @@ function liveHero() {
   }, { passive: true });
 }
 
+// The home page shows the last notes on the call board (the cast's own until visitors pin some).
+function homeNotes(i18n) {
+  const list = document.getElementById('home-notes');
+  if (!list) return;
+  let notes = [];
+  const render = () => list.replaceChildren(...noteItems(notes.slice(0, 3), i18n.t));
+  render();
+  i18n.onChange(render);
+  fetchNotes().then((got) => {
+    if (!got || !got.length) return;
+    notes = got;
+    render();
+  });
+}
+
 export function startPage({ i18n, site, data, memory }) {
   liveHero();
+  homeNotes(i18n);
   if (memory) {
     markProgramme(i18n, memory);
     i18n.onChange(() => markProgramme(i18n, memory));

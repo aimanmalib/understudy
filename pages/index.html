@@ -14,6 +14,11 @@
       <div class="try__row"><span class="try__slash" aria-hidden="true">{{origin-host}}/</span><input class="try__input" id="try-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tickts"><button class="btn" type="submit">{{i:playbill.tryButton}}</button></div>
     </form>
   </div>
+  <section class="sheet home-notes needs-js" aria-labelledby="home-notes-title">
+    <h2 class="sheet__title" id="home-notes-title">{{i:callboard.homeTitle}}</h2>
+    <ul class="callboard__notes callboard__notes--home" id="home-notes"></ul>
+    <p class="home-notes__more">{{i:callboard.homeMore}}</p>
+  </section>
   <section class="sheet" aria-labelledby="sugg-title">
     <h2 class="sheet__title" id="sugg-title">{{i:playbill.suggestionsTitle}}</h2>
     <ul class="suggestions">{{suggestions}}</ul>
