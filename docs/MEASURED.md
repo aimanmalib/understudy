@@ -66,7 +66,8 @@ Measured on 29 November 2026 between 17:33 and 17:40 UTC (the code of commit `9b
 server.
 
 Lighthouse refuses to audit a document whose status is 404 (`ERRORED_DOCUMENT_REQUEST`), so the 404 rows were measured
-on the same `dist/404.html`, CSS, JS and fonts served with status 200 by a throwaway local server. The mobile runs of
+on the same `dist/404.html`, CSS, JS and fonts served with status 200 by `scripts/serve-404-as-200.mjs` (measurement
+only). The mobile runs of
 the 404 went from 82–90 to 98–99 when the drifting dust stopped animating before the visitor's first move (it had
 repainted the stage every frame from 1.5 s after load) and the costume behind the closed curtain started being
 drawn when the browser is idle. SEO is not scored for the 404: the page asks not to be indexed, on purpose. The layout
