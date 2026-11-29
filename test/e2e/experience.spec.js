@@ -51,7 +51,7 @@ test('the show: three knocks, the curtain, the costume, the exit, pulling the co
   await expect(page.locator('#script')).toContainText('THE UNDERSTUDY', { timeout: 15_000 });
   await expect(page.locator('#script .line--exit a')).toHaveAttribute('href', '/tickets', { timeout: 15_000 });
   await expect(page.locator('#costume-art text').first()).toBeAttached();
-  await expect(page.locator('#repertoire')).toContainText('of 32');
+  await expect(page.locator('#repertoire')).toContainText('of 33');
   await page.getByRole('button', { name: 'Pull the costume off' }).click();
   await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
   await expect(page.locator('#script')).toContainText('there was never a page');
@@ -102,6 +102,15 @@ test('reduced motion: nothing animates', async ({ page }) => {
     alive: document.querySelector('.hero-stage').classList.contains('is-alive'),
   }));
   expect(home).toEqual({ running: 0, alive: false });
+});
+
+test('before the show, the understudy whispers the address through the curtain (decoration only)', async ({ page }) => {
+  await page.goto('/tickts');
+  const psst = page.locator('#psst');
+  await expect(psst).toContainText('/tickts', { timeout: 6_000 });
+  await expect(psst).toHaveAttribute('aria-hidden', 'true');
+  await knockThrice(page);
+  await expect(psst).toHaveCount(0);
 });
 
 test('home page: the stage comes alive after load, and the understudy blinks', async ({ page }) => {

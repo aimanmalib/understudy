@@ -201,6 +201,11 @@ export function startStage({ i18n, memory, sound, data }) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
       $('announcer').textContent = fresh.map(lineText).join(' ');
+      // On air: with sound on, the understudy's lines go out in a voice (queued, one after another).
+      for (const [kind, , b, c] of fresh) {
+        if (kind === 'say') sound.say(b, i18n.lang);
+        if (kind === 'whisper') sound.say(c, i18n.lang);
+      }
       // Side by side, the prompt book scrolls on its own: follow the newest line, but never past the line that
       // matters. During the show that is the costume's line (the joke); after it, the first line of each new beat.
       const book = list.closest('.book__page');
@@ -306,6 +311,7 @@ export function startStage({ i18n, memory, sound, data }) {
   function knock() {
     if (state.knocks > 0 || state.open) return;
     state.knockHadFocus = document.activeElement === $('knock');
+    hidePsst();
     const gap = prefersReducedMotion() ? 0 : KNOCK_GAP_MS;
     knockOnce();
     setTimeout(knockOnce, gap);
@@ -410,9 +416,35 @@ export function startStage({ i18n, memory, sound, data }) {
     applyLights();
   }
 
+  // ---- Before the show: a whisper through the curtain seam. The understudy already knows which page you wanted.
+  // Decoration only (aria-hidden): the same invitation is the knock button and its hint in the prompt book.
+  let psstTimer = 0;
+  function psstText() {
+    return costume.blocked ? t('stage.psstAny') : t('stage.psst', { path: clip(verdict.path || location.pathname, 22) });
+  }
+  function showPsst() {
+    if (state.open || state.knocks > 0) return;
+    const bubble = document.createElement('p');
+    bubble.className = 'psst';
+    bubble.id = 'psst';
+    bubble.setAttribute('aria-hidden', 'true');
+    bubble.textContent = psstText();
+    stage.parentElement.append(bubble);
+  }
+  function hidePsst() {
+    clearTimeout(psstTimer);
+    $('psst')?.remove();
+  }
+
   // ---- Wire up.
   dress();
   liven();
+  if (!state.open) {
+    const later = () => { psstTimer = setTimeout(showPsst, 2600); };
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+  }
+  window.addEventListener('pagehide', () => sound.quiet());
   const alive = () => stage.classList.add('is-alive');
   if (document.readyState === 'complete') setTimeout(alive, 1500);
   else window.addEventListener('load', () => setTimeout(alive, 1500), { once: true });
@@ -453,6 +485,7 @@ export function startStage({ i18n, memory, sound, data }) {
     if (state.open) showRepertoire({ mark: false });
   });
   i18n.onChange(() => {
+    if ($('psst')) $('psst').textContent = psstText();
     if (state.open) showRepertoire({ mark: false });
     renderStrip();
     dress();

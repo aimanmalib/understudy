@@ -123,7 +123,9 @@
     "cast2a": "The ghost light",
     "cast2b": "itself",
     "cast3a": "You",
-    "cast3b": "the audience"
+    "cast3b": "the audience",
+    "psst": "Psst. {path}? I know that one. Knock three times and I'll do it for you.",
+    "psstAny": "Psst. I know every page that isn't here. Knock three times."
   },
   "script": {
     "act": "THE LAST TRANSMISSION. ACT I, SCENE 404.",
@@ -188,7 +190,8 @@
     "faint": "server error (status 500)",
     "gone": "forwarding note (status 410)",
     "fine": "everything-is-OK sign (status 200)",
-    "void": "nothing at all (null)"
+    "void": "nothing at all (null)",
+    "emoji": "emoji"
   },
   "playbill": {
     "easel1": "every missing",

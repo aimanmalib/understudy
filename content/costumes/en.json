@@ -127,6 +127,9 @@
     ],
     "void": [
       "Tonight, in the role of {title}: nobody. (The understudy stands very still and plays nothing at all. It is a moving performance.)"
+    ],
+    "emoji": [
+      "Tonight I play {title}. I made the costume myself. It took ages, and it still doesn't look like a page."
     ]
   }
 }

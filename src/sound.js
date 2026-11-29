@@ -111,7 +111,22 @@ export function createSound() {
     applause() {
       for (let i = 0; i < 70; i += 1) noise({ at: Math.random() * 2.2, seconds: 0.05, type: 'bandpass', freq: 1200 + Math.random() * 1600, q: 0.9, gain: 0.05 + Math.random() * 0.05 });
     },
+    // The bed of an old broadcast under the understudy's voice: band-limited hiss and the odd crackle.
+    static(seconds = 3) {
+      noise({ seconds, type: 'bandpass', freq: 2600, q: 0.45, gain: 0.03, attack: 0.25 });
+      for (let i = 0; i < seconds * 5; i += 1) noise({ at: Math.random() * seconds, seconds: 0.025, type: 'highpass', freq: 3200, gain: 0.05 + Math.random() * 0.05 });
+    },
   };
+
+  // The understudy's lines, spoken by the browser's own voice (no audio files, nothing sent anywhere). Only with
+  // sound on, and only in a voice for the page's language: no Malay read out by an English voice.
+  const synth = () => (globalThis.speechSynthesis && globalThis.SpeechSynthesisUtterance ? globalThis.speechSynthesis : null);
+  function voiceFor(lang) {
+    const voices = synth()?.getVoices() || [];
+    const ours = voices.filter((v) => v.lang?.toLowerCase().replace('_', '-').startsWith(lang));
+    if (lang === 'en') return ours.find((v) => /en-gb/i.test(v.lang)) || ours[0] || null;
+    return ours[0] || null;
+  }
 
   return {
     get on() {
@@ -121,6 +136,7 @@ export function createSound() {
       on = Boolean(value);
       if (!on) {
         stopHum();
+        synth()?.cancel();
         if (ctx && ctx.state === 'running') await ctx.suspend().catch(() => {});
         return on;
       }
@@ -129,8 +145,32 @@ export function createSound() {
         return on;
       }
       if (ctx.state !== 'running') await ctx.resume().catch(() => {});
+      synth()?.getVoices(); // some browsers load their voices on first ask
       startHum();
       return on;
+    },
+    /** Say a line on air. Stage directions in brackets are not read out. Returns true if a voice was found. */
+    say(text, lang = 'en') {
+      const s = synth();
+      if (!on || !s) return false;
+      const words = String(text).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+      const voice = voiceFor(lang);
+      if (!words || !voice) return false;
+      try {
+        const line = new globalThis.SpeechSynthesisUtterance(words);
+        line.voice = voice;
+        line.lang = voice.lang;
+        line.rate = 0.94;
+        line.pitch = 0.85;
+        s.speak(line);
+        effects.static(Math.min(12, words.length / 13));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    quiet() {
+      synth()?.cancel();
     },
     play(name) {
       if (!on || !ctx || !effects[name]) return;

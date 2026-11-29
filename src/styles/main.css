@@ -176,6 +176,7 @@ input, textarea { caret-color: var(--recording); }
 .stage .mk { font-family: var(--marker-font); font-weight: 400; }
 .stage .mono { font-family: var(--mono); font-weight: 600; }
 .stage .print { font-family: var(--sans); font-weight: 700; letter-spacing: .12em; }
+.stage .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .easel__tonight { font: 700 13px var(--sans); letter-spacing: .3em; fill: #8a1426; }
 .easel__path { font: 700 14px var(--mono); fill: #1f1a17; }
 .easel__code { font: 400 52px var(--display); fill: #8a1426; }
@@ -221,6 +222,10 @@ input, textarea { caret-color: var(--recording); }
 .is-instant .onair__box, .is-instant .onair__text { transition: none; }
 .is-pulled .onair__box, .is-dark .onair__box { fill: #2a1114; stroke: #4b2227; transition-delay: 0s; }
 .is-pulled .onair__text, .is-dark .onair__text { fill: #6c393d; transition-delay: 0s; }
+/* The broadcast microphone over the stage: its tally light comes on with the ON AIR lamp. */
+.mic__tally { fill: #4b2227; transition: fill .35s; }
+.is-open .mic__tally { fill: var(--recording); transition-delay: 1.1s; }
+.is-pulled .mic__tally, .is-dark .mic__tally { fill: #4b2227; transition-delay: 0s; }
 .surtitle { display: none; }
 /* On a phone the prompt book is below the fold, so the understudy's line is shown as a surtitle under the stage
    (not over it: the costume and the easel stay in sight). Once the show is on, the stage stays pinned while the
@@ -234,6 +239,15 @@ input, textarea { caret-color: var(--recording); }
   }
   .stage-wrap.is-live { position: sticky; top: 0; z-index: 4; background: var(--night); padding-bottom: 8px; }
 }
+/* A whisper through the curtain seam before the show: a slip of paper with the understudy's hand on it. */
+.psst {
+  position: absolute; z-index: 3; top: 15%; right: 51.5%; max-width: min(46%, 300px); margin: 0; padding: 9px 13px 10px;
+  background: var(--paper); color: var(--ink); border-radius: 12px 12px 3px 12px; box-shadow: 0 10px 24px -10px #000;
+  font: 400 1rem/1.3 var(--marker-font); pointer-events: none; animation: psst-in .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+.psst::after { content: ""; position: absolute; right: -8px; bottom: 0; border: 8px solid transparent; border-left-color: var(--paper); border-bottom: 0; }
+@keyframes psst-in { from { opacity: 0; transform: translate(10px, 6px) scale(.96); } to { opacity: 1; transform: none; } }
+:lang(hi) .psst { font-family: var(--sans); font-weight: 600; }
 .curtain, .peek { cursor: pointer; }
 .is-open .curtain { cursor: default; }
 .peek { animation: peek-in .8s ease-out 1.4s both; }
@@ -458,6 +472,7 @@ input, textarea { caret-color: var(--recording); }
   .top__nav { order: 3; flex: 1 0 100%; margin-left: -10px; }
 }
 @media (max-width: 560px) {
+  .psst { font-size: .8rem; padding: 7px 10px 8px; top: 9%; max-width: 54%; }
   /* Phone strip: the 404 and the title share a row, the explanation gets the full width, and the ways out fit
      one row: the best page by name, then Home, Back and Search as icons (their names stay for screen readers). */
   .strip__inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }

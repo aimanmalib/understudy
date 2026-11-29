@@ -33,7 +33,8 @@ test('secret roles are found, and are not on the programme', () => {
   }
   const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
   for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room']) assert.ok(!programme.includes(word), word);
-  assert.equal(SECRET_ROLE_TYPES.length, 16);
+  assert.equal(SECRET_ROLE_TYPES.length, 17);
+  assert.deepEqual([dress('/🦄').type, dress('/🦄').title, dress('/blog/🎭-night').title], ['emoji', '🦄', '🎭']);
   assert.equal(dress('/NaN').title, 'NaN');
   assert.equal(new Set([...ORDINARY_ROLES, ...SECRET_ROLE_TYPES]).size, ORDINARY_ROLES.length + SECRET_ROLE_TYPES.length);
 });

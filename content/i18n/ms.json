@@ -123,7 +123,9 @@
     "cast2a": "Lampu hantu",
     "cast2b": "dirinya sendiri",
     "cast3a": "Awak",
-    "cast3b": "penonton"
+    "cast3b": "penonton",
+    "psst": "Psst. {path}? Saya tahu yang itu. Ketuk tiga kali, saya lakonkan untuk awak.",
+    "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali."
   },
   "script": {
     "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",
@@ -188,7 +190,8 @@
     "faint": "ralat pelayan (status 500)",
     "gone": "nota pindah (status 410)",
     "fine": "papan semuanya OK (status 200)",
-    "void": "tiada apa-apa (null)"
+    "void": "tiada apa-apa (null)",
+    "emoji": "emoji"
   },
   "playbill": {
     "easel1": "setiap alamat",

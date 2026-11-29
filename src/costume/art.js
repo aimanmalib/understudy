@@ -361,6 +361,10 @@ const DRAW = {
     s.push(textShape(W / 2, 112, String(c.title || 'null').slice(0, 12), { size: 30, fill: FADED, font: 'mono' }));
     s.push(textShape(W / 2, 206, '(nothing, played beautifully)', { size: 13, fill: RED }));
   },
+  emoji(s, c) {
+    s.push(textShape(W / 2, 140, String(c.title || '?'), { size: 96, font: 'emo' }));
+    s.push(textShape(W / 2, 206, '(hand-made costume)', { size: 14, fill: RED }));
+  },
   blank(s) {
     s.push(textShape(W / 2, 128, '…', { size: 44, fill: FADED }));
   },

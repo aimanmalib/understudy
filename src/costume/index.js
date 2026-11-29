@@ -29,7 +29,8 @@ const CODE_VALUES = { null: 'null', undefined: 'undefined', nan: 'NaN', nil: 'ni
 
 /** Every role, for the repertoire count: ordinary costumes first, then the secret ones. */
 export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal'];
-export const SECRET_ROLE_TYPES = [...new Set(Object.values(SECRET_ROLES))];
+// The emoji role has no word: any address with an emoji in it gets it (see pickCostume).
+export const SECRET_ROLE_TYPES = [...new Set([...Object.values(SECRET_ROLES), 'emoji'])];
 
 /** Words that pick a costume, checked in this order (the first type with a matching word wins). */
 export const COSTUME_WORDS = [
@@ -66,6 +67,10 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'literal') return make('literal');
   const hit = segs.find((s) => Object.prototype.hasOwnProperty.call(SECRET_ROLES, s));
   if (hit) return make(SECRET_ROLES[hit], { secret: true, ...(CODE_VALUES[hit] ? { title: CODE_VALUES[hit] } : {}) });
+  if (verdict.kind === 'emoji') {
+    const faces = Array.from(verdict.path || '').filter((ch) => /\p{Extended_Pictographic}/u.test(ch)).slice(0, 3).join('');
+    return make('emoji', { secret: true, title: faces || '?' });
+  }
   if (verdict.kind === 'bot') return make('vault', { thing: verdict.info.thing });
   if (verdict.kind === 'numbers' || verdict.kind === 'statusCode') return make('numbers', { n: clip(segs[0], 12) });
   // What judges type most: a hand across the keyboard, or "test". Both get a costume of their own.
