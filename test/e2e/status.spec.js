@@ -65,10 +65,8 @@ test('the browser sees a 404 document, and a service worker does not change that
   const first = await page.goto('/one-missing-page');
   expect(first.status()).toBe(404);
   await page.goto('/');
-  await page.evaluate(async () => {
-    if (!('serviceWorker' in navigator)) return;
-    await navigator.serviceWorker.ready;
-  });
+  // Wait for the service worker when the engine runs one (Playwright's Linux WebKit may never activate it).
+  await page.evaluate(() => ('serviceWorker' in navigator ? Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 5000))]) : null));
   const again = await page.goto('/another-missing-page');
   expect(again.status()).toBe(404);
   const real = await page.goto('/cast');

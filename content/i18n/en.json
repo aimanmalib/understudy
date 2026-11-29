@@ -7,7 +7,7 @@
     "description": "A haunted-theatre 404 page. When a page doesn't show up, its understudy goes on in a cardboard costume, explains what went wrong with the address, and points to the way out."
   },
   "pages": {
-    "/": "the playbill",
+    "/": "Home",
     "/shows": "Shows",
     "/tickets": "Tickets",
     "/cast": "Cast & crew",

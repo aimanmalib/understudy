@@ -23,7 +23,6 @@ const sound = createSound();
 document.documentElement.classList.add('js');
 
 function wireCommon() {
-  for (const group of document.querySelectorAll('.langs')) group.hidden = false;
   for (const btn of document.querySelectorAll('.lang[data-lang]')) {
     if (btn.dataset.lang !== 'en' && !__I18N_FILES__[btn.dataset.lang]) {
       btn.hidden = true;

@@ -1,18 +1,182 @@
 # The Understudy
 
-This page doesn't exist, so the understudy is playing it.
+**When a page doesn't show up, its understudy goes on.**
 
-The Understudy is a 404 page. When an address on the site is missing, it shows a cardboard version of the page you asked for, explains in
-plain words what went wrong with the address, and points to the closest real page. The status code stays 404.
+A haunted-theatre 404 page, built for the [404 Hackathon by haX.baby](https://hax.baby/hack404) (29–30 November 2026).
+World: **Haunted**.
 
-Built during the 404 Hackathon by haX.baby, 29–30 November 2026. Work in progress: code, tests and the live link arrive in small commits
-over the next 24 hours.
+**Live:** https://understudy.sasateguh.com · **A broken link to start with:** https://understudy.sasateguh.com/tickts
+
+![The 404 page for /tickts: the honest strip at the top says one letter went missing and offers Go to Tickets, Home, Back and Search; below, a dark stage lit by a ghost light, where a ghost holds up a cardboard copy of the page; on the right, the prompt book with the script.](docs/media/desktop-tickts.jpg)
+
+A missing page is a theatre that has gone dark. Theatres leave one bare bulb burning on the empty stage overnight,
+the ghost light, and some say it is there so the theatre's ghosts can perform. Here the ghost is the understudy: the
+actor who goes on when the lead doesn't show up. It reads the address you typed, works out what went wrong, puts the
+way out on the first screen, and then performs the page you wanted, in cardboard.
+
+## Try these lost addresses
+
+| Address | What the understudy works out |
+|---|---|
+| [`/tickts`](https://understudy.sasateguh.com/tickts) | One letter went missing: one "e" short of "tickets". Way out: Tickets |
+| [`/Cast`](https://understudy.sasateguh.com/Cast) | Addresses here are lowercase; "/Cast" and "/cast" are different doors |
+| [`/notes/2019/old-post`](https://understudy.sasateguh.com/notes/2019/old-post) | /notes exists, nothing lives underneath it |
+| [`/our-pricing-plans`](https://understudy.sasateguh.com/our-pricing-plans) | "pricing" lives at Tickets on this site; the costume is a pricing page |
+| [`/wp-admin`](https://understudy.sasateguh.com/wp-admin) | A robot's knock, looking for WordPress. The costume is a bank vault |
+| [`/asdfgh`](https://understudy.sasateguh.com/asdfgh) | A hand landed on the keyboard |
+| [`/404`](https://understudy.sasateguh.com/404) | The 404 page, played by itself. Still a 404 |
+| `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
+
+## The judge's visit, in about a minute
+
+1. Open `/tickts`. Before anything moves, the first screen says what went wrong in plain words and offers four ways
+   out: **Go to Tickets**, **Home**, **Back** (when there is history) and **Search**. The Network panel shows the
+   document request as **404**.
+2. Press **Knock three times** (in old theatres, three knocks on the stage floor start the show). The curtain rises,
+   the understudy plays the page you wanted in cardboard, drops the act to tell you what really happened, and points
+   to the stage door.
+3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
+4. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
+   a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
+   where each one leads.
+
+## How it answers the score sheet
+
+**Weirdness & originality.** The page never pretends: it is a real 404 that dresses up as the page you asked for,
+built on the fly from the words in your address, with a one-off line for each costume. Same address, same costume;
+different address, different show. Every detail comes from real theatre: the ghost light, the three knocks, the
+prompt book in red cue ink, the curtain call, and a few secret roles from theatre superstition.
+
+**Helpfulness while lost.** The plain strip is first in the page and needs no interaction and no JavaScript. It
+names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
+screen. The diagnosis checks the address against 25 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
+copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
+a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
+robots probing for WordPress or `.env`; numbers; keyboard mashes. Every missing address returns status 404,
+including `/404` and `/404.html`.
+
+**Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
+`docs/decisions/`. 27 unit tests (94 labelled addresses, all classified correctly) and 17 browser tests run in
+Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
+
+**Delight & interaction.** Knocking, the curtain, the ghost's shadow on the back wall, the flickering bulb, the
+cardboard that tears on your third visit, a marker on the fourth, a curtain call on the fifth. Synthesised sound
+(off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
+
+**Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
+announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
+WCAG AA, touch targets are at least 44 px, and the whole 404 is about 30 KB compressed with no images, fonts or
+audio files. Numbers below.
+
+## Side quests
+
+- [x] **It knows the way back.** The diagnosis and the closest real page, on the first screen.
+- [x] **Sound, with a mute.** Off by default, with a visible toggle.
+- [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
+      the understudy (and still answers 404).
+- [x] **A secret for the curious.** Roles that aren't on the programme, and a note in the console.
+- [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
+- [~] **The guestbook of the lost.** Kept in your own browser as the curtain call. There is no shared guestbook:
+      no backend, nothing to moderate during judging.
+
+## Status codes
+
+| Request | Answer |
+|---|---|
+| `/`, `/shows`, `/tickets`, `/cast`, `/notes`, `/search` | 200 |
+| Any other address, including `/404`, `/404.html`, `/Cast`, `/tickets/vip`, `HEAD` requests | 404 with the theatre |
+| A real page with a trailing slash or `.html` (`/cast/`, `/cast.html`, `/index.html`) | 301 to the clean address, once |
+
+## Measured
+
+From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced each number.
+
+| What | Result |
+|---|---|
+| Missing addresses answering 404 with the theatre | 100 of 100 locally; 97 of 97 on the live site (three behave differently behind the proxy, see Limitations) |
+| Diagnosis accuracy on the labelled fixture | 94 of 94 |
+| axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
+| Lighthouse, mobile, home page | Performance 97 · Accessibility 100 · Best practices 100 · SEO 100 |
+| Lighthouse, mobile, 404 page (served with 200 for the audit) | Performance 98 · Accessibility 100 · Best practices 100 |
+| First load of the 404, compressed | about 31 KB (HTML 4 KB, CSS 5 KB, JS 22 KB) |
+| Requests to other sites, cookies | 0, 0 |
+
+## Run it
+
+```sh
+npm ci
+npm start                 # builds dist/ and serves http://localhost:4040 (try /tickts)
+npm test                  # unit tests (node:test)
+npx playwright install chromium webkit
+npx playwright test       # browser tests against the local server
+BASE_URL=https://understudy.sasateguh.com npx playwright test    # the same against the live site
+```
+
+With Docker, after `npm run build`:
+
+```sh
+docker build -f deploy/Dockerfile -t understudy .
+docker run --rm -p 8080:8080 understudy      # http://localhost:8080/anything
+```
+
+## How it works
+
+```text
+GET /tickts
+  │  nginx: not one of the six real routes → return 404 → error_page 404 /404.html (status stays 404)
+  ▼
+404.html  the strip (what went wrong, the ways out) works on its own
+  │
+  ├─ src/diagnose.js       25 kinds of mistake, checked in order; data in content/*.json
+  │                        "tickts" → typo, missing "e" → best page /tickets
+  ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
+  ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
+  ├─ src/costume/art.js    the drawing on the cardboard, as a list of SVG shapes (text only ever in text nodes)
+  └─ src/stage.js          strip, prompt book, knocks, curtain, costume, exit, return visits
+```
+
+Everything someone may want to change without touching code is in `content/`: the real routes, other names for
+pages, robot probes, missing features, words the understudy won't wear, every sentence in three languages, and
+every costume's lines. `site.json` holds the address, repository and the "Get lost" destinations.
+
+```text
+content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
+pages/        page templates; the build fills in the copy
+src/          ES modules (diagnosis, matching, costumes, stage, sound, languages, memory, service worker)
+scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage)
+deploy/       nginx.conf, headers.inc, Dockerfile
+test/unit/    node:test; test/e2e/: Playwright
+docs/         decisions/, MEASURED.md, media/
+```
+
+## Limitations
+
+- The host's proxy refuses addresses with a broken percent-escape (`/%zz`) with a 400 before nginx sees them, so on
+  the live site those never reach the theatre (locally they do, with their own explanation). It also merges double
+  slashes, so `//cast` shows the cast page. See `docs/decisions/0003-hosting-and-the-proxy.md`.
+- The cardboard lettering uses the system's handwriting font (Marker Felt on Apple devices, Segoe Print on Windows),
+  so it looks different from one system to the next. No web font is downloaded.
+- The Malay and Hindi copy was translated with AI assistance and checked for meaning, not by a professional
+  translator.
+- Return-visit memory and the curtain call live in your browser only; the theatre has no backend.
 
 ## AI disclosure
 
-Claude Code (Anthropic) writes the code, tests and page copy for this project in small commits, following a written plan. The full
-disclosure, with what each tool did, will be in this section before submission.
+- **Claude (Anthropic)** helped write the plan before kickoff: the idea, the rules for reading an address, the
+  scope and the checks.
+- **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) wrote everything in this repository during the
+  event: the code, the tests, the page copy, the Malay and Hindi translations, the drawings (as SVG code) and this
+  README, following that plan, in small commits.
+- **Aiman Malib** chose the idea and the haunted-theatre world, and directs the project.
+- No AI runs on the live site. Every line the understudy says comes from files in `content/`.
+
+## Credits
+
+Built during the 404 Hackathon by haX.baby, 29–30 November 2026. First commit `f31dc38` at 11:49 UTC on 29 November,
+two minutes after kickoff. Served by [nginx](https://nginx.org); built with [esbuild](https://esbuild.github.io);
+tested with [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core). The ghost
+light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre.
 
 ## License
 
-MIT
+[MIT](LICENSE)

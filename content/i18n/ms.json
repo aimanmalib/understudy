@@ -7,7 +7,7 @@
     "description": "Halaman 404 teater berhantu. Bila sesuatu halaman tak muncul, pelakon gantinya naik pentas dalam kostum kadbod, menerangkan apa yang salah pada alamat itu, dan menunjukkan jalan keluar."
   },
   "pages": {
-    "/": "papan tayangan",
+    "/": "Utama",
     "/shows": "Persembahan",
     "/tickets": "Tiket",
     "/cast": "Pelakon & krew",
