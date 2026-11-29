@@ -34,6 +34,15 @@ function drawShapes(group, shapes) {
   }
 }
 
+// While the understudy is on air, the browser tab says so: a red recording dot for the icon.
+const ON_AIR_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5c61'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff6f2'/%3E%3C/svg%3E";
+function onAirIcon(live) {
+  const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (!icon) return;
+  icon.dataset.offAir ??= icon.getAttribute('href');
+  icon.setAttribute('href', live ? ON_AIR_ICON : icon.dataset.offAir);
+}
+
 // Squeeze a line on the easel only when it is wider than the board in the font this browser actually has. Takes
 // [element, max width] pairs: every width is read first, then written, so the page is laid out once, not per line.
 function fitOnBoard(pairs) {
@@ -98,7 +107,10 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('back').hidden = !(history.length > 1);
     const words = verdict.segments.flatMap((seg) => slugWords(seg)).filter((w) => /^[a-z]{2,}$/i.test(w)).slice(0, 3).join(' ');
     $('exit-search').href = words && !verdict.blocked && verdict.kind !== 'bot' ? `/search?q=${encodeURIComponent(words)}` : '/search';
-    document.title = t('titles.404path', { path: clip(shown, 40) });
+    const title = t('titles.404path', { path: clip(shown, 40) });
+    const live = state.open && !state.pulled;
+    document.title = live ? t('titles.onAir', { title }) : title;
+    onAirIcon(live);
     const sign = $('exit-sign');
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
@@ -158,6 +170,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (e === 'returned') lines.push(['dir', t('script.returnedDir')], ['say', who, t('script.returnedLine')]);
       if (e === 'boo') lines.push(['dir', t('script.booDir')], ['say', who, t('script.booLine')]);
       if (e === 'moon') lines.push(['dir', t('script.moonDir')], ['say', who, t('script.moonLine')]);
+      if (e === 'idle') lines.push(['dir', t('script.idleDir')], ['say', who, t('script.idleLine')]);
     }
     return lines;
   }
@@ -323,6 +336,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     const r = stage.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     revealAll();
+    setTimeout(renderStrip, prefersReducedMotion() ? 0 : 1100);
   }
 
   function knockOnce() {
@@ -494,6 +508,14 @@ export function startStage({ i18n, memory, sound, data, site }) {
     setTimeout(() => stage.classList.remove('is-booed'), 700);
     remember('boo');
   });
+  // Nobody moves for 40 seconds after the show: the understudy points at the exit again, gently. Once.
+  let idleTimer = 0;
+  const restartIdle = () => {
+    clearTimeout(idleTimer);
+    if (!state.events.includes('idle')) idleTimer = setTimeout(() => { if (state.open && !document.hidden) remember('idle'); }, 40_000);
+  };
+  for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart']) window.addEventListener(type, restartIdle, { passive: true });
+  restartIdle();
   // A click: the moon hanging backstage is cardboard too.
   $('moon-body').addEventListener('click', () => {
     if (!state.open || $('moon-body').classList.contains('is-fallen')) return;

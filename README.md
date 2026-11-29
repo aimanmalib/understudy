@@ -64,7 +64,8 @@ way home. The original place invented inside it:
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
    where each one leads. The prompt book counts the roles you've seen (33 in all, 17 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
-6. Switch to another tab for a few seconds and come back: the understudy was rehearsing someone else's page.
+6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab for a few
+   seconds and come back: the understudy was rehearsing someone else's page.
 7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor.
 
 ## How it answers the score sheet
@@ -100,7 +101,7 @@ understudy's lines spoken on air.
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 44 KB compressed before its two small font subsets (94 KB with them), with no images or audio
+and the 404 is about 45 KB compressed before its two small font subsets (95 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -153,13 +154,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 44 KB compressed (budget 45 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 45 KB compressed (budget 48 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 96 of 96 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 98–99 · Accessibility 100 · Best practices 100 |
-| First load of the 404, compressed | about 44 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 45 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it

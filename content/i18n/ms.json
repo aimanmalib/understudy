@@ -163,7 +163,9 @@
     "booDir": "(Seseorang dalam kalangan penonton berkata “boo”. Pelakon ganti terlompat kerana terkejut.)",
     "booLine": "Jangan buat begitu. Sepatutnya saya yang menghantui awak.",
     "moonDir": "(Bulan terjatuh dari dawainya dan bergolek ke tepi pentas. Ia pun kadbod.)",
-    "moonLine": "Tiada siapa nampak itu."
+    "moonLine": "Tiada siapa nampak itu.",
+    "idleDir": "(Pelakon ganti melihat jam poket yang dia tak ada.)",
+    "idleLine": "Masih di sini? Pintu keluar ada di situ, bercahaya. Tak perlu tergesa-gesa."
   },
   "costumes": {
     "pricing": "halaman harga",
@@ -372,7 +374,8 @@
     "404": "404 · Halaman ini tiada di sini · The Understudy",
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · 404 teater berhantu",
-    "page": "{page} · The Understudy"
+    "page": "{page} · The Understudy",
+    "onAir": "● Bersiaran · {title}"
   },
   "callboard": {
     "title": "Papan notis",

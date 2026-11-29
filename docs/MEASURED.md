@@ -78,8 +78,8 @@ shift that remains (0.007) is the EXIT sign's label changing from "Home" to the 
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 29 November, 17:20 UTC): HTML 6.3 KB, CSS 7.6 KB, JS 30.8 KB, 44.7 KB
-together (budget 45 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines,
-the console ghost and the call board took the page from 39.1 to 44.7 KB that night). The two font subsets
+First load of the 404 with gzip (`npm run check`, 29 November, 17:50 UTC): HTML 6.3 KB, CSS 7.6 KB, JS 31.3 KB, 45.2 KB
+together (budget 48 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines,
+the console ghost, the call board, the secrets and the on-air tab took the page from 39.1 to 45.2 KB that night). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

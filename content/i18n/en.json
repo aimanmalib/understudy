@@ -163,7 +163,9 @@
     "booDir": "(Someone in the audience says “boo”. The understudy jumps out of its skin, which is a trick, because it has none.)",
     "booLine": "Please don't. I'm the one who's supposed to haunt you.",
     "moonDir": "(The moon falls off its wire and rolls into the wings. It was cardboard too.)",
-    "moonLine": "Nobody saw that."
+    "moonLine": "Nobody saw that.",
+    "idleDir": "(The understudy checks a pocket watch it doesn't have.)",
+    "idleLine": "Still here? The exit is just there, glowing. No rush."
   },
   "costumes": {
     "pricing": "pricing page",
@@ -372,7 +374,8 @@
     "404": "404 · This page isn't here · The Understudy",
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · a haunted-theatre 404",
-    "page": "{page} · The Understudy"
+    "page": "{page} · The Understudy",
+    "onAir": "● On air · {title}"
   },
   "callboard": {
     "title": "The call board",
