@@ -3,16 +3,28 @@
 **When a page doesn't show up, its understudy goes on.**
 
 A haunted-theatre 404 page, built for the [404 Hackathon by haX.baby](https://hax.baby/hack404) (29–30 November 2026).
-World: **Haunted**.
+World: **Haunted, "The Last Transmission"**.
 
 **Live:** https://understudy.sasateguh.com · **A broken link to start with:** https://understudy.sasateguh.com/tickts
 
 ![The 404 page for /tickts: the honest strip at the top says one letter went missing and offers Go to Tickets, Home, Back and Search; below, a dark stage lit by a ghost light, where a ghost holds up a cardboard copy of the page; on the right, the prompt book with the script.](docs/media/desktop-tickts.jpg)
 
-A missing page is a theatre that has gone dark. Theatres leave one bare bulb burning on the empty stage overnight,
-the ghost light, and some say it is there so the theatre's ghosts can perform. Here the ghost is the understudy: the
-actor who goes on when the lead doesn't show up. It reads the address you typed, works out what went wrong, puts the
-way out on the first screen, and then performs the page you wanted, in cardboard.
+This theatre broadcast its plays live on the radio, until the night it went dark. Theatres leave one bare bulb burning
+on the empty stage overnight, the ghost light, and some say it is there so the theatre's ghosts can perform. Here the
+ghost is the understudy: the actor who goes on when the lead doesn't show up. It reads the address you typed, works out
+what went wrong, puts the way out on the first screen, and then goes on air as the page you wanted, in cardboard.
+
+**How it answers "The Last Transmission".** The Haunted brief: a missing address is the last frequency of a station
+that went silent; build its receiver, let the visitor recover a fragment of the final broadcast, and leave a working
+way home. The original place invented inside it:
+
+| The Last Transmission | The Understudy |
+|---|---|
+| A station that went silent | A theatre that broadcast its plays live, until the night it went dark |
+| Its receiver | The stage. Knock three times to tune in; the ON AIR lamp flickers on |
+| A fragment of the final broadcast | The understudy's performance: the page you wanted, in cardboard, built from your address |
+| One signal that still remembers the way back | The EXIT sign over the stage door, lit in tuning-phosphor green |
+| Bone-white lettering, red recording ink, a worn tuning scale; let the silence tell the story | The brief's palette (#12090c, #f1e6d6, #ff5c61, #9dff7a), red stage directions in a prompt book, an empty stage |
 
 ## Try these lost addresses
 
@@ -32,9 +44,9 @@ way out on the first screen, and then performs the page you wanted, in cardboard
 1. Open `/tickts`. Before anything moves, the first screen says what went wrong in plain words and offers four ways
    out: **Go to Tickets**, **Home**, **Back** (when there is history) and **Search**. The Network panel shows the
    document request as **404**.
-2. Press **Knock three times** (in old theatres, three knocks on the stage floor start the show). The curtain rises,
-   the understudy plays the page you wanted in cardboard, drops the act to tell you what really happened, and points
-   to the stage door.
+2. Press **Knock three times** once (in old theatres, three knocks on the stage floor start the show; one press plays
+   all three), or click the curtain. The curtain rises, the ON AIR lamp comes on, the understudy plays the page you
+   wanted in cardboard, drops the act to tell you what really happened, and points to the stage door.
 3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
 4. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
@@ -59,15 +71,15 @@ including `/404` and `/404.html`.
 `docs/decisions/`. 28 unit tests (94 labelled addresses, all classified correctly) and 17 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
-**Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer),
-knocking on the curtain itself, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+**Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), the
+costume named on the easel before anyone knocks, knocking on the curtain itself, the ON AIR lamp, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
 
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
-WCAG AA, touch targets are at least 44 px, and the 404 is about 34 KB compressed before its two small font
+WCAG AA, buttons and form controls are at least 44 px tall, and the 404 is about 34 KB compressed before its two small font
 subsets (84 KB with them), with no images or audio files. Numbers below.
 
 ## Side quests
@@ -80,6 +92,25 @@ subsets (84 KB with them), with no images or audio files. Numbers below.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
 - [~] **The guestbook of the lost.** Kept in your own browser as the curtain call. There is no shared guestbook:
       no backend, nothing to moderate during judging.
+
+## 404 routing setup
+
+The live site is plain files served by nginx (`deploy/nginx.conf`); there is no single-page-app fallback that could
+answer 200.
+
+- The six real pages are listed explicitly: `location = /` and `location ~ ^/(shows|tickets|cast|notes|search)$`
+  serve their `.html` files. A unit test checks that this list matches `content/routes.json`.
+- Every other address falls through to `location / { return 404; }`, and `error_page 404 /404.html;` serves the
+  theatre with the 404 status kept. `location = /404.html { internal; }` means asking for `/404.html` directly is a
+  404 too, never a 200 copy of the error page.
+- Assets live under `/assets/` with hashed names, so a missing asset is also a plain 404, and the 404 page loads its
+  CSS, JS and fonts from absolute paths that work at any depth (`/deep/lost/page`).
+- `server.js` repeats the same rules for `npm start`; the service worker passes the network's 404 through untouched.
+
+```sh
+curl -sI https://understudy.sasateguh.com/this-route-does-not-exist | head -1    # HTTP/2 404
+curl -sI https://understudy.sasateguh.com/deep/lost/page | head -1               # HTTP/2 404
+```
 
 ## Status codes
 
@@ -95,12 +126,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Missing addresses answering 404 with the theatre | 100 of 100 locally; 97 of 97 on the live site (three behave differently behind the proxy, see Limitations) |
+| Size budget (`npm run check`) | 404 first visit 34 KB compressed (budget 40 KB), font subsets 49 KB (budget 60 KB) |
+| Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 94 of 94 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 98 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Accessibility 100 · Best practices 100, Performance 82–90 (see notes) |
-| First load of the 404, compressed | about 34 KB (HTML 5 KB, CSS 6 KB, JS 23 KB), plus 51 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 34 KB (HTML 5 KB, CSS 6 KB, JS 23 KB), plus about 50 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it
@@ -149,6 +181,7 @@ scripts/      build.mjs (esbuild), images.mjs (icons and the social card from th
 deploy/       nginx.conf, headers.inc, Dockerfile
 test/unit/    node:test; test/e2e/: Playwright
 docs/         decisions/, MEASURED.md, media/
+.pagar/       the author's build-standards baseline (file sizes, duplicates), read by his own tooling
 ```
 
 ## Limitations
@@ -169,7 +202,8 @@ docs/         decisions/, MEASURED.md, media/
 - **Aiman Malib** picked this idea from the shortlist and directs the project.
 - **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) did the work during the event: it fitted the idea
   to the Haunted world from the brief released at kickoff, and wrote the code, the tests, the page copy, the Malay
-  and Hindi translations, the drawings (as SVG code) and this README, in small commits.
+  and Hindi translations, the drawings (as SVG code) and this README. Commits are spread across the event; the first
+  code arrived in one batch of four commits about half an hour after kickoff.
 - **ElevenLabs** (a voice clone of the author, made by the author) reads the narration of the optional 60-second
   screen recording. The recording itself is the live site in a real browser.
 - No AI runs on the live site. Every line the understudy says comes from files in `content/`.

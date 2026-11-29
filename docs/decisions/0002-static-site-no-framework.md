@@ -22,7 +22,8 @@ stay readable as a repository. It also has to survive judging weeks after the ev
 
 ## Consequences
 
-- First load of the 404 is about 30 KB compressed (HTML, CSS and JS together); no images, fonts or audio files.
+- First load of the 404 is about 34 KB compressed (HTML, CSS and JS together), plus two small font subsets added
+  later (51 KB, see `docs/MEASURED.md`); no images or audio files.
 - The drawings are SVG built from data (`src/costume/art.js` returns shapes; `src/stage.js` draws them), so the
   costume logic is testable in Node without a browser.
 - No server-side rendering of the requested path: the page reads `location.pathname` in the browser. Without

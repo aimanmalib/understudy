@@ -12,6 +12,8 @@ const $ = (id) => document.getElementById(id);
 const prefersReducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 const LINE_GAP_MS = 750;
 const wide = () => globalThis.matchMedia?.('(min-width: 901px)').matches ?? true;
+const touch = () => globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+const KNOCK_GAP_MS = 520;
 
 function drawShapes(group, shapes) {
   group.replaceChildren();
@@ -70,12 +72,15 @@ export function startStage({ i18n, memory, sound, data }) {
     const sign = $('exit-sign');
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
-    $('easel-tonight').textContent = (costume.secret ? t('stage.secretRole') : t('stage.tonight')).toUpperCase();
-    $('easel-by').textContent = t('stage.performedBy');
+    const label = (costume.secret ? t('stage.secretRole') : t('stage.tonight')).toUpperCase();
+    $('easel-tonight').textContent = label;
+    if (label.length > 8) $('easel-tonight').setAttribute('textLength', '112');
+    else $('easel-tonight').removeAttribute('textLength');
+    $('easel-by').textContent = costume.blocked ? t('stage.performedBy') : t('stage.performedAs', { costume: t(`costumes.${costume.type}`) });
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
-    $('knock-label').textContent = state.knocks === 0 ? t('stage.knock') : t('stage.knockAgain', { n: Math.min(state.knocks + 1, 3) });
-    $('knock').disabled = state.knocks >= 3;
-    $('pull').textContent = state.pulled ? t('stage.putBack') : t('stage.pull');
+    $('knock-label').textContent = t('stage.knock');
+    $('knock').setAttribute('aria-disabled', String(state.knocks > 0));
+    $('pull').textContent = state.pulled ? t('stage.putBack') : t(touch() ? 'stage.pullTouch' : 'stage.pull');
     $('lights').textContent = t('stage.lightsOff');
     $('sound-label').textContent = sound.on ? t('strip.soundOn') : t('strip.soundOff');
   }
@@ -156,6 +161,8 @@ export function startStage({ i18n, memory, sound, data }) {
     const shown = Math.min(state.revealed, lines.length);
     const before = list.children.length;
     list.replaceChildren(...lines.slice(0, shown).map(lineNode));
+    const spoken = lines.slice(0, shown).filter(([kind]) => kind === 'say' || kind === 'whisper').pop();
+    $('surtitle').textContent = spoken ? (spoken[0] === 'whisper' ? spoken[3] : spoken[2]) : '';
     if (announce && shown > before) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
@@ -223,7 +230,7 @@ export function startStage({ i18n, memory, sound, data }) {
   }
 
   function openCurtain() {
-    const hadFocus = document.activeElement === $('knock');
+    const hadFocus = state.knockHadFocus || document.activeElement === $('knock');
     state.open = true;
     stage.classList.add('is-open');
     sound.play('curtain');
@@ -235,8 +242,7 @@ export function startStage({ i18n, memory, sound, data }) {
     revealAll();
   }
 
-  function knock() {
-    if (state.knocks >= 3) return;
+  function knockOnce() {
     state.knocks += 1;
     sound.play('knock');
     stage.classList.remove('is-knocked');
@@ -246,7 +252,19 @@ export function startStage({ i18n, memory, sound, data }) {
     state.revealed = model().length;
     renderScript();
     renderStrip();
-    if (state.knocks === 3) setTimeout(openCurtain, prefersReducedMotion() ? 0 : 450);
+  }
+
+  // One press, three knocks: the ritual plays itself, so nobody has to click three times to reach the show.
+  function knock() {
+    if (state.knocks > 0 || state.open) return;
+    state.knockHadFocus = document.activeElement === $('knock');
+    const gap = prefersReducedMotion() ? 0 : KNOCK_GAP_MS;
+    knockOnce();
+    setTimeout(knockOnce, gap);
+    setTimeout(() => {
+      knockOnce();
+      setTimeout(openCurtain, prefersReducedMotion() ? 0 : 450);
+    }, gap * 2);
   }
 
   function togglePull() {

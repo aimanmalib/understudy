@@ -28,6 +28,7 @@
 <main class="theatre" id="main">
   <div class="stage-wrap">
     <a class="exit-sign" id="exit-sign" href="/"><span class="exit-sign__word" data-i18n="stage.exitSign">{{t:stage.exitSign}}</span><span class="exit-sign__to" id="exit-sign-to">{{t:strip.home}}</span></a>
+    <p class="surtitle" id="surtitle" aria-hidden="true"></p>
     <figure class="stage" id="stage" aria-hidden="true">
       <svg class="stage__svg" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" focusable="false">
         <defs>
@@ -109,6 +110,10 @@
         <path class="pelmet" d="M0 0H960V58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0Z" fill="#6d0f1d"/>
         <path d="M960 58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0" fill="none" stroke="#c9a45c" stroke-width="3"/>
         <rect x="0" y="0" width="70" height="640" fill="url(#g-pillar)"/>
+        <g class="onair" id="onair">
+          <rect class="onair__box" x="14" y="12" width="124" height="36" rx="5"/>
+          <text class="onair__text" x="76" y="36.5" text-anchor="middle">ON AIR</text>
+        </g>
         <rect x="890" y="0" width="70" height="640" fill="url(#g-pillar)" transform="matrix(-1 0 0 1 1850 0)"/>
 
         <rect x="0" y="482" width="960" height="118" fill="url(#g-apron)"/>

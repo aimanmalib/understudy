@@ -97,20 +97,22 @@
     "leadsTo": "leads to",
     "secretFound": "A secret role. It isn't on the programme.",
     "lightsOff": "Switch off the ghost light",
-    "secretRole": "Secret role"
+    "secretRole": "Secret role",
+    "performedAs": "the understudy, playing the {costume}",
+    "pullTouch": "Pull the costume off"
   },
   "script": {
     "act": "ACT I, SCENE 404.",
-    "dark": "(The house is dark. A single ghost light burns on the empty stage.)",
+    "dark": "(The house is dark. A single ghost light burns on the empty stage. The ON AIR lamp has been off for years.)",
     "knock1": "(A knock echoes through the empty theatre.)",
     "knock2": "(A second knock. Something stirs in the wings.)",
-    "knock3": "(The third knock. The curtain rises.)",
+    "knock3": "(The third knock. The curtain rises. The ON AIR lamp flickers on.)",
     "enter": "(THE UNDERSTUDY glides on, wearing a cardboard {costume}.)",
     "who": "THE UNDERSTUDY",
     "whisper": "(dropping the act, to you)",
     "points": "(The understudy points a sleeve at the stage door.)",
     "exit": "EXIT → {page}",
-    "pulled": "(The cardboard falls flat. Behind it, there was never a page.)",
+    "pulled": "(The cardboard falls flat and the ON AIR lamp goes out. Behind it, there was never a page.)",
     "pulledLine": "Fine. It's a 404. But it was a good 404, wasn't it?",
     "blocked": "(The understudy looks at the address, and declines to wear that one.)",
     "offline": "(The network missed its cue. The understudy carries on from memory.)",
@@ -154,7 +156,7 @@
   "playbill": {
     "kicker": "Now playing at every missing address",
     "title": "The Understudy",
-    "lede": "When a page doesn't show up, the theatre goes dark and the ghost light stays on. Then the understudy goes on: a ghost who has learned every page that was never written, and performs it in cardboard.",
+    "lede": "This theatre broadcast its plays live on the radio, until the night it went dark. The ghost light stayed on. So did the understudy: a ghost who has learned every page that was never written, and goes on air in cardboard whenever one doesn't show up.",
     "getLost": "Get lost",
     "tryLabel": "Try an address that doesn't exist",
     "tryButton": "Go",
@@ -272,7 +274,9 @@
     "offlineTitle": "Offline",
     "offline": "After one visit, a service worker keeps the theatre in your browser, so a missing page still has an understudy when the network is gone.",
     "statusTitle": "Status codes",
-    "status": "Real pages answer 200. Every missing address answers 404, including /404 itself. Addresses with a trailing slash or .html on a real page redirect once with 301."
+    "status": "Real pages answer 200. Every missing address answers 404, including /404 itself. Addresses with a trailing slash or .html on a real page redirect once with 301.",
+    "worldTitle": "The Last Transmission",
+    "world": "Built for the Haunted world of the 404 Hackathon, whose brief is The Last Transmission: a missing address is the last frequency of a station that went silent; build its receiver, recover a fragment of the final broadcast, and find a working way home. Here the station is a theatre that broadcast its plays live until the night it went dark. The stage is the receiver, the understudy's performance is the fragment of the final broadcast, and the one signal that still remembers the way back is the EXIT sign over the stage door."
   },
   "searchPage": {
     "title": "Search the theatre",

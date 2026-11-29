@@ -90,7 +90,8 @@
     { "path": "/hjkl", "kind": "mash", "best": null },
     { "path": "/aaaaaa", "kind": "mash", "best": null },
     { "path": "/xkcdq", "kind": "unknown", "best": null },
-    { "path": "/hamlet", "kind": "unknown", "best": null },
+    { "path": "/hamlet", "kind": "synonym", "best": "/shows" },
+    { "path": "/macbeth", "kind": "synonym", "best": "/shows" },
     { "path": "/the-page-you-wanted", "kind": "unknown", "best": null },
     { "path": "/a/b/c", "kind": "deepUnknown", "best": null },
     { "path": "/%3Cscript%3Ealert(1)%3C/script%3E", "kind": "deepUnknown", "best": null }

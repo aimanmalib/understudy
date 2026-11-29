@@ -23,9 +23,9 @@ function watch(page) {
 }
 
 async function knockThrice(page) {
-  // Only the first visit of the night starts behind a closed curtain.
+  // Only the first visit of the night starts behind a closed curtain; one press plays all three knocks.
   const knock = page.locator('#knock');
-  if (await knock.isVisible()) for (let i = 0; i < 3; i += 1) await knock.click();
+  if (await knock.isVisible()) await knock.click();
   await expect(page.locator('#stage')).toHaveClass(/is-open/);
 }
 
@@ -68,8 +68,10 @@ test('keyboard only: the way out is the first thing, the show works with Enter a
   expect(names[0]).toMatch(/Skip the show/);
   expect(names.slice(1, 5).join(' | ')).toMatch(/Go to Search.*Home.*Back|Go to Search.*Home.*Search/);
   await page.locator('#knock').focus();
-  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
   await expect(page.locator('#stage')).toHaveClass(/is-open/);
+  // Focus moves to the next control instead of falling back to the page.
+  await expect(page.locator('#pull')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
 });
@@ -105,6 +107,15 @@ test('phone and laptop: no sideways scrolling, touch targets at least 44px', asy
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(wide, p).toBeLessThanOrEqual(0);
   }
+  // The brief's accessibility baseline checks 360px wide.
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const p of ['/tickts', '/blog/my-first-post', '/', '/notes']) {
+    await page.goto(p);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(wide, `360px ${p}`).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize(size);
   await page.goto('/tickts');
   const small = await page.$$eval('.exits a, .exits button, .tools button, .book button, .exit-sign', (els) =>
     els.filter((e) => e.offsetParent !== null).map((e) => [e.textContent.trim(), e.getBoundingClientRect().height]).filter(([, h]) => h < 44));

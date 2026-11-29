@@ -18,27 +18,32 @@ https://github.com/aimanmalib/understudy
 
 ### Short (about 60 words)
 
-Haunted. A missing page is a theatre gone dark, with one ghost light left burning. The understudy, a ghost who goes
-on when the lead doesn't show up, reads your broken address, tells you plainly what went wrong and where to go, then
-performs the page you wanted in cardboard. Real 404s, three languages, keyboard, reduced motion and offline.
+Haunted, "The Last Transmission". A missing page is a theatre that broadcast its plays live until the night it went
+dark. The understudy, a ghost who goes on when the lead doesn't show up, reads your broken address, tells you plainly
+what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
+keyboard, reduced motion and offline.
 
-### Full (about 250 words)
+### Full (about 280 words)
 
-Theme: Haunted. A missing page is a theatre that has gone dark. Theatres leave one bare bulb burning on the empty
-stage overnight, the ghost light, and the old story says it's there so the theatre's ghosts can perform. My ghost is
-the understudy: the actor who goes on when the lead doesn't show up.
+World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
+until the night it went dark. Theatres leave one bare bulb burning on the empty stage overnight, the ghost light, and
+the old story says it's there so the theatre's ghosts can perform. My ghost is the understudy: the actor who goes on
+when the lead doesn't show up. A missing page is the role nobody rehearsed; the understudy plays it anyway. The stage
+is the receiver, the performance is the fragment of the last broadcast, and the EXIT sign over the stage door is the
+one signal that still remembers the way back.
 
 When you land on a missing address, the first screen tells you in plain words what went wrong and how to get out:
 a missing letter, two swapped letters, a stray bracket copied from a chat message, wrong capitals, a `.php` ending,
 a robot looking for WordPress. The closest real page sits right there as a green button, next to Home, Back and
 Search. Nobody has to play along to get home.
 
-If you do want the show: knock three times, the curtain rises, and the understudy performs the page you asked for,
-in cardboard, built from the words in your address. Then it drops the act, whispers what really happened, and points
-at the stage door. Pull the costume off and there was never a page behind it. Come back and it remembers you: the
-cardboard tears, it hands you a marker, it takes a curtain call. Some roles aren't on the programme.
+If you do want the show: knock three times, the curtain rises, the ON AIR lamp comes on, and the understudy performs
+the page you asked for, in cardboard, built from the words in your address. Then it drops the act, whispers what
+really happened, and points at the stage door. Pull the costume off and there was never a page behind it. Come back
+and it remembers you: the cardboard tears, it hands you a marker, and on the fifth visit it takes a curtain call with
+every page you lost standing on stage. Some roles aren't on the programme.
 
-How it's built: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
+How I built it: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
 nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 25 kinds of mistake and
 finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 28 unit
 tests and 17 browser tests (Chromium and iPhone WebKit), zero axe violations, about 34 KB compressed plus two small
@@ -54,6 +59,11 @@ font subsets.
 - ElevenLabs: the narration of the 60-second screen recording is my own cloned voice (AI). The recording itself is
   the live site in a real browser.
 - No AI runs on the live site; everything the understudy says comes from files in the repository.
+
+## Credits
+
+nginx, esbuild, Playwright and axe-core (tools); IM Fell English (SIL Open Font License) and Permanent Marker by Font
+Diner (Apache License 2.0), subsets in the repository; knock sounds in the screen recording: Kenney impact sounds (CC0).
 
 ## Screen recording (optional, 60 seconds)
 

@@ -31,7 +31,19 @@
     "performance",
     "tonight",
     "agenda",
-    "upcoming"
+    "upcoming",
+    "hamlet",
+    "macbeth",
+    "romeo",
+    "juliet",
+    "play",
+    "plays",
+    "drama",
+    "tragedy",
+    "comedy",
+    "matinee",
+    "premiere",
+    "stage"
   ],
   "/tickets": [
     "ticket",
@@ -80,7 +92,10 @@
     "jobs",
     "hiring",
     "director",
-    "ensemble"
+    "ensemble",
+    "ghost",
+    "understudy",
+    "the-understudy"
   ],
   "/notes": [
     "notes",

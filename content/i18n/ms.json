@@ -97,20 +97,22 @@
     "leadsTo": "menuju ke",
     "secretFound": "Watak rahsia. Ia tiada dalam program.",
     "lightsOff": "Padam lampu hantu",
-    "secretRole": "Watak rahsia"
+    "secretRole": "Watak rahsia",
+    "performedAs": "pelakon ganti, melakonkan {costume}",
+    "pullTouch": "Tarik kostum"
   },
   "script": {
     "act": "BABAK I, ADEGAN 404.",
-    "dark": "(Panggung gelap. Satu lampu hantu menyala di pentas yang kosong.)",
+    "dark": "(Panggung gelap. Satu lampu hantu menyala di pentas yang kosong. Lampu ON AIR sudah bertahun-tahun padam.)",
     "knock1": "(Satu ketukan bergema di seluruh teater yang kosong.)",
     "knock2": "(Ketukan kedua. Sesuatu bergerak di sebalik tabir.)",
-    "knock3": "(Ketukan ketiga. Tirai naik.)",
+    "knock3": "(Ketukan ketiga. Tirai naik. Lampu ON AIR berkelip menyala.)",
     "enter": "(PELAKON GANTI melayang masuk, memakai {costume} daripada kadbod.)",
     "who": "PELAKON GANTI",
     "whisper": "(berhenti berlakon, kepada anda)",
     "points": "(Pelakon ganti menuding lengan bajunya ke pintu pentas.)",
     "exit": "KELUAR → {page}",
-    "pulled": "(Kadbod jatuh rata. Di belakangnya, memang tak pernah ada halaman.)",
+    "pulled": "(Kadbod jatuh rata dan lampu ON AIR padam. Di belakangnya, memang tak pernah ada halaman.)",
     "pulledLine": "Yalah. Ini 404. Tapi 404 yang bagus, kan?",
     "blocked": "(Pelakon ganti memandang alamat itu, dan enggan memakai kostum yang itu.)",
     "offline": "(Rangkaian terlepas isyaratnya. Pelakon ganti meneruskan dari ingatan.)",
@@ -154,7 +156,7 @@
   "playbill": {
     "kicker": "Kini ditayangkan di setiap alamat yang hilang",
     "title": "The Understudy",
-    "lede": "Bila sesuatu halaman tak muncul, teater menjadi gelap dan lampu hantu tetap menyala. Kemudian pelakon ganti naik pentas: hantu yang sudah menghafal setiap halaman yang tak pernah ditulis, dan melakonkannya dalam kadbod.",
+    "lede": "Teater ini dahulu menyiarkan dramanya secara langsung di radio, sehingga malam ia menjadi gelap. Lampu hantu tetap menyala. Begitu juga pelakon ganti: hantu yang sudah menghafal setiap halaman yang tak pernah ditulis, dan bersiaran dalam kadbod setiap kali satu halaman tak muncul.",
     "getLost": "Sesatkan saya",
     "tryLabel": "Cuba satu alamat yang tak wujud",
     "tryButton": "Pergi",
@@ -272,7 +274,9 @@
     "offlineTitle": "Luar talian",
     "offline": "Selepas satu lawatan, service worker menyimpan teater ini dalam pelayar anda, jadi halaman yang hilang masih ada pelakon gantinya bila rangkaian terputus.",
     "statusTitle": "Kod status",
-    "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis miring atau .html dialih sekali dengan 301."
+    "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis miring atau .html dialih sekali dengan 301.",
+    "worldTitle": "The Last Transmission",
+    "world": "Dibina untuk dunia Haunted dalam 404 Hackathon, yang briefnya The Last Transmission: alamat yang hilang ialah frekuensi terakhir sebuah stesen yang senyap; bina penerimanya, pulihkan secebis siaran terakhir, dan temui jalan pulang. Di sini stesen itu ialah teater yang menyiarkan dramanya secara langsung sehingga malam ia gelap. Pentas ialah penerimanya, lakonan pelakon ganti ialah cebisan siaran terakhir, dan satu isyarat yang masih ingat jalan pulang ialah papan KELUAR di atas pintu pentas."
   },
   "searchPage": {
     "title": "Cari dalam teater",

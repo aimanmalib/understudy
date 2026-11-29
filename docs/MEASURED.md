@@ -10,8 +10,9 @@ npx playwright test test/e2e/status.spec.js --project=chromium                  
 BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.spec.js --project=chromium
 ```
 
-- 100 missing addresses (the 94 in `test/unit/fixtures/urls.json` plus 6 more) answer 404 with the theatre locally.
-- On the live site 97 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
+- 99 different missing addresses (the 94 in `test/unit/fixtures/urls.json` plus 5 more) answer 404 with the theatre
+  locally.
+- On the live site 96 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
   host's proxy with 400 before nginx) and `//cast` (the proxy merges the slashes and serves the cast page).
 - `HEAD` on a missing address: 404. Real pages: 200. Trailing slash or `.html` on a real page: one 301.
 - Headers on the 404: `Content-Security-Policy` with `script-src 'self'`, `X-Content-Type-Options: nosniff`,
