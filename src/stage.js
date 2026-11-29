@@ -34,15 +34,17 @@ function drawShapes(group, shapes) {
   }
 }
 
-// Squeeze a line on the easel only when it is wider than the board in the font this browser actually has.
-function fitOnBoard(el, max) {
-  el.removeAttribute('textLength');
-  let width = 0;
-  try { width = el.getComputedTextLength(); } catch { width = 0; }
-  if (width > max) {
+// Squeeze a line on the easel only when it is wider than the board in the font this browser actually has. Takes
+// [element, max width] pairs: every width is read first, then written, so the page is laid out once, not per line.
+function fitOnBoard(pairs) {
+  const widths = pairs.map(([el]) => {
+    try { return el.getComputedTextLength(); } catch { return 0; }
+  });
+  pairs.forEach(([el, max], i) => {
+    if (widths[i] <= max) return;
     el.setAttribute('textLength', String(max));
     el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-  }
+  });
 }
 
 export function startStage({ i18n, memory, sound, data, site }) {
@@ -101,13 +103,13 @@ export function startStage({ i18n, memory, sound, data, site }) {
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
     const label = (costume.secret ? t('stage.secretRole') : t(`stage.${showTime()}`)).toUpperCase();
-    $('easel-tonight').textContent = label;
-    fitOnBoard($('easel-tonight'), 112);
     const by = [costume.blocked ? t('stage.performedBy') : t('stage.easelBy1'), costume.blocked ? '' : t('stage.easelBy2', { costume: t(`costumes.${costume.type}`) })];
-    for (const [id, text] of [['easel-by', by[0]], ['easel-by2', by[1]]]) {
+    const lines = [['easel-tonight', label, 112], ['easel-by', by[0], 118], ['easel-by2', by[1], 118]];
+    for (const [id, text] of lines) {
       $(id).textContent = text;
-      fitOnBoard($(id), 118);
+      $(id).removeAttribute('textLength');
     }
+    fitOnBoard(lines.map(([id, , max]) => [$(id), max]));
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
     $('knock-label').textContent = t('stage.knock');
     $('knock').setAttribute('aria-disabled', String(state.knocks > 0));
@@ -274,7 +276,17 @@ export function startStage({ i18n, memory, sound, data, site }) {
     });
   }
 
+  // The costume behind a closed curtain can wait until the browser is idle; it is drawn at once if the curtain is up.
+  let dressed = false;
+  function dressSoon() {
+    if (dressed) return;
+    const go = () => { if (!dressed) dress(); };
+    if (globalThis.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 });
+    else setTimeout(go, 300);
+  }
+
   function dress() {
+    dressed = true;
     $('flat-board').setAttribute('d', boardPath(costume.seed, visit >= 3));
     drawShapes($('costume-art'), costumeArt(costume));
     stage.classList.toggle('is-torn', visit >= 3);
@@ -294,6 +306,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
   }
 
   function openCurtain() {
+    if (!dressed) dress();
     const hadFocus = state.knockHadFocus || document.activeElement === $('knock');
     state.open = true;
     // Nobody performs in the dark: if the ghost light was switched off before the knock, it comes back on now.
@@ -454,7 +467,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
   }
 
   // ---- Wire up.
-  dress();
+  if (state.open) dress();
+  else dressSoon();
   liven();
   if (!state.open) {
     const later = () => { psstTimer = setTimeout(showPsst, 2600); };
@@ -494,9 +508,19 @@ export function startStage({ i18n, memory, sound, data, site }) {
     e.preventDefault();
     location.href = `/${words[Math.floor(Math.random() * words.length)]}`;
   });
+  // Ambient motion (the drifting dust, the flickering bulb) starts with the visitor's first move after the page has
+  // settled: nothing repaints the stage every frame while it loads, or while nobody is there to see it.
   const alive = () => stage.classList.add('is-alive');
-  if (document.readyState === 'complete') setTimeout(alive, 1500);
-  else window.addEventListener('load', () => setTimeout(alive, 1500), { once: true });
+  const wake = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
+  const awaitVisitor = () => {
+    const go = () => {
+      for (const type of wake) window.removeEventListener(type, go, { capture: true });
+      alive();
+    };
+    for (const type of wake) window.addEventListener(type, go, { capture: true, passive: true });
+  };
+  if (document.readyState === 'complete') setTimeout(awaitVisitor, 1500);
+  else window.addEventListener('load', () => setTimeout(awaitVisitor, 1500), { once: true });
   renderStrip();
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');
