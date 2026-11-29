@@ -99,7 +99,9 @@
     "lightsOff": "घोस्ट लाइट बुझाएँ",
     "secretRole": "गुप्त किरदार",
     "performedAs": "अंडरस्टडी, {costume} के रूप में",
-    "pullTouch": "पोशाक उतार दें"
+    "pullTouch": "पोशाक उतार दें",
+    "easelBy1": "अंडरस्टडी की प्रस्तुति:",
+    "easelBy2": "{costume}"
   },
   "script": {
     "act": "अंक I, दृश्य 404।",

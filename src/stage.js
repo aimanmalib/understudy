@@ -76,7 +76,13 @@ export function startStage({ i18n, memory, sound, data }) {
     $('easel-tonight').textContent = label;
     if (label.length > 8) $('easel-tonight').setAttribute('textLength', '112');
     else $('easel-tonight').removeAttribute('textLength');
-    $('easel-by').textContent = costume.blocked ? t('stage.performedBy') : t('stage.performedAs', { costume: t(`costumes.${costume.type}`) });
+    const by = [costume.blocked ? t('stage.performedBy') : t('stage.easelBy1'), costume.blocked ? '' : t('stage.easelBy2', { costume: t(`costumes.${costume.type}`) })];
+    for (const [id, text] of [['easel-by', by[0]], ['easel-by2', by[1]]]) {
+      const el = $(id);
+      el.textContent = text;
+      if (text.length > 24) el.setAttribute('textLength', '118');
+      else el.removeAttribute('textLength');
+    }
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
     $('knock-label').textContent = t('stage.knock');
     $('knock').setAttribute('aria-disabled', String(state.knocks > 0));
@@ -161,8 +167,9 @@ export function startStage({ i18n, memory, sound, data }) {
     const shown = Math.min(state.revealed, lines.length);
     const before = list.children.length;
     list.replaceChildren(...lines.slice(0, shown).map(lineNode));
-    const spoken = lines.slice(0, shown).filter(([kind]) => kind === 'say' || kind === 'whisper').pop();
-    $('surtitle').textContent = spoken ? (spoken[0] === 'whisper' ? spoken[3] : spoken[2]) : '';
+    // Surtitles show what the understudy says; the plain explanation is already in the strip above the stage.
+    const spoken = lines.slice(0, shown).filter(([kind]) => kind === 'say').pop();
+    $('surtitle').textContent = spoken ? spoken[2] : '';
     if (announce && shown > before) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');

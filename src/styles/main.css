@@ -166,7 +166,7 @@ img, svg { max-width: 100%; }
 .easel__tonight { font: 700 13px var(--sans); letter-spacing: .3em; fill: #8a1426; }
 .easel__path { font: 700 14px var(--mono); fill: #1f1a17; }
 .easel__code { font: 400 52px var(--display); fill: #8a1426; }
-.easel__by { font: italic 9.5px var(--serif); fill: #4f463e; }
+.easel__by { font: italic 11px var(--serif); fill: #4f463e; }
 
 .exit-sign {
   position: absolute; top: 12px; right: 12px; z-index: 2;

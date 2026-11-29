@@ -99,7 +99,9 @@
     "lightsOff": "Padam lampu hantu",
     "secretRole": "Watak rahsia",
     "performedAs": "pelakon ganti, melakonkan {costume}",
-    "pullTouch": "Tarik kostum"
+    "pullTouch": "Tarik kostum",
+    "easelBy1": "lakonan pelakon ganti:",
+    "easelBy2": "{costume}"
   },
   "script": {
     "act": "BABAK I, ADEGAN 404.",

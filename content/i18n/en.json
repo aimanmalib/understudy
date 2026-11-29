@@ -99,7 +99,9 @@
     "lightsOff": "Switch off the ghost light",
     "secretRole": "Secret role",
     "performedAs": "the understudy, playing the {costume}",
-    "pullTouch": "Pull the costume off"
+    "pullTouch": "Pull the costume off",
+    "easelBy1": "the understudy, playing",
+    "easelBy2": "the {costume}"
   },
   "script": {
     "act": "ACT I, SCENE 404.",
