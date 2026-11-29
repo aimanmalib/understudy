@@ -128,6 +128,18 @@ test('the call board: notes from earlier visitors, and pinning one for the next'
   await expect(page.locator('#cb-pin')).toBeDisabled();
 });
 
+test('secrets for the curious: a code (type boo) and a click (the moon)', async ({ page }) => {
+  await page.goto('/tickts');
+  await knockThrice(page);
+  await expect(page.locator('#script .line--exit')).toBeVisible({ timeout: 15_000 });
+  await page.locator('body').press('b');
+  await page.locator('body').press('o');
+  await page.locator('body').press('o');
+  await expect(page.locator('#script')).toContainText('boo');
+  await page.locator('#moon-body').click({ force: true });
+  await expect(page.locator('#script')).toContainText('It was cardboard too.');
+});
+
 test('home page: the stage comes alive after load, and the understudy blinks', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-stage')).toHaveClass(/is-alive/, { timeout: 5_000 });

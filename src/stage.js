@@ -154,6 +154,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (e === 'lights') lines.push(['dir', t('script.lightsOut')], ['say', who, t('script.lightsLine')]);
       if (e === 'house') lines.push(['dir', t('script.houseUp')], ['say', who, t('script.houseLine')]);
       if (e === 'returned') lines.push(['dir', t('script.returnedDir')], ['say', who, t('script.returnedLine')]);
+      if (e === 'boo') lines.push(['dir', t('script.booDir')], ['say', who, t('script.booLine')]);
+      if (e === 'moon') lines.push(['dir', t('script.moonDir')], ['say', who, t('script.moonLine')]);
     }
     return lines;
   }
@@ -465,6 +467,25 @@ export function startStage({ i18n, memory, sound, data, site }) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { hiddenAt = Date.now(); return; }
     if (hiddenAt && Date.now() - hiddenAt > 2500 && state.revealed >= model().length) remember('returned');
+  });
+  // Secrets for the curious (the brief: "a key, a code, a click"). A code: type "boo" during the show.
+  let typed = '';
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || /^(input|textarea|select)$/i.test(e.target?.tagName || '')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-3);
+    if (typed !== 'boo' || !state.open) return;
+    stage.classList.remove('is-booed');
+    void stage.getBoundingClientRect();
+    stage.classList.add('is-booed');
+    setTimeout(() => stage.classList.remove('is-booed'), 700);
+    remember('boo');
+  });
+  // A click: the moon hanging backstage is cardboard too.
+  $('moon-body').addEventListener('click', () => {
+    if (!state.open || $('moon-body').classList.contains('is-fallen')) return;
+    $('moon-body').classList.add('is-fallen');
+    sound.play('fall');
+    remember('moon');
   });
   // "Get lost again": another missing address, another costume.
   $('lost-again').addEventListener('click', (e) => {

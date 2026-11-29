@@ -33,14 +33,14 @@ below 90%).
 npx playwright test
 ```
 
-21 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 36 runs pass, 8 are skipped where one engine cannot
+22 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 38 runs pass, 8 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
 requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
 stage coming alive (and staying still under reduced motion), the `X-Understudy` header on the 404, pinning a
-note on the call board, and the call board API refusing anything but JSON.
+note on the call board, the call board API refusing anything but JSON, and the secrets (typing boo, the moon).
 
 ## Accessibility
 
@@ -74,8 +74,8 @@ remains (0.014 at most) is the EXIT sign's label changing from "Home" to the clo
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 29 November, 17:20 UTC): HTML 6.2 KB, CSS 7.5 KB, JS 30.5 KB, 44.2 KB
+First load of the 404 with gzip (`npm run check`, 29 November, 17:20 UTC): HTML 6.3 KB, CSS 7.6 KB, JS 30.8 KB, 44.7 KB
 together (budget 45 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines,
-the console ghost and the call board took the page from 39.1 to 44.2 KB that night). The two font subsets
+the console ghost and the call board took the page from 39.1 to 44.7 KB that night). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

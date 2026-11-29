@@ -159,7 +159,11 @@
     "houseUp": "(Lampu panggung menyala. Setiap kerusi penonton kosong, kecuali satu.)",
     "houseLine": "Oh. Pelakon utama datang juga rupanya. Dia menonton dari baris Z.",
     "returnedDir": "(Pelakon ganti terkejut, dan menyorok sesuatu di belakangnya.)",
-    "returnedLine": "Oh! Awak datang balik. Saya tengah berlatih halaman orang lain."
+    "returnedLine": "Oh! Awak datang balik. Saya tengah berlatih halaman orang lain.",
+    "booDir": "(Seseorang dalam kalangan penonton berkata “boo”. Pelakon ganti terlompat kerana terkejut.)",
+    "booLine": "Jangan buat begitu. Sepatutnya saya yang menghantui awak.",
+    "moonDir": "(Bulan terjatuh dari dawainya dan bergolek ke tepi pentas. Ia pun kadbod.)",
+    "moonLine": "Tiada siapa nampak itu."
   },
   "costumes": {
     "pricing": "halaman harga",
@@ -359,7 +363,7 @@
     "built": "Dibina semasa 404 Hackathon oleh haX.baby, 29–30 November 2026.",
     "source": "Kod sumber",
     "consoleNote": "Nota pengurus pentas: ada watak yang tiada dalam aturcara. Cuba tragedi terkenal, atau kod status. Bukan yang dari Scotland.",
-    "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status. Atau tragedi terkenal.)"
+    "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status, atau tragedi terkenal. Atau taip boo.)"
   },
   "a11y": {
     "skipToContent": "Langkau ke kandungan"

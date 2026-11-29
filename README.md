@@ -85,7 +85,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 35 unit tests (96 labelled addresses, all classified correctly) and 21 browser tests run in
+`docs/decisions/`. 35 unit tests (96 labelled addresses, all classified correctly) and 22 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -109,8 +109,10 @@ files. Numbers below.
 - [x] **Sound, with a mute.** Off by default, with a visible toggle.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
       the understudy (and still answers 404).
-- [x] **A secret for the curious.** Seventeen roles that aren't on the programme (the programme counts the ones
-      you've found), a lead hiding in the audience, a ghost and a hint in the console, and an `X-Understudy` header.
+- [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: seventeen roles that aren't on
+      the programme (the programme counts the ones you've found), type **boo** during the show, click the **moon**
+      backstage (it's cardboard too), a lead hiding in the audience, a ghost and a hint in the console, and an
+      `X-Understudy` header.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
 - [x] **The guestbook of the lost.** The call board in the prompt book: notes pinned by the last people who got
       lost here, and a way to leave one for the next. A note is made of phrases only ("Try the exit.", "Praise the

@@ -54,7 +54,7 @@ reads in their language, not yours.
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
 nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 26 kinds of mistake and
 finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 35 unit
-tests and 21 browser tests (Chromium and iPhone WebKit), zero axe violations, about 44 KB compressed plus two small
+tests and 22 browser tests (Chromium and iPhone WebKit), zero axe violations, about 44 KB compressed plus two small
 font subsets.
 
 ## AI tools used, and what each helped with

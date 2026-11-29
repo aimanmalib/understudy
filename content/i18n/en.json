@@ -159,7 +159,11 @@
     "houseUp": "(The house lights come up. Every seat in the auditorium is empty, except one.)",
     "houseLine": "Oh. The lead came after all. They're watching from row Z.",
     "returnedDir": "(The understudy jumps, and hides something behind its back.)",
-    "returnedLine": "Oh! You came back. I was rehearsing someone else's page."
+    "returnedLine": "Oh! You came back. I was rehearsing someone else's page.",
+    "booDir": "(Someone in the audience says “boo”. The understudy jumps out of its skin, which is a trick, because it has none.)",
+    "booLine": "Please don't. I'm the one who's supposed to haunt you.",
+    "moonDir": "(The moon falls off its wire and rolls into the wings. It was cardboard too.)",
+    "moonLine": "Nobody saw that."
   },
   "costumes": {
     "pricing": "pricing page",
@@ -359,7 +363,7 @@
     "built": "Built during the 404 Hackathon by haX.baby, 29–30 November 2026.",
     "source": "Source code",
     "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy, or a status code. Not the Scottish one.",
-    "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code. Or a famous tragedy.)"
+    "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code, or a famous tragedy. Or type boo.)"
   },
   "a11y": {
     "skipToContent": "Skip to content"
