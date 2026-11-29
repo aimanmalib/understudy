@@ -90,6 +90,28 @@
     ],
     "offline": [
       "Ini pelakon ganti, bersiaran dari ingatan pelayar anda. Rangkaian terputus. Persembahan tidak."
+    ],
+    "keyboard": [
+      "Awak tekan {title}. Jadi saya berpakaian papan kekunci yang awak tekan tadi.",
+      "Ah, {title}. Klasik. Kekuncinya masih panas.",
+      "Kekunci yang awak tekan ditanda merah. Bukan peribadi. Semua orang pernah."
+    ],
+    "testcard": [
+      "Ujian, ujian. Ini kad ujian. Ujian berjalan dengan sangat baik.",
+      "Halaman ini hanya ujian. Kalau ia halaman sebenar, ia pun tetap hilang.",
+      "Sila tunggu. Pelakon ganti sedang diuji. Awak pun sama."
+    ],
+    "chandelier": [
+      "Jangan pandang atas. Candelier itu kadbod, dan ia tergantung pada sekeping pita pelekat."
+    ],
+    "roses": [
+      "Encore! Untuk halaman yang tak wujud! Awak terlalu baik. Baling bunga perlahan-lahan, ia kadbod."
+    ],
+    "interval": [
+      "Ini waktu rehat. Lima belas minit. Bar dibuka. Bar itu pun kadbod."
+    ],
+    "greenroom": [
+      "Awak jumpa bilik hijau. Ia tak hijau. Tiada siapa tahu kenapa. Tolong jangan beritahu pelakon utama saya benarkan awak masuk."
     ]
   }
 }

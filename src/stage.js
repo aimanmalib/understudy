@@ -3,7 +3,7 @@
 // Everything the visitor needs is in the strip before any of this runs; the show is extra.
 
 import { diagnose, prepare } from './diagnose.js';
-import { pickCostume, costumeLine } from './costume/index.js';
+import { pickCostume, costumeLine, ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
 import { costumeArt, boardPath } from './costume/art.js';
 import { clip, slugWords } from './text.js';
 
@@ -14,6 +14,13 @@ const LINE_GAP_MS = 750;
 const wide = () => globalThis.matchMedia?.('(min-width: 901px)').matches ?? true;
 const touch = () => globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
 const KNOCK_GAP_MS = 520;
+/** Which performance it is, by the visitor's own clock. */
+function showTime(hour = new Date().getHours()) {
+  if (hour < 5) return 'late';
+  if (hour < 12) return 'rehearsal';
+  if (hour < 17) return 'matinee';
+  return 'tonight';
+}
 
 function drawShapes(group, shapes) {
   group.replaceChildren();
@@ -72,7 +79,7 @@ export function startStage({ i18n, memory, sound, data }) {
     const sign = $('exit-sign');
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
-    const label = (costume.secret ? t('stage.secretRole') : t('stage.tonight')).toUpperCase();
+    const label = (costume.secret ? t('stage.secretRole') : t(`stage.${showTime()}`)).toUpperCase();
     $('easel-tonight').textContent = label;
     if (label.length > 8) $('easel-tonight').setAttribute('textLength', '112');
     else $('easel-tonight').removeAttribute('textLength');
@@ -87,8 +94,18 @@ export function startStage({ i18n, memory, sound, data }) {
     $('knock-label').textContent = t('stage.knock');
     $('knock').setAttribute('aria-disabled', String(state.knocks > 0));
     $('pull').textContent = state.pulled ? t('stage.putBack') : t(touch() ? 'stage.pullTouch' : 'stage.pull');
-    $('lights').textContent = t('stage.lightsOff');
     $('sound-label').textContent = sound.on ? t('strip.soundOn') : t('strip.soundOff');
+  }
+
+  // ---- The repertoire: which roles this visitor has seen, out of all of them (secret ones counted apart).
+  function showRepertoire() {
+    const seen = costume.blocked || costume.type === 'offline' ? memory.load().seen : memory.markSeen(costume.type);
+    const all = [...ORDINARY_ROLES, ...SECRET_ROLE_TYPES];
+    const n = all.filter((r) => seen.includes(r)).length;
+    const s = SECRET_ROLE_TYPES.filter((r) => seen.includes(r)).length;
+    $('repertoire-text').textContent = `${t('stage.repertoire', { n, total: all.length })} (${t('stage.repertoireSecret', { s, secret: SECRET_ROLE_TYPES.length })}).`;
+    $('repertoire-link').textContent = t('stage.repertoireLink');
+    $('repertoire').hidden = false;
   }
 
   // ---- The prompt book: the script as text. Screen readers hear new lines through the announcer.
@@ -116,6 +133,7 @@ export function startStage({ i18n, memory, sound, data }) {
       if (e === 'pulled') lines.push(['dir', t('script.pulled')], ['say', who, t('script.pulledLine')]);
       if (e === 'restored') lines.push(['dir', t('script.restored')]);
       if (e === 'lights') lines.push(['dir', t('script.lightsOut')], ['say', who, t('script.lightsLine')]);
+      if (e === 'house') lines.push(['dir', t('script.houseUp')], ['say', who, t('script.houseLine')]);
     }
     return lines;
   }
@@ -233,7 +251,7 @@ export function startStage({ i18n, memory, sound, data }) {
     $('knock').hidden = true;
     $('knock-hint').hidden = true;
     $('pull').hidden = costume.blocked;
-    $('lights').hidden = false;
+    $('desk').hidden = false;
   }
 
   function openCurtain() {
@@ -242,8 +260,9 @@ export function startStage({ i18n, memory, sound, data }) {
     stage.classList.add('is-open');
     sound.play('curtain');
     showStageControls();
+    showRepertoire();
     // The knock button disappears; hand keyboard focus to the next thing to do instead of dropping it.
-    if (hadFocus) ($('pull').hidden ? $('lights') : $('pull')).focus({ preventScroll: true });
+    if (hadFocus) ($('pull').hidden ? $('fader-house') : $('pull')).focus({ preventScroll: true });
     const r = stage.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     revealAll();
@@ -330,17 +349,36 @@ export function startStage({ i18n, memory, sound, data }) {
     setTimeout(blink, 2000);
   }
 
-  // The superstition says never switch off the ghost light. Someone always does.
-  function lightsOut() {
-    if (stage.classList.contains('is-dark')) return;
-    stage.classList.add('is-dark');
-    sound.play('fall');
-    if (state.open) {
-      state.events.push('lights');
-      state.revealed = model().length;
-      renderScript();
+  // The lighting desk. Three faders; the superstition says never take the ghost light to zero. Someone always does.
+  function remember(event) {
+    if (state.events.includes(event) || !state.open) return;
+    state.events.push(event);
+    state.revealed = model().length;
+    renderScript();
+  }
+
+  function applyLights() {
+    const house = Number($('fader-house').value) / 100;
+    const spot = Number($('fader-spot').value) / 100;
+    const ghost = Number($('fader-ghost').value) / 100;
+    stage.style.setProperty('--house', String(house));
+    stage.style.setProperty('--spot', String(spot));
+    stage.style.setProperty('--ghost', String(ghost));
+    const dark = ghost < 0.05;
+    if (dark !== stage.classList.contains('is-dark')) {
+      stage.classList.toggle('is-dark', dark);
+      if (dark) {
+        sound.play('fall');
+        remember('lights');
+      }
     }
-    setTimeout(() => stage.classList.remove('is-dark'), 2400);
+    if (house >= 0.6) remember('house');
+  }
+
+  function lightsOut() {
+    const fader = $('fader-ghost');
+    fader.value = Number(fader.value) < 5 ? '100' : '0';
+    applyLights();
   }
 
   // ---- Wire up.
@@ -353,6 +391,7 @@ export function startStage({ i18n, memory, sound, data }) {
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');
     showStageControls();
+    showRepertoire();
     state.revealed = 2;
     renderScript({ announce: false });
     revealAll(prefersReducedMotion() ? 0 : 450);
@@ -371,7 +410,8 @@ export function startStage({ i18n, memory, sound, data }) {
   });
   // Pointer shortcuts on the picture; every one of them also has a real button in the prompt book.
   $('ghostlight').addEventListener('click', lightsOut);
-  $('lights').addEventListener('click', lightsOut);
+  for (const id of ['fader-house', 'fader-spot', 'fader-ghost']) $(id).addEventListener('input', applyLights);
+  applyLights();
   for (const id of ['curtain', 'peek']) $(id).addEventListener('click', () => { if (!state.open) knock(); });
   $('sound').addEventListener('click', async () => {
     const on = await sound.setOn(!sound.on);
@@ -380,6 +420,7 @@ export function startStage({ i18n, memory, sound, data }) {
     if (on && visit >= 5) sound.play('applause');
   });
   i18n.onChange(() => {
+    if (state.open) showRepertoire();
     renderStrip();
     dress();
     renderScript({ announce: false });

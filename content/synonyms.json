@@ -43,7 +43,16 @@
     "comedy",
     "matinee",
     "premiere",
-    "stage"
+    "stage",
+    "phantom",
+    "phantom-of-the-opera",
+    "encore",
+    "bravo",
+    "intermission",
+    "interval",
+    "applause",
+    "standing-ovation",
+    "chandelier"
   ],
   "/tickets": [
     "ticket",
@@ -95,7 +104,11 @@
     "ensemble",
     "ghost",
     "understudy",
-    "the-understudy"
+    "the-understudy",
+    "backstage",
+    "green-room",
+    "greenroom",
+    "dressing-room"
   ],
   "/notes": [
     "notes",

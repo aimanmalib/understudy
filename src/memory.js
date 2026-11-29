@@ -4,7 +4,7 @@
 const NIGHT_MS = 6 * 60 * 60 * 1000; // a gap longer than this starts a new night
 
 function blank() {
-  return { v: 1, visits: 0, last: 0, lost: [], sound: false, lang: null };
+  return { v: 1, visits: 0, last: 0, lost: [], seen: [], sound: false, lang: null };
 }
 
 export function createMemory(key, max = 10, storage = globalThis.localStorage) {
@@ -19,6 +19,7 @@ export function createMemory(key, max = 10, storage = globalThis.localStorage) {
         visits: Number.isFinite(data.visits) ? data.visits : 0,
         last: Number.isFinite(data.last) ? data.last : 0,
         lost: Array.isArray(data.lost) ? data.lost.filter((x) => x && typeof x.path === 'string').slice(0, max) : [],
+        seen: Array.isArray(data.seen) ? data.seen.filter((x) => typeof x === 'string').slice(0, 64) : [],
         sound: data.sound === true,
         lang: typeof data.lang === 'string' ? data.lang : null,
       };
@@ -51,6 +52,13 @@ export function createMemory(key, max = 10, storage = globalThis.localStorage) {
       data.lost = [{ path: String(path).slice(0, 200), best: best || '/', t: now }, ...data.lost.filter((x) => x.path !== path)].slice(0, max);
       save(data);
       return data.visits;
+    },
+    /** Remember that this costume has been performed for this visitor. Returns every role seen so far. */
+    markSeen(type) {
+      const data = load();
+      if (type && !data.seen.includes(type)) data.seen.push(type);
+      save(data);
+      return data.seen;
     },
     set(field, value) {
       const data = load();

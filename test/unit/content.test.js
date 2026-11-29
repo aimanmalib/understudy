@@ -81,6 +81,18 @@ test('memory counts visits tonight and starts a new night after a long gap', () 
   assert.equal(m.load().visits, 0);
 });
 
+test('memory keeps the roles seen, once each, across nights', () => {
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const m = createMemory('k', 3, storage);
+  m.markSeen('pricing');
+  m.markSeen('pricing');
+  m.markSeen('skull');
+  assert.deepEqual(m.load().seen, ['pricing', 'skull']);
+  m.recordVisit('/x', '/', Date.UTC(2026, 11, 1));
+  assert.deepEqual(m.load().seen, ['pricing', 'skull']);
+});
+
 test('language detection: stored choice, then browser languages, else English', () => {
   assert.equal(detectLanguage(['en', 'ms', 'hi'], 'hi', ['ms-MY']), 'hi');
   assert.equal(detectLanguage(['en', 'ms', 'hi'], null, ['ms-MY', 'en']), 'ms');

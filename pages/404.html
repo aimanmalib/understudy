@@ -39,6 +39,7 @@
           <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".62"/><stop offset=".18" stop-color="#ffd58a" stop-opacity=".26"/><stop offset=".55" stop-color="#ffc36b" stop-opacity=".07"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-pool"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-spot-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1" stop-opacity=".34"/><stop offset="1" stop-color="#fff3d1" stop-opacity=".06"/></linearGradient>
           <radialGradient id="g-house" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".2"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
           <radialGradient id="g-vignette" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
           <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b27a"/><stop offset="1" stop-color="#b48d55"/></linearGradient>
@@ -93,6 +94,11 @@
           </g>
         </g>
 
+        <g class="spot" id="spot" pointer-events="none">
+          <polygon points="478,40 584,40 716,478 344,478" fill="url(#g-spot-cone)"/>
+          <ellipse cx="530" cy="474" rx="200" ry="20" fill="url(#g-pool)"/>
+        </g>
+
         <g id="curtain" class="curtain">
           <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet)"/>
           <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet-shade)"/>
@@ -137,8 +143,10 @@
         </g>
 
         <g id="ghostlight" class="ghostlight">
-          <ellipse class="glow glow--pool" cx="250" cy="592" rx="230" ry="34" fill="url(#g-pool)"/>
-          <circle class="glow glow--air" cx="250" cy="392" r="250" fill="url(#g-glow)"/>
+          <g class="glows">
+              <ellipse class="glow glow--pool" cx="250" cy="592" rx="230" ry="34" fill="url(#g-pool)"/>
+            <circle class="glow glow--air" cx="250" cy="392" r="250" fill="url(#g-glow)"/>
+          </g>
           <g stroke="#2d2622" stroke-width="6" stroke-linecap="round">
             <line x1="250" y1="528" x2="214" y2="598"/><line x1="250" y1="528" x2="286" y2="598"/><line x1="250" y1="528" x2="252" y2="600"/>
           </g>
@@ -156,6 +164,11 @@
           </g>
         </g>
 
+        <g class="seats" id="seats" pointer-events="none">
+          <path d="M0 640V606q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0q24-14 48 0V640z" fill="#2a1217"/>
+          <path d="M648 606c0-16 9-26 22-26s22 10 22 26v4h-44z" fill="#e9e2d6"/>
+          <ellipse cx="663" cy="598" rx="2.6" ry="4" fill="#1d1613"/><ellipse cx="677" cy="598" rx="2.6" ry="4" fill="#1d1613"/>
+        </g>
         <rect class="house-wash" width="960" height="640" fill="url(#g-house)" pointer-events="none"/>
         <rect width="960" height="640" fill="url(#g-vignette)" pointer-events="none"/>
         <g class="onair" id="onair">
@@ -179,9 +192,16 @@
       <div class="book__actions needs-js" id="actions">
         <button type="button" class="btn btn--knock" id="knock"><span class="knocks" aria-hidden="true"><i></i><i></i><i></i></span><span id="knock-label">{{t:stage.knock}}</span></button>
         <button type="button" class="btn btn--quiet" id="pull" hidden>{{t:stage.pull}}</button>
-        <button type="button" class="btn btn--quiet" id="lights" hidden>{{t:stage.lightsOff}}</button>
+
       </div>
       <p class="book__hint needs-js" id="knock-hint" data-i18n="stage.knockHint">{{t:stage.knockHint}}</p>
+      <fieldset class="desk" id="desk" hidden>
+        <legend class="desk__title" data-i18n="stage.deskTitle">{{t:stage.deskTitle}}</legend>
+        <label class="fader"><span class="fader__name" data-i18n="stage.faderHouse">{{t:stage.faderHouse}}</span><input type="range" id="fader-house" min="0" max="100" step="5" value="0"></label>
+        <label class="fader"><span class="fader__name" data-i18n="stage.faderSpot">{{t:stage.faderSpot}}</span><input type="range" id="fader-spot" min="0" max="100" step="5" value="60"></label>
+        <label class="fader"><span class="fader__name" data-i18n="stage.faderGhost">{{t:stage.faderGhost}}</span><input type="range" id="fader-ghost" min="0" max="100" step="5" value="100"></label>
+      </fieldset>
+      <p class="repertoire" id="repertoire" hidden><span id="repertoire-text"></span> <a href="/shows" id="repertoire-link">{{t:stage.repertoireLink}}</a></p>
       <form class="marker" id="marker" action="/search" method="get" role="search" hidden>
         <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
         <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>

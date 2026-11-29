@@ -49,7 +49,7 @@ async function main() {
   if (lang !== 'en') await i18n.use(lang);
   wireCommon();
   if (document.body.classList.contains('is-404')) startStage({ i18n, memory, sound, data });
-  else startPage({ i18n, site, data });
+  else startPage({ i18n, site, data, memory });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});

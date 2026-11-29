@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diagnose, prepare } from '../../src/diagnose.js';
-import { pickCostume, costumeLine } from '../../src/costume/index.js';
+import { pickCostume, costumeLine, ORDINARY_ROLES, SECRET_ROLE_TYPES } from '../../src/costume/index.js';
 import { costumeArt, fitTitle, boardPath } from '../../src/costume/art.js';
 import { contentData, readJson } from './load.js';
 
@@ -15,19 +15,25 @@ test('the address picks the costume', () => {
     '/careers': 'careers', '/events/2026': 'events', '/contact': 'contact', '/docs/api': 'docs', '/about': 'about',
     '/blog/my-first-post': 'article', '/how-i-learned-to-stop-worrying': 'article', '/tickts': 'pricing', '/Cast': 'about', '/contcat': 'contact', '/xkcdq': 'generic', '/12345': 'numbers',
     '/wp-admin': 'vault', '/.env': 'vault', '/404': 'self404', '/this-does-not-exist': 'literal',
+    '/asdfgh': 'keyboard', '/qwerty': 'keyboard', '/test': 'testcard', '/hello': 'testcard',
   };
   for (const [p, type] of Object.entries(cases)) assert.equal(dress(p).type, type, p);
 });
 
 test('secret roles are found, and are not on the programme', () => {
-  const secrets = { '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost', '/understudy': 'mirror', '/romeo': 'balcony' };
+  const secrets = {
+    '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost',
+    '/understudy': 'mirror', '/romeo': 'balcony', '/phantom': 'chandelier', '/encore': 'roses', '/intermission': 'interval', '/backstage': 'greenroom',
+  };
   for (const [p, type] of Object.entries(secrets)) {
     const c = dress(p);
     assert.equal(c.type, type, p);
     assert.equal(c.secret, true, p);
   }
   const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
-  for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo']) assert.ok(!programme.includes(word), word);
+  for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room']) assert.ok(!programme.includes(word), word);
+  assert.equal(SECRET_ROLE_TYPES.length, 11);
+  assert.equal(new Set([...ORDINARY_ROLES, ...SECRET_ROLE_TYPES]).size, ORDINARY_ROLES.length + SECRET_ROLE_TYPES.length);
 });
 
 test('same address, same costume and line; different address, usually different', () => {
@@ -50,6 +56,17 @@ test('a return visit gets a different line from the same costume', () => {
   const c = dress('/pricing-for-teams');
   const seen = new Set([1, 2, 3].map((v) => costumeLine(c, lines, v)));
   assert.equal(seen.size, 3);
+});
+
+test('the keyboard costume lights the keys that were pressed', () => {
+  const c = dress('/asdfgh');
+  const lit = costumeArt(c).filter((s) => s.tag === 'path' && s.attrs.fill === '#a3263a').length;
+  assert.equal(lit, 6);
+});
+
+test('the programme lists every ordinary role, in order', () => {
+  const roles = readJson('content/i18n/en.json').showsPage.roles;
+  assert.equal(roles.length, ORDINARY_ROLES.length);
 });
 
 test('offline gets the radio', () => {
@@ -78,7 +95,7 @@ test('titles fit the cardboard', () => {
 });
 
 test('every costume draws something, and the board can tear', () => {
-  for (const type of ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'self404', 'literal', 'skull', 'bear', 'scottish', 'leg', 'ghost', 'mirror', 'balcony', 'offline', 'blank']) {
+  for (const type of [...ORDINARY_ROLES, ...SECRET_ROLE_TYPES, 'offline', 'blank']) {
     const shapes = costumeArt({ type, title: 'Test Title', seed: `/${type}`, n: '42', thing: 'WordPress' });
     assert.ok(shapes.length > 4, type);
   }

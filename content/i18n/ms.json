@@ -101,7 +101,21 @@
     "performedAs": "pelakon ganti, melakonkan {costume}",
     "pullTouch": "Tarik kostum",
     "easelBy1": "lakonan pelakon ganti:",
-    "easelBy2": "{costume}"
+    "easelBy2": "{costume}",
+    "rehearsal": "Raptai",
+    "matinee": "Matinee",
+    "late": "Lewat malam",
+    "repertoire": "Watak yang awak dah tengok: {n} daripada {total}",
+    "repertoireSecret": "{s} daripada {secret} rahsia",
+    "repertoireLink": "Lihat program",
+    "secretTitle": "Watak rahsia",
+    "secretCount": "Watak rahsia dijumpai: {s} daripada {secret}",
+    "secretHidden": "Watak rahsia, belum dijumpai",
+    "seen": "sudah ditonton",
+    "deskTitle": "Meja lampu",
+    "faderHouse": "Lampu panggung",
+    "faderSpot": "Lampu sorot",
+    "faderGhost": "Lampu hantu"
   },
   "script": {
     "act": "BABAK I, ADEGAN 404.",
@@ -129,7 +143,9 @@
     "visit4Say": "Awak dah lebih kenal pentas ini daripada saya. Awak tulis babaknya.",
     "visit5Dir": "(Lampu panggung menyala separuh. Pelakon ganti tunduk hormat.)",
     "visit5Say": "Awak dah sesat di sini {n} kali malam ini. Tunduk hormat: halaman yang awak hilangkan kembali ke pentas.",
-    "secret": "(Watak rahsia. Ia tiada dalam program.)"
+    "secret": "(Watak rahsia. Ia tiada dalam program.)",
+    "houseUp": "(Lampu panggung menyala. Setiap kerusi penonton kosong, kecuali satu.)",
+    "houseLine": "Oh. Pelakon utama datang juga rupanya. Dia menonton dari baris Z."
   },
   "costumes": {
     "pricing": "halaman harga",
@@ -153,7 +169,13 @@
     "ghost": "kostum hantu",
     "mirror": "cermin",
     "balcony": "balkoni",
-    "offline": "radio"
+    "offline": "radio",
+    "keyboard": "papan kekunci",
+    "testcard": "kad ujian TV",
+    "chandelier": "candelier",
+    "roses": "jambak bunga",
+    "interval": "papan rehat",
+    "greenroom": "pintu bilik hijau"
   },
   "playbill": {
     "kicker": "Kini ditayangkan di setiap alamat yang hilang",
@@ -222,6 +244,22 @@
       [
         "Peti Besi",
         "Dikhaskan untuk robot yang mencari WordPress."
+      ],
+      [
+        "Papan Kekunci",
+        "Untuk alamat yang ditaip oleh tangan yang tergelincir."
+      ],
+      [
+        "Kad Ujian",
+        "Untuk /test, /foo, /hello dan kawan-kawannya."
+      ],
+      [
+        "Halaman 404",
+        "Dilakonkan oleh dirinya sendiri."
+      ],
+      [
+        "Halaman Yang Tak Wujud",
+        "Betul. Memang tak wujud."
       ]
     ],
     "secret": "Beberapa watak tidak disenaraikan dalam program. Orang yang ingin tahu akan menemuinya."

@@ -90,6 +90,28 @@
     ],
     "offline": [
       "This is the understudy, broadcasting from your browser's memory. The network is off. The show isn't."
+    ],
+    "keyboard": [
+      "You pressed {title}. So I've dressed as the keyboard you pressed it on.",
+      "Ah, {title}. A classic. The keys are still warm.",
+      "The keys you pressed are marked in red. Nothing personal. It happens to everyone."
+    ],
+    "testcard": [
+      "Testing, testing. This is a test card. The test is going very well.",
+      "This page is only a test. If it were a real page, it would also be missing.",
+      "Please stand by. The understudy is being tested. So are you."
+    ],
+    "chandelier": [
+      "Don't look up. The chandelier is cardboard, and it is holding on by one piece of tape."
+    ],
+    "roses": [
+      "An encore! For a page that doesn't exist! You're too kind. Throw the roses gently, they're cardboard."
+    ],
+    "interval": [
+      "This is the interval. Fifteen minutes. The bar is open. The bar is also cardboard."
+    ],
+    "greenroom": [
+      "You found the green room. It isn't green. Nobody knows why. Please don't tell the lead I let you in."
     ]
   }
 }

@@ -101,7 +101,21 @@
     "performedAs": "the understudy, playing the {costume}",
     "pullTouch": "Pull the costume off",
     "easelBy1": "the understudy, playing",
-    "easelBy2": "the {costume}"
+    "easelBy2": "the {costume}",
+    "rehearsal": "Rehearsal",
+    "matinee": "Matinee",
+    "late": "Late show",
+    "repertoire": "Roles you've seen: {n} of {total}",
+    "repertoireSecret": "{s} of {secret} secret",
+    "repertoireLink": "See the programme",
+    "secretTitle": "Secret roles",
+    "secretCount": "Secret roles found: {s} of {secret}",
+    "secretHidden": "A secret role, not yet found",
+    "seen": "seen",
+    "deskTitle": "Lighting desk",
+    "faderHouse": "House lights",
+    "faderSpot": "Spotlight",
+    "faderGhost": "Ghost light"
   },
   "script": {
     "act": "ACT I, SCENE 404.",
@@ -129,7 +143,9 @@
     "visit4Say": "You know this stage better than I do by now. You write the scene.",
     "visit5Dir": "(The house lights come up halfway. The understudy takes a bow.)",
     "visit5Say": "You've been lost here {n} times tonight. Curtain call: the pages you lost are back on stage.",
-    "secret": "(A secret role. It isn't on the programme.)"
+    "secret": "(A secret role. It isn't on the programme.)",
+    "houseUp": "(The house lights come up. Every seat in the auditorium is empty, except one.)",
+    "houseLine": "Oh. The lead came after all. They're watching from row Z."
   },
   "costumes": {
     "pricing": "pricing page",
@@ -153,7 +169,13 @@
     "ghost": "ghost costume",
     "mirror": "mirror",
     "balcony": "balcony",
-    "offline": "radio"
+    "offline": "radio",
+    "keyboard": "keyboard",
+    "testcard": "TV test card",
+    "chandelier": "chandelier",
+    "roses": "bouquet",
+    "interval": "interval sign",
+    "greenroom": "green room door"
   },
   "playbill": {
     "kicker": "Now playing at every missing address",
@@ -222,6 +244,22 @@
       [
         "The Vault",
         "Reserved for robots looking for WordPress."
+      ],
+      [
+        "The Keyboard",
+        "For addresses typed by a hand that slipped."
+      ],
+      [
+        "The Test Card",
+        "For /test, /foo, /hello and friends."
+      ],
+      [
+        "The 404 Page",
+        "Played by itself."
+      ],
+      [
+        "The Page That Does Not Exist",
+        "Correct. It doesn't."
       ]
     ],
     "secret": "A few roles are kept off the programme. Curious people find them."

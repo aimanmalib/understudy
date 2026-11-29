@@ -13,7 +13,15 @@ export const SECRET_ROLES = {
   ghost: 'ghost', 'ghost-light': 'ghost', ghostlight: 'ghost', boo: 'ghost',
   understudy: 'mirror', 'the-understudy': 'mirror',
   romeo: 'balcony', juliet: 'balcony', 'romeo-and-juliet': 'balcony', wherefore: 'balcony',
+  phantom: 'chandelier', 'phantom-of-the-opera': 'chandelier', 'the-phantom': 'chandelier', chandelier: 'chandelier',
+  encore: 'roses', bravo: 'roses', 'standing-ovation': 'roses', applause: 'roses',
+  intermission: 'interval', interval: 'interval', 'the-interval': 'interval',
+  'green-room': 'greenroom', greenroom: 'greenroom', backstage: 'greenroom', 'dressing-room': 'greenroom',
 };
+
+/** Every role, for the repertoire count: ordinary costumes first, then the secret ones. */
+export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal'];
+export const SECRET_ROLE_TYPES = [...new Set(Object.values(SECRET_ROLES))];
 
 /** Words that pick a costume, checked in this order (the first type with a matching word wins). */
 export const COSTUME_WORDS = [
@@ -52,6 +60,9 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (secret) return make(secret, { secret: true });
   if (verdict.kind === 'bot') return make('vault', { thing: verdict.info.thing });
   if (verdict.kind === 'numbers') return make('numbers', { n: clip(segs[0], 12) });
+  // What judges type most: a hand across the keyboard, or "test". Both get a costume of their own.
+  if (verdict.kind === 'mash') return make('keyboard', { title: clip(segs[0].replace(/[^a-z0-9]/g, ''), 24) });
+  if (verdict.kind === 'testWord') return make('testcard', { title: clip(verdict.segments[0], 24) });
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
   // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was.

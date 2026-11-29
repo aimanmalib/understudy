@@ -264,6 +264,62 @@ const DRAW = {
     s.push(circle(176, 152, 12, { fill: '#2c2018' }), circle(222, 152, 12, { fill: '#2c2018' }));
     s.push(textShape(W / 2, 222, 'NO SIGNAL', { size: 13, fill: RED }));
   },
+  keyboard(s, c, rng) {
+    s.push(textShape(W / 2, 34, 'You pressed these', { size: 17 }));
+    const pressed = new Set(String(c.title || '').toLowerCase());
+    const rows = [['qwertyuiop', 15], ['asdfghjkl', 28], ['zxcvbnm', 48]];
+    rows.forEach(([keys, x0], r) => {
+      [...keys].forEach((k, i) => {
+        const x = x0 + i * 27;
+        const y = 56 + r * 31;
+        const on = pressed.has(k);
+        s.push(rough(rng, x, y, 24, 25, { sw: 2, fill: on ? RED : 'none', stroke: on ? RED : INK }));
+        s.push(textShape(x + 12, y + 18, k.toUpperCase(), { size: 12, fill: on ? '#f6ecda' : INK }));
+      });
+    });
+    s.push(rough(rng, 78, 152, 144, 22, { sw: 2 }));
+    s.push(textShape(W / 2, 202, String(c.title || '').slice(0, 24), { size: 15, fill: RED, font: 'mono' }));
+  },
+  testcard(s, c, rng) {
+    const bars = ['#ddd6c6', '#d6c25a', '#6db3b0', '#78a65b', '#a4689c', '#b4544c', '#4b5c97'];
+    bars.forEach((fill, i) => s.push({ tag: 'rect', attrs: { x: 45 + i * 30, y: 46, width: 30, height: 104, fill, opacity: 0.85 } }));
+    s.push(circle(W / 2, 98, 66, { sw: 3 }));
+    s.push(line(W / 2 - 66, 98, W / 2 + 66, 98, { sw: 2 }), line(W / 2, 32, W / 2, 164, { sw: 2 }));
+    s.push(rough(rng, 98, 84, 104, 28, { fill: '#efe6d2', sw: 2.4 }), textShape(W / 2, 104, 'TEST', { size: 18 }));
+    s.push(textShape(W / 2, 186, 'Testing, testing…', { size: 15, fill: RED }));
+    s.push(textShape(W / 2, 208, String(c.title || '').slice(0, 24), { size: 12, fill: FADED, font: 'mono' }));
+  },
+  chandelier(s) {
+    s.push(line(150, 14, 150, 40, { sw: 2 }));
+    s.push(path('M90 64q60 40 120 0M100 64l-6 26M150 74v26M200 64l6 26M120 70l-4 24M180 70l4 24', { sw: 2.6 }));
+    s.push(path('M112 40h76l-10 24h-56z', { fill: '#d9b24a', sw: 2.6 }));
+    for (const x of [94, 116, 150, 184, 206]) s.push(circle(x, 100, 5, { fill: '#ffe7a8', sw: 1.6 }));
+    s.push(path('M118 150c10-14 26-20 32-20s22 6 32 20c-8 10-20 16-32 16s-24-6-32-16z', { fill: '#efe6d2', sw: 2.6 }));
+    s.push(circle(138, 148, 5, { fill: INK, sw: 0 }), circle(162, 148, 5, { fill: INK, sw: 0 }));
+    s.push(textShape(W / 2, 206, 'The chandelier stays up', { size: 13, fill: RED }));
+  },
+  roses(s) {
+    for (const [x, y] of [[118, 70], [150, 58], [182, 70], [134, 92], [166, 92]]) {
+      s.push(circle(x, y, 15, { fill: '#b4364a', sw: 2.4 }), path(`M${x - 6} ${y}q6-8 12 0q-6 8-12 0`, { stroke: '#6e1524', sw: 1.8 }));
+    }
+    s.push(path('M150 110l-30 80M150 110l0 84M150 110l30 80', { stroke: '#3f6b3b', sw: 3 }));
+    s.push(path('M128 160h44l-8 18h-28z', { fill: '#efe6d2', sw: 2.4 }));
+    s.push(textShape(W / 2, 214, 'Encore!', { size: 18, fill: RED }));
+  },
+  interval(s, c, rng) {
+    s.push(rough(rng, 40, 32, 220, 74, { fill: '#efe6d2', sw: 3 }));
+    s.push(textShape(W / 2, 64, 'INTERVAL', { size: 24 }), textShape(W / 2, 92, '15 minutes', { size: 15, fill: RED }));
+    s.push(path('M130 132l20 62 20-62z', { fill: '#d6a46a', sw: 2.4 }));
+    s.push(circle(150, 124, 18, { fill: '#f2d9c4', sw: 2.4 }), circle(144, 112, 9, { fill: '#c86f84', sw: 2 }));
+    s.push(textShape(W / 2, 220, 'The bar is open', { size: 12, fill: FADED }));
+  },
+  greenroom(s, c, rng) {
+    s.push(rough(rng, 92, 28, 116, 178, { fill: '#4f7a52', sw: 3 }));
+    s.push(path('M150 66l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z', { fill: '#e8c75a', sw: 2 }));
+    s.push(circle(190, 124, 5, { fill: '#e8c75a', sw: 1.6 }));
+    s.push(textShape(W / 2, 156, 'GREEN ROOM', { size: 14, fill: '#f2ead8' }));
+    s.push(textShape(W / 2, 222, 'Cast only (and you)', { size: 12, fill: FADED }));
+  },
   blank(s) {
     s.push(textShape(W / 2, 128, '…', { size: 44, fill: FADED }));
   },

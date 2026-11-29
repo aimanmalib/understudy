@@ -1,6 +1,7 @@
 // The real pages of the theatre: "Get lost", the try-an-address box, and search.
 
 import { seeded } from './hash.js';
+import { ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
 
 /** Turn whatever someone typed into an address on this site. */
 export function addressFrom(input) {
@@ -20,7 +21,35 @@ export function searchPages(query, routes, describe, synonyms) {
     .map((r) => r.path);
 }
 
-export function startPage({ i18n, site, data }) {
+function markProgramme(i18n, memory) {
+  const roles = document.querySelectorAll('.roles li');
+  const box = document.getElementById('secret-roles');
+  if (!roles.length || !box) return;
+  const seen = memory.load().seen;
+  roles.forEach((li, i) => {
+    li.querySelector('.seen-badge')?.remove();
+    if (!seen.includes(ORDINARY_ROLES[i])) return;
+    const badge = document.createElement('span');
+    badge.className = 'seen-badge';
+    badge.textContent = `✓ ${i18n.t('stage.seen')}`;
+    li.querySelector('.pair__a').append(' ', badge);
+  });
+  const found = SECRET_ROLE_TYPES.filter((r) => seen.includes(r));
+  document.getElementById('secret-count').textContent = i18n.t('stage.secretCount', { s: found.length, secret: SECRET_ROLE_TYPES.length });
+  const list = document.getElementById('secret-list');
+  list.replaceChildren(...found.map((r) => {
+    const li = document.createElement('li');
+    li.textContent = i18n.t(`costumes.${r}`);
+    return li;
+  }));
+  box.hidden = false;
+}
+
+export function startPage({ i18n, site, data, memory }) {
+  if (memory) {
+    markProgramme(i18n, memory);
+    i18n.onChange(() => markProgramme(i18n, memory));
+  }
   const getLost = document.getElementById('get-lost');
   if (getLost) {
     getLost.addEventListener('click', (e) => {

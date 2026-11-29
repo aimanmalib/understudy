@@ -51,10 +51,22 @@ test('the show: three knocks, the curtain, the costume, the exit, pulling the co
   await expect(page.locator('#script')).toContainText('THE UNDERSTUDY', { timeout: 15_000 });
   await expect(page.locator('#script .line--exit a')).toHaveAttribute('href', '/tickets', { timeout: 15_000 });
   await expect(page.locator('#costume-art text').first()).toBeAttached();
+  await expect(page.locator('#repertoire')).toContainText('of 27');
   await page.getByRole('button', { name: 'Pull the costume off' }).click();
   await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
   await expect(page.locator('#script')).toContainText('there was never a page');
   expect(problems).toEqual([]);
+});
+
+test('the lighting desk: house lights find the empty seats, the ghost light can go to zero', async ({ page }) => {
+  await page.goto('/asdfgh');
+  await knockThrice(page);
+  await page.getByLabel('House lights').fill('80');
+  await expect(page.locator('#script')).toContainText('Every seat in the auditorium is empty', { timeout: 15_000 });
+  await page.getByLabel('Ghost light').fill('0');
+  await expect(page.locator('#stage')).toHaveClass(/is-dark/);
+  await page.getByLabel('Ghost light').fill('100');
+  await expect(page.locator('#stage')).not.toHaveClass(/is-dark/);
 });
 
 test('keyboard only: the way out is the first thing, the show works with Enter and Escape', async ({ page, browserName }) => {
