@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-28 tests. 94 of 94 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+31 tests. 94 of 94 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -33,12 +33,12 @@ below 90%).
 npx playwright test
 ```
 
-17 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 27 runs pass, 7 are skipped where one engine cannot
+18 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 29 runs pass, 7 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
-requests to other sites.
+requests to other sites, the lighting desk, and 360px wide.
 
 ## Accessibility
 

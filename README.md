@@ -35,7 +35,8 @@ way home. The original place invented inside it:
 | [`/notes/2019/old-post`](https://understudy.sasateguh.com/notes/2019/old-post) | /notes exists, nothing lives underneath it |
 | [`/our-pricing-plans`](https://understudy.sasateguh.com/our-pricing-plans) | "pricing" lives at Tickets on this site; the costume is a pricing page |
 | [`/wp-admin`](https://understudy.sasateguh.com/wp-admin) | A robot's knock, looking for WordPress. The costume is a bank vault |
-| [`/asdfgh`](https://understudy.sasateguh.com/asdfgh) | A hand landed on the keyboard |
+| [`/asdfgh`](https://understudy.sasateguh.com/asdfgh) | A hand landed on the keyboard; the costume is a cardboard keyboard with your keys marked |
+| [`/test`](https://understudy.sasateguh.com/test) | The test passed; the costume is a TV test card |
 | [`/404`](https://understudy.sasateguh.com/404) | The 404 page, played by itself. Still a 404 |
 | `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
 
@@ -48,9 +49,12 @@ way home. The original place invented inside it:
    all three), or click the curtain. The curtain rises, the ON AIR lamp comes on, the understudy plays the page you
    wanted in cardboard, drops the act to tell you what really happened, and points to the stage door.
 3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
-4. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
+4. Play with the **lighting desk** in the prompt book: three faders for the house lights, the spotlight and the ghost
+   light (keyboard: Tab to a fader, then the arrow keys). Bring the house lights up and look at the seats.
+5. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
-   where each one leads.
+   where each one leads. The prompt book counts the roles you've seen (27 in all, 11 of them secret), and
+   [/shows](https://understudy.sasateguh.com/shows) ticks them off.
 
 ## How it answers the score sheet
 
@@ -68,11 +72,12 @@ robots probing for WordPress or `.env`; numbers; keyboard mashes. Every missing 
 including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 28 unit tests (94 labelled addresses, all classified correctly) and 17 browser tests run in
+`docs/decisions/`. 31 unit tests (94 labelled addresses, all classified correctly) and 18 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), the
-costume named on the easel before anyone knocks, knocking on the curtain itself, the ON AIR lamp, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+costume named on the easel before anyone knocks, knocking on the curtain itself, the ON AIR lamp, a lighting desk
+with real faders (house lights up: every seat is empty except one), a repertoire of 27 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
@@ -88,7 +93,8 @@ subsets (84 KB with them), with no images or audio files. Numbers below.
 - [x] **Sound, with a mute.** Off by default, with a visible toggle.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
       the understudy (and still answers 404).
-- [x] **A secret for the curious.** Roles that aren't on the programme, and a note in the console.
+- [x] **A secret for the curious.** Eleven roles that aren't on the programme (the programme counts the ones you've
+      found), a lead hiding in the audience, and a note in the console.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
 - [~] **The guestbook of the lost.** Kept in your own browser as the curtain call. There is no shared guestbook:
       no backend, nothing to moderate during judging.

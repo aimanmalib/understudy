@@ -41,12 +41,14 @@ If you do want the show: knock three times, the curtain rises, the ON AIR lamp c
 the page you asked for, in cardboard, built from the words in your address. Then it drops the act, whispers what
 really happened, and points at the stage door. Pull the costume off and there was never a page behind it. Come back
 and it remembers you: the cardboard tears, it hands you a marker, and on the fifth visit it takes a curtain call with
-every page you lost standing on stage. Some roles aren't on the programme.
+every page you lost standing on stage. There's a lighting desk with real faders: bring the house lights up and every
+seat is empty except one. Mash the keyboard and the understudy wears the keys you pressed. Twenty-seven roles to
+collect, eleven of them secret.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
 nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 25 kinds of mistake and
-finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 28 unit
-tests and 17 browser tests (Chromium and iPhone WebKit), zero axe violations, about 34 KB compressed plus two small
+finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 31 unit
+tests and 18 browser tests (Chromium and iPhone WebKit), zero axe violations, about 34 KB compressed plus two small
 font subsets.
 
 ## AI tools used, and what each helped with
