@@ -113,6 +113,21 @@ test('before the show, the understudy whispers the address through the curtain (
   await expect(psst).toHaveCount(0);
 });
 
+test('the call board: notes from earlier visitors, and pinning one for the next', async ({ page }, testInfo) => {
+  await page.goto('/blog/my-first-post');
+  await knockThrice(page);
+  const board = page.locator('#callboard');
+  await expect(board).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#callboard-notes li').first()).toBeVisible();
+  // Step to a different word per engine, so the two runs never pin the very same note one after the other.
+  for (let i = 0; i < (testInfo.project.name === 'chromium' ? 1 : 2); i += 1) await page.click('#cb-word');
+  const draft = await page.locator('#cb-draft').innerText();
+  await page.click('#cb-pin');
+  await expect(page.locator('#callboard-status')).toContainText('Pinned');
+  await expect(page.locator('#callboard-notes li').first()).toContainText(draft.slice(1));
+  await expect(page.locator('#cb-pin')).toBeDisabled();
+});
+
 test('home page: the stage comes alive after load, and the understudy blinks', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-stage')).toHaveClass(/is-alive/, { timeout: 5_000 });

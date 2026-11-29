@@ -6,6 +6,7 @@ import { diagnose, prepare } from './diagnose.js';
 import { pickCostume, costumeLine, ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
 import { costumeArt, boardPath } from './costume/art.js';
 import { clip, slugWords } from './text.js';
+import { createCallboard } from './callboard.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
@@ -54,6 +55,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
   const stage = $('stage');
   const state = { knocks: 0, open: visit > 1, pulled: false, revealed: 0, events: [] };
   const t = i18n.t;
+  const board = createCallboard({ i18n, $ });
 
   const pageName = (p) => t(`pages.${p}`);
   const pageRef = (p) => t('pageRef', { name: pageName(p), path: p });
@@ -286,6 +288,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('pull').hidden = costume.blocked;
     $('desk').hidden = false;
     stage.parentElement.classList.add('is-live');
+    board.show();
   }
 
   function openCurtain() {
@@ -510,6 +513,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     if (state.open) showRepertoire({ mark: false });
   });
   i18n.onChange(() => {
+    board.render();
     if ($('psst')) $('psst').textContent = psstText();
     if (state.open) showRepertoire({ mark: false });
     renderStrip();

@@ -369,5 +369,49 @@
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · 404 teater berhantu",
     "page": "{page} · The Understudy"
+  },
+  "callboard": {
+    "title": "Papan notis",
+    "intro": "Nota yang ditampal oleh orang terakhir yang sesat di sini. Tinggalkan satu untuk yang seterusnya.",
+    "pin": "Tampal",
+    "pinned": "Sudah ditampal. Pelawat sesat seterusnya akan membacanya, dalam bahasa mereka sendiri.",
+    "slowDown": "Satu nota pada satu masa. Papan ini perlukan sekejap.",
+    "same": "Nota yang sama sudah ada di atas papan.",
+    "backstage": "Papan notis ada di belakang pentas sekarang. Nota-nota ini ditampal sebelum malam pembukaan.",
+    "justNow": "baru sahaja",
+    "earlier": "tadi, malam ini",
+    "longAgo": "sudah lama",
+    "seeded": "ditampal sebelum malam pembukaan",
+    "templates": {
+      "try": "Cuba {word}.",
+      "beware": "Awas {word}.",
+      "lookFor": "Cari {word}.",
+      "came": "Saya datang ke sini mencari {word}.",
+      "ahead": "{word} di hadapan.",
+      "kind": "Berlembutlah dengan {word}.",
+      "was": "{word} pernah di sini.",
+      "praise": "Hidup {word}!",
+      "thanks": "Terima kasih, {word}."
+    },
+    "words": {
+      "ghostLight": "lampu hantu",
+      "exit": "pintu keluar",
+      "understudy": "pelakon ganti",
+      "curtain": "tirai",
+      "rowZ": "baris Z",
+      "teapot": "teko",
+      "home": "halaman utama",
+      "search": "kotak carian",
+      "typo": "salah taip",
+      "cardboard": "kadbod",
+      "lead": "pelakon utama",
+      "trapdoor": "pintu lantai rahsia",
+      "encore": "encore",
+      "boxOffice": "kaunter tiket",
+      "marker": "pen penanda",
+      "seat": "kerusi kosong"
+    },
+    "otherPhrase": "Frasa lain",
+    "otherWord": "Perkataan lain"
   }
 }

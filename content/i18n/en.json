@@ -369,5 +369,49 @@
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · a haunted-theatre 404",
     "page": "{page} · The Understudy"
+  },
+  "callboard": {
+    "title": "The call board",
+    "intro": "Notes pinned by the last people who got lost here. Leave one for the next.",
+    "pin": "Pin it",
+    "pinned": "Pinned. The next lost visitor will read it, in their own language.",
+    "slowDown": "One note at a time. The board needs a moment.",
+    "same": "That exact note is already at the top of the board.",
+    "backstage": "The call board is backstage right now. These notes were pinned before opening night.",
+    "justNow": "just now",
+    "earlier": "earlier tonight",
+    "longAgo": "a while ago",
+    "seeded": "pinned before opening night",
+    "templates": {
+      "try": "Try {word}.",
+      "beware": "Beware of {word}.",
+      "lookFor": "Look for {word}.",
+      "came": "I came here looking for {word}.",
+      "ahead": "{word} ahead.",
+      "kind": "Be kind to {word}.",
+      "was": "{word} was here.",
+      "praise": "Praise {word}!",
+      "thanks": "Thank you, {word}."
+    },
+    "words": {
+      "ghostLight": "the ghost light",
+      "exit": "the exit",
+      "understudy": "the understudy",
+      "curtain": "the curtain",
+      "rowZ": "row Z",
+      "teapot": "the teapot",
+      "home": "the home page",
+      "search": "the search box",
+      "typo": "a typo",
+      "cardboard": "the cardboard",
+      "lead": "the lead",
+      "trapdoor": "the trapdoor",
+      "encore": "an encore",
+      "boxOffice": "the box office",
+      "marker": "the marker",
+      "seat": "the empty seat"
+    },
+    "otherPhrase": "Another phrase",
+    "otherWord": "Another word"
   }
 }

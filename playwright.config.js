@@ -16,5 +16,5 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 900 } } },
     { name: 'iphone-webkit', use: { ...devices['iPhone 13'] } },
   ],
-  webServer: live ? undefined : { command: `node server.js`, env: { PORT: String(port) }, port, reuseExistingServer: false, timeout: 15_000 },
+  webServer: live ? undefined : { command: `node server.js`, env: { PORT: String(port), CALLBOARD_GAP_MS: '0' }, port, reuseExistingServer: false, timeout: 15_000 },
 });

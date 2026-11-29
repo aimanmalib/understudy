@@ -1,0 +1,8 @@
+{
+  "_note": "The call board: notes for the next lost visitor, built only from these phrases (no free text), so every note is safe to show and reads in every language. The words for each id live in i18n/*.json under callboard.",
+  "templates": ["try", "beware", "lookFor", "came", "ahead", "kind", "was", "praise", "thanks"],
+  "words": ["ghostLight", "exit", "understudy", "curtain", "rowZ", "teapot", "home", "search", "typo", "cardboard", "lead", "trapdoor", "encore", "boxOffice", "marker", "seat"],
+  "seed": [["try", "exit"], ["beware", "trapdoor"], ["praise", "ghostLight"]],
+  "keep": 200,
+  "show": 5
+}

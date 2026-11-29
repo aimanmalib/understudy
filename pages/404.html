@@ -226,6 +226,20 @@
         <label class="fader"><span class="fader__name" data-i18n="stage.faderGhost">{{t:stage.faderGhost}}</span><input type="range" id="fader-ghost" min="0" max="100" step="5" value="100"></label>
       </fieldset>
       <p class="repertoire" id="repertoire" hidden><span id="repertoire-text"></span> <a href="/shows" id="repertoire-link">{{t:stage.repertoireLink}}</a> · <a href="/the-velvet-ledger" id="lost-again">{{t:stage.lostAgain}}</a></p>
+      <section class="callboard" id="callboard" aria-labelledby="callboard-title" hidden>
+        <h3 class="callboard__title" id="callboard-title" data-i18n="callboard.title">{{t:callboard.title}}</h3>
+        <p class="callboard__intro" data-i18n="callboard.intro">{{t:callboard.intro}}</p>
+        <ul class="callboard__notes" id="callboard-notes"></ul>
+        <form class="callboard__form" id="callboard-form">
+          <p class="callboard__draft" id="cb-draft" aria-live="polite"></p>
+          <div class="callboard__buttons">
+            <button class="btn btn--quiet" type="button" id="cb-template" data-i18n="callboard.otherPhrase">{{t:callboard.otherPhrase}}</button>
+            <button class="btn btn--quiet" type="button" id="cb-word" data-i18n="callboard.otherWord">{{t:callboard.otherWord}}</button>
+            <button class="btn" type="submit" id="cb-pin" data-i18n="callboard.pin">{{t:callboard.pin}}</button>
+          </div>
+        </form>
+        <p class="callboard__status" id="callboard-status" aria-live="polite"></p>
+      </section>
       <form class="marker" id="marker" action="/search" method="get" role="search" hidden>
         <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
         <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>

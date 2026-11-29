@@ -50,6 +50,14 @@ test.describe('status codes', () => {
     }
   });
 
+  test('the call board API answers JSON, and only takes JSON', async ({ request }) => {
+    const res = await request.get(at('/api/notes'));
+    expect(res.status()).toBe(200);
+    expect(Array.isArray((await res.json()).notes)).toBe(true);
+    const form = await request.post(at('/api/notes'), { data: 't=try&w=exit', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+    expect(form.status()).toBe(415);
+  });
+
   test('security headers and caching', async ({ request }) => {
     const res = await request.get('/tickts', { maxRedirects: 0 });
     const h = res.headers();
