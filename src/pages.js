@@ -45,11 +45,25 @@ function markProgramme(i18n, memory) {
   box.hidden = false;
 }
 
-// On the home page the understudy peeks through the curtain and watches the pointer, like on the stage.
-function followEyes() {
-  const svg = document.querySelector('.hero-stage svg');
+// On the home page the understudy peeks through the curtain, blinks and watches the pointer, like on the stage.
+// The ambient motion starts once the page has settled, and blinking is two attribute changes, not a running animation.
+function liveHero() {
+  const hero = document.querySelector('.hero-stage');
   const eyes = document.getElementById('hero-eyes');
-  if (!svg || !eyes || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!hero || !eyes || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const svg = hero.querySelector('svg');
+  const lids = [...eyes.querySelectorAll('ellipse')].map((el) => ({ el, ry: el.getAttribute('ry') }));
+  const blink = () => {
+    for (const lid of lids) lid.el.setAttribute('ry', String(lid.ry * 0.15));
+    setTimeout(() => { for (const lid of lids) lid.el.setAttribute('ry', lid.ry); }, 140);
+    setTimeout(blink, 2600 + Math.random() * 4200);
+  };
+  const start = () => setTimeout(() => {
+    hero.classList.add('is-alive');
+    blink();
+  }, 1500);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
   let frame = 0;
   window.addEventListener('pointermove', (e) => {
     if (frame) return;
@@ -64,7 +78,7 @@ function followEyes() {
 }
 
 export function startPage({ i18n, site, data, memory }) {
-  followEyes();
+  liveHero();
   if (memory) {
     markProgramme(i18n, memory);
     i18n.onChange(() => markProgramme(i18n, memory));

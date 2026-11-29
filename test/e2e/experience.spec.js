@@ -95,6 +95,20 @@ test('reduced motion: nothing animates', async ({ page }) => {
   const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
   expect(running).toBe(0);
   await expect(page.locator('#script .line--exit')).toBeVisible();
+  await page.goto('/');
+  await page.waitForTimeout(2200);
+  const home = await page.evaluate(() => ({
+    running: document.getAnimations().filter((a) => a.playState === 'running').length,
+    alive: document.querySelector('.hero-stage').classList.contains('is-alive'),
+  }));
+  expect(home).toEqual({ running: 0, alive: false });
+});
+
+test('home page: the stage comes alive after load, and the understudy blinks', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-stage')).toHaveClass(/is-alive/, { timeout: 5_000 });
+  const lid = page.locator('#hero-eyes ellipse').first();
+  await expect.poll(async () => lid.getAttribute('ry'), { timeout: 9_000, intervals: [50] }).not.toBe('3.8');
 });
 
 test('accessibility: no axe violations on the 404 (three costumes) and every real page', async ({ page }) => {

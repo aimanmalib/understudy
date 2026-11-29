@@ -335,17 +335,15 @@ input, textarea { caret-color: var(--recording); }
 .page--playbill { max-width: 900px; }
 .hero-stage { margin: -6px -8px 26px; border-radius: 6px; overflow: hidden; box-shadow: 0 24px 50px -30px #000, 0 0 0 1px #2c211a; }
 .hero-stage svg { display: block; width: 100%; height: auto; }
-.hero-stage .glow { animation: flicker 7s steps(1, end) infinite; }
-.hero-stage .peek__eye { animation: blink 5.5s infinite; transform-box: fill-box; transform-origin: center; }
+.hero-stage.is-alive .glow { animation: flicker 7s steps(1, end) infinite; }
 .hero-stage .peek, .hero-stage .ghostlight { cursor: default; }
-.hero-stage .onair__box { animation: onair-box 13s steps(1, end) 4s infinite; }
-.hero-stage .onair__text { animation: onair-text 13s steps(1, end) 4s infinite; }
+.hero-stage.is-alive .onair__box { animation: onair-box 13s steps(1, end) 3s infinite; }
+.hero-stage.is-alive .onair__text { animation: onair-text 13s steps(1, end) 3s infinite; }
 .onair__text--hero { font-size: 13.5px; }
 .hero-easel__tonight { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
 .hero-easel__line { font: italic 11.5px var(--serif); fill: #1f1a17; }
 .hero-easel__code { font-size: 30px; }
 .hero-exit { font: 800 15px var(--sans); letter-spacing: .2em; fill: var(--phosphor); }
-@keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.12); } }
 /* The last transmission still tries, now and then: the dead ON AIR lamp stutters on and goes out again. */
 @keyframes onair-box { 0%, 89%, 93%, 100% { fill: #2a1114; stroke: #4b2227; } 88%, 90.5% { fill: #ff5c61; stroke: #ffc9c9; } }
 @keyframes onair-text { 0%, 89%, 93%, 100% { fill: #6c393d; } 88%, 90.5% { fill: #fff6f2; } }
