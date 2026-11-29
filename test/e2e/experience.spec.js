@@ -51,7 +51,7 @@ test('the show: three knocks, the curtain, the costume, the exit, pulling the co
   await expect(page.locator('#script')).toContainText('THE UNDERSTUDY', { timeout: 15_000 });
   await expect(page.locator('#script .line--exit a')).toHaveAttribute('href', '/tickets', { timeout: 15_000 });
   await expect(page.locator('#costume-art text').first()).toBeAttached();
-  await expect(page.locator('#repertoire')).toContainText('of 27');
+  await expect(page.locator('#repertoire')).toContainText('of 32');
   await page.getByRole('button', { name: 'Pull the costume off' }).click();
   await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
   await expect(page.locator('#script')).toContainText('there was never a page');

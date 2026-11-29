@@ -16,7 +16,8 @@ const gz = (b) => gzipSync(b, { level: 9 }).length;
 const rows = { html: gz(html), css: gz(css), js: gz(js) };
 const page = rows.html + rows.css + rows.js;
 const fontTotal = fonts.reduce((a, b) => a + b, 0);
-const budget = { page: 40 * 1024, fonts: 60 * 1024 };
+// 40 KB until 30 Nov 2026; 42 KB since five status-code roles (teapot, faint, gone, fine, void) took the page to 40.5 KB.
+const budget = { page: 42 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
 if (page > budget.page || fontTotal > budget.fonts) {
