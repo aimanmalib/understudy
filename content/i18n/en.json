@@ -243,7 +243,7 @@
     "crewTitle": "Crew",
     "director": "Directed by Aiman Malib",
     "aiTitle": "AI assistance",
-    "ai": "Claude (Anthropic) helped write the plan before kickoff. During the event, Claude Code (Anthropic's coding agent, model Claude Opus 5.5) wrote the code, the tests, the page copy and the Malay and Hindi translations, following that plan. Aiman Malib chose the idea and the haunted-theatre world. No AI runs on the live site: every line the understudy says comes from files in the public repository.",
+    "ai": "Claude (Anthropic) helped plan before kickoff: a shortlist of ideas, the rules for reading an address, the scope and the checks. Aiman Malib picked this idea and directs the project. During the event, Claude Code (Anthropic's coding agent, model Claude Opus 5.5) fitted the idea to the Haunted world and wrote the code, the tests, the page copy, the Malay and Hindi translations and the SVG drawings, in small commits. No AI runs on the live site: every line the understudy says comes from files in the public repository.",
     "creditsTitle": "Open source",
     "credits": "Served by nginx. Built with esbuild. Tested with Playwright and axe-core. The cardboard lettering is Permanent Marker by Font Diner (Apache License 2.0). Everything else on stage is drawn in code: no images or sound files are downloaded."
   },

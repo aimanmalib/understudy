@@ -1,6 +1,8 @@
 CLAUDE.md
 dalaman/
 dist/
+docs/media/*.mp4
+docs/media/video/
 .env
 .env.*
 NEXT.md

@@ -1,0 +1,57 @@
+# Submission: The Understudy
+
+Text for the haX.baby submission form (30 Nov 2026, 05:17–17:17 IST). Fields as listed in the brief.
+
+## Live site
+
+https://understudy.sasateguh.com
+
+## One broken URL on the same site
+
+https://understudy.sasateguh.com/tickts
+
+## Repository
+
+https://github.com/aimanmalib/understudy
+
+## Story: theme, idea, how it was built
+
+### Short (about 60 words)
+
+Haunted. A missing page is a theatre gone dark, with one ghost light left burning. The understudy, a ghost who goes
+on when the lead doesn't show up, reads your broken address, tells you plainly what went wrong and where to go, then
+performs the page you wanted in cardboard. Real 404s, three languages, keyboard, reduced motion and offline.
+
+### Full (about 250 words)
+
+Theme: Haunted. A missing page is a theatre that has gone dark. Theatres leave one bare bulb burning on the empty
+stage overnight, the ghost light, and the old story says it's there so the theatre's ghosts can perform. My ghost is
+the understudy: the actor who goes on when the lead doesn't show up.
+
+When you land on a missing address, the first screen tells you in plain words what went wrong and how to get out:
+a missing letter, two swapped letters, a stray bracket copied from a chat message, wrong capitals, a `.php` ending,
+a robot looking for WordPress. The closest real page sits right there as a green button, next to Home, Back and
+Search. Nobody has to play along to get home.
+
+If you do want the show: knock three times, the curtain rises, and the understudy performs the page you asked for,
+in cardboard, built from the words in your address. Then it drops the act, whispers what really happened, and points
+at the stage door. Pull the costume off and there was never a page behind it. Come back and it remembers you: the
+cardboard tears, it hands you a marker, it takes a curtain call. Some roles aren't on the programme.
+
+How it's built: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
+nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 25 kinds of mistake and
+finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 27 unit
+tests and 17 browser tests (Chromium and iPhone WebKit), zero axe violations, about 31 KB compressed.
+
+## AI tools used, and what each helped with
+
+- Claude (Anthropic): before kickoff, helped me plan: a shortlist of ideas, the rules for reading an address, the
+  scope and the checks. I picked this idea.
+- Claude Code (Anthropic's coding agent, model Claude Opus 5.5): during the event, fitted the idea to the Haunted
+  brief and wrote the code, tests, page copy, the Malay and Hindi translations and the SVG drawings, in small
+  commits.
+- No AI runs on the live site; everything the understudy says comes from files in the repository.
+
+## Screen recording (optional, 60 seconds)
+
+See `docs/media/` once recorded.

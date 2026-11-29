@@ -162,12 +162,12 @@ docs/         decisions/, MEASURED.md, media/
 
 ## AI disclosure
 
-- **Claude (Anthropic)** helped write the plan before kickoff: the idea, the rules for reading an address, the
-  scope and the checks.
-- **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) wrote everything in this repository during the
-  event: the code, the tests, the page copy, the Malay and Hindi translations, the drawings (as SVG code) and this
-  README, following that plan, in small commits.
-- **Aiman Malib** chose the idea and the haunted-theatre world, and directs the project.
+- **Claude (Anthropic)** helped plan before kickoff: a shortlist of ideas, the rules for reading an address, the
+  scope and the checks. No code or design was made before kickoff.
+- **Aiman Malib** picked this idea from the shortlist and directs the project.
+- **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) did the work during the event: it fitted the idea
+  to the Haunted world from the brief released at kickoff, and wrote the code, the tests, the page copy, the Malay
+  and Hindi translations, the drawings (as SVG code) and this README, in small commits.
 - No AI runs on the live site. Every line the understudy says comes from files in `content/`.
 
 ## Credits

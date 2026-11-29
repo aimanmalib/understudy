@@ -243,7 +243,7 @@
     "crewTitle": "Krew",
     "director": "Diarahkan oleh Aiman Malib",
     "aiTitle": "Bantuan AI",
-    "ai": "Claude (Anthropic) membantu menulis pelan sebelum acara bermula. Semasa acara, Claude Code (ejen pengekodan Anthropic, model Claude Opus 5.5) menulis kod, ujian, teks halaman dan terjemahan Bahasa Melayu dan Hindi, mengikut pelan itu. Aiman Malib memilih idea dan dunia teater berhantu. Tiada AI berjalan di laman hidup: setiap ayat pelakon ganti datang daripada fail dalam repositori awam.",
+    "ai": "Claude (Anthropic) membantu merancang sebelum acara bermula: senarai pendek idea, peraturan membaca alamat, skop dan semakan. Aiman Malib memilih idea ini dan mengarahkan projek. Semasa acara, Claude Code (ejen pengekodan Anthropic, model Claude Opus 5.5) menyesuaikan idea itu dengan dunia Haunted dan menulis kod, ujian, teks halaman, terjemahan Bahasa Melayu dan Hindi serta lukisan SVG, dalam komit-komit kecil. Tiada AI berjalan di laman hidup: setiap ayat pelakon ganti datang daripada fail dalam repositori awam.",
     "creditsTitle": "Sumber terbuka",
     "credits": "Dihidangkan oleh nginx. Dibina dengan esbuild. Diuji dengan Playwright dan axe-core. Tulisan pada kadbod ialah fon Permanent Marker oleh Font Diner (Lesen Apache 2.0). Selebihnya di pentas dilukis dengan kod: tiada fail imej atau bunyi dimuat turun."
   },
