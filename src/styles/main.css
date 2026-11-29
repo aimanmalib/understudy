@@ -137,6 +137,7 @@ input, textarea { caret-color: var(--recording); }
   background: #211915; border: 1.5px solid #5c4c3f; border-radius: 999px; cursor: pointer;
 }
 .exit:hover { border-color: var(--brass); color: #fff; }
+.exit__icon { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .exit--best { background: var(--exit); border-color: #34a26c; color: #fff; }
 .exit--best:hover { background: #23905a; color: #fff; }
 .tools { display: flex; gap: 10px; align-items: center; justify-self: end; grid-row: 1; grid-column: 2; flex-wrap: wrap; justify-content: flex-end; }
