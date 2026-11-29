@@ -35,6 +35,8 @@ way home. The original place invented inside it:
 | [`/tickts`](https://understudy.sasateguh.com/tickts) | One letter went missing: one "e" short of "tickets". Way out: Tickets |
 | [`/Cast`](https://understudy.sasateguh.com/Cast) | Addresses here are lowercase; "/Cast" and "/cast" are different doors |
 | [`/notes/2019/old-post`](https://understudy.sasateguh.com/notes/2019/old-post) | /notes exists, nothing lives underneath it |
+| [`/deep/lost/page`](https://understudy.sasateguh.com/deep/lost/page) | "lost" says it all. The costume is a cardboard breadcrumb trail, Home › Deep › ~~Lost~~ › Page, three doors deep |
+| [`/x/y`](https://understudy.sasateguh.com/x/y) | Somebody testing: the test card, with the whole path on it |
 | [`/our-pricing-plans`](https://understudy.sasateguh.com/our-pricing-plans) | "pricing" lives at Tickets on this site; the costume is a pricing page |
 | [`/wp-admin`](https://understudy.sasateguh.com/wp-admin) | A robot's knock, looking for WordPress. The costume is a bank vault |
 | [`/asdfgh`](https://understudy.sasateguh.com/asdfgh) | A hand landed on the keyboard; the costume is a cardboard keyboard with your keys marked |
@@ -43,6 +45,7 @@ way home. The original place invented inside it:
 | [`/418`](https://understudy.sasateguh.com/418) | "418 is an HTTP status code (I'm a teapot), not a page." The costume is a cardboard teapot. `/500` faints, `/410` is gone, `/200` insists everything is OK |
 | [`/null`](https://understudy.sasateguh.com/null) | What code writes when a value is missing. The understudy plays nothing at all (`/undefined` and `/NaN` too) |
 | [`/🦄`](https://understudy.sasateguh.com/%F0%9F%A6%84) | Page names here are plain letters. The costume is your emoji, hand-made |
+| [`/radio`](https://understudy.sasateguh.com/radio) | A secret role from the brief's own world: a cardboard radio set tuned to 404 kHz, "the last transmission, live from a page that isn't here" |
 | `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
 
 ## The judge's visit, in about a minute
@@ -62,7 +65,7 @@ way home. The original place invented inside it:
    light (keyboard: Tab to a fader, then the arrow keys). Bring the house lights up and look at the seats.
 5. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
-   where each one leads. The prompt book counts the roles you've seen (33 in all, 17 of them secret), and
+   where each one leads. The prompt book counts the roles you've seen (35 in all, 18 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
 6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab for a few
    seconds and come back: the understudy was rehearsing someone else's page.
@@ -78,7 +81,7 @@ developers type to test a 404: status codes (`/418` is a teapot), `/null`, keybo
 
 **Helpfulness while lost.** The plain strip is first in the page and needs no interaction and no JavaScript. It
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
-screen. The diagnosis checks the address against 26 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
+screen. The diagnosis checks the address against 27 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
 copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
 robots probing for WordPress or `.env`; status codes; numbers; keyboard mashes. If you arrived by a link from another
@@ -86,13 +89,13 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 35 unit tests (96 labelled addresses, all classified correctly) and 22 browser tests run in
+`docs/decisions/`. 35 unit tests (100 labelled addresses, all classified correctly) and 22 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
 whisper through the seam, the costume named on the easel before anyone knocks, knocking on the curtain itself, the
 ON AIR lamp and the microphone's tally light, a lighting desk with real faders (house lights up: every seat is empty
-except one), a repertoire of 33 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+except one), a repertoire of 35 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause, and the
@@ -101,7 +104,7 @@ understudy's lines spoken on air.
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 45 KB compressed before its two small font subsets (95 KB with them), with no images or audio
+and the 404 is about 47 KB compressed before its two small font subsets (96 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -110,7 +113,7 @@ files. Numbers below.
 - [x] **Sound, with a mute.** Off by default, with a visible toggle.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
       the understudy (and still answers 404).
-- [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: seventeen roles that aren't on
+- [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: eighteen roles that aren't on
       the programme (the programme counts the ones you've found), type **boo** during the show, click the **moon**
       backstage (it's cardboard too), a lead hiding in the audience, a ghost and a hint in the console, and an
       `X-Understudy` header.
@@ -154,13 +157,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 45 KB compressed (budget 48 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 47 KB compressed (budget 48 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
-| Diagnosis accuracy on the labelled fixture | 96 of 96 |
+| Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 98–99 · Accessibility 100 · Best practices 100 |
-| First load of the 404, compressed | about 45 KB (HTML 6 KB, CSS 8 KB, JS 31 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 47 KB (HTML 6 KB, CSS 8 KB, JS 32 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.7–1.8 s, diagnosis at 2.7 s, 83 KB in all |
 | Requests to other sites, cookies | 0, 0 |
 
@@ -192,7 +195,7 @@ GET /tickts
   ▼
 404.html  the strip (what went wrong, the ways out) works on its own
   │
-  ├─ src/diagnose.js       26 kinds of mistake, checked in order; data in content/*.json
+  ├─ src/diagnose.js       27 kinds of mistake, checked in order; data in content/*.json
   │                        "tickts" → typo, missing "e" → best page /tickets
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
@@ -250,7 +253,8 @@ two minutes after kickoff. Served by [nginx](https://nginx.org); built with [esb
 tested with [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core). Headings
 are set in [IM Fell English](https://github.com/google/fonts/tree/main/ofl/imfellenglish) (SIL Open Font License),
 the cardboard lettering in [Permanent Marker](https://github.com/google/fonts/tree/main/apache/permanentmarker) by
-Font Diner (Apache License 2.0); both subset files and their licences are in `src/fonts/`. The ghost
+Font Diner (Apache License 2.0); both subset files and their licences are in `src/fonts/`. The call board's notes made
+only of set phrases are a nod to the message system in FromSoftware's *Dark Souls*. The ghost
 light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre.
 
 ## License

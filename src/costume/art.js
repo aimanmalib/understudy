@@ -365,6 +365,31 @@ const DRAW = {
     s.push(textShape(W / 2, 140, String(c.title || '?'), { size: 96, font: 'emo' }));
     s.push(textShape(W / 2, 206, '(hand-made costume)', { size: 14, fill: RED }));
   },
+  breadcrumb(s, c, rng) {
+    const crumbs = ['Home', ...(c.crumbs || [])].slice(0, 5);
+    const lost = (c.lost ?? 0) + 1;
+    const y0 = 34;
+    crumbs.forEach((crumb, i) => {
+      const y = y0 + i * 34;
+      const x = 34 + i * 18;
+      s.push(rough(rng, x, y, 150, 26, { fill: i >= lost ? '#efe6d2' : '#e2d3b0', sw: 2 }));
+      s.push(textShape(x + 10, y + 19, String(crumb), { size: 14, anchor: 'start', fill: i >= lost ? FADED : INK }));
+      if (i === lost) s.push(line(x - 4, y + 13, x + 154, y + 13, { stroke: RED, sw: 3 }));
+      if (i > 0) s.push(path(`M${x - 10} ${y - 8}l6 8-6 8`, { sw: 2 }));
+    });
+    s.push(textShape(W / 2, 222, `${c.n || crumbs.length - 1} doors deep`, { size: 13, fill: RED }));
+  },
+  radio(s, c, rng) {
+    s.push(line(214, 40, 250, 8, { sw: 2.4 }));
+    s.push(rough(rng, 36, 40, 228, 140, { fill: '#5a3d24' }));
+    s.push(circle(100, 112, 40, { fill: '#2c2018' }));
+    for (let i = 0; i < 4; i += 1) s.push(line(70, 94 + i * 12, 130, 94 + i * 12, { stroke: '#8e7556', sw: 2 }));
+    s.push(rough(rng, 156, 70, 92, 34, { fill: '#e8dcbf', sw: 2 }));
+    s.push(textShape(202, 93, '404 kHz', { size: 14, fill: INK }));
+    s.push(line(214, 72, 214, 102, { stroke: RED, sw: 2.5 }));
+    s.push(circle(176, 146, 12, { fill: '#2c2018' }), circle(226, 146, 12, { fill: '#2c2018' }));
+    s.push(textShape(W / 2, 210, 'THE LAST TRANSMISSION', { size: 14, fill: RED }));
+  },
   blank(s) {
     s.push(textShape(W / 2, 128, '…', { size: 44, fill: FADED }));
   },

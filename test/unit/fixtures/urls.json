@@ -95,7 +95,11 @@
     { "path": "/hamlet", "kind": "synonym", "best": "/shows" },
     { "path": "/macbeth", "kind": "synonym", "best": "/shows" },
     { "path": "/the-page-you-wanted", "kind": "unknown", "best": null },
-    { "path": "/a/b/c", "kind": "deepUnknown", "best": null },
+    { "path": "/a/b/c", "kind": "testWord", "best": null },
+    { "path": "/x/y", "kind": "testWord", "best": null },
+    { "path": "/deep/lost/page", "kind": "literalDeep", "best": null },
+    { "path": "/this-route-does-not-exist", "kind": "literal", "best": null },
+    { "path": "/weather/moon", "kind": "deepUnknown", "best": null },
     { "path": "/%3Cscript%3Ealert(1)%3C/script%3E", "kind": "deepUnknown", "best": null }
   ]
 }

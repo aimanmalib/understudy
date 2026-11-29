@@ -37,7 +37,7 @@
     "soundOn": "Bunyi: hidup",
     "soundOff": "Bunyi: mati",
     "language": "Bahasa",
-    "fromLink": "melalui pautan di {host}. Pautan itu yang lapuk, bukan awak."
+    "fromLink": "melalui pautan di {host}. Pautan itu yang lapuk, bukan anda."
   },
   "why": {
     "encoding": "Alamat ini ada kod “%” yang rosak, jadi ia tak boleh dibaca sebagai nama halaman.",
@@ -53,7 +53,7 @@
     "extension": "Halaman di sini tidak berakhir dengan “.{ext}”. Halaman yang anda cari ialah {page}.",
     "extensionUnknown": "Laman ini tidak menjalankan {tech}, jadi tiada apa-apa di sini yang berakhir dengan “.{ext}”.",
     "case": "Alamat di sini huruf kecil: “{seg}” dan “{lower}” ialah dua pintu yang berbeza.",
-    "doubleSlash": "Ada dua garis miring dalam alamat ini, seolah-olah satu langkah tertinggal. Tanpanya, anda sudah berada di {page}.",
+    "doubleSlash": "Ada dua garis condong dalam alamat ini, seolah-olah satu langkah tertinggal. Tanpanya, anda sudah berada di {page}.",
     "deepPath": "{prefix} wujud, tetapi tiada apa-apa di “{rest}” di bawahnya. Jejak hilang selepas {prefix}.",
     "deepSynonym": "Tiada bahagian “{head}” di sini. Yang paling hampir di laman ini ialah {page}.",
     "plural": "Hampir: halamannya {page}, bukan “{seg}”.",
@@ -70,11 +70,12 @@
     "aliasNote": "Di sini, “{target}” ada di {page}.",
     "numbers": "Hanya nombor. Kalau ia satu ID, apa-apa yang ditunjuknya tiada di sini.",
     "mash": "Nampaknya tangan terjatuh di atas papan kekunci. Tak apa, biasa berlaku.",
-    "deepUnknown": "Tiada satu pun daripada {depth} bahagian alamat ini sepadan dengan halaman di sini.",
+    "deepUnknown": "Tiada bahagian “/{seg}” di sini, jadi apa-apa di bawahnya pun tiada.",
     "unknown": "Tiada halaman di sini pernah bernama “{seg}”. Mungkin ia sudah berpindah, tak pernah wujud, atau tersalah taip.",
     "offline": "Anda di luar talian, dan alamat ini tidak disimpan untuk kegunaan luar talian. Halaman yang pernah anda lawati masih boleh dibuka.",
     "blockedWord": "Tiada halaman di sini dengan nama itu.",
-    "statusCode": "{code} ialah kod status HTTP ({name}), bukan halaman. Halaman di sini ada nama, bukan nombor."
+    "statusCode": "{code} ialah kod status HTTP ({name}), bukan halaman. Halaman di sini ada nama, bukan nombor.",
+    "literalDeep": "Betul: “{seg}” sudah menjelaskan semuanya. Tiada apa-apa di sini, sedalam mana pun anda pergi."
   },
   "pageRef": "{name} ({path})",
   "stage": {
@@ -127,7 +128,8 @@
     "cast3b": "penonton",
     "psst": "Psst. {path}? Saya tahu yang itu. Ketuk tiga kali, saya lakonkan untuk awak.",
     "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali.",
-    "lostAgain": "Sesat lagi"
+    "lostAgain": "Sesat lagi",
+    "moreBelow": "Meja lampu dan papan notis di bawah"
   },
   "script": {
     "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",
@@ -201,7 +203,9 @@
     "gone": "nota pindah (status 410)",
     "fine": "papan semuanya OK (status 200)",
     "void": "tiada apa-apa (null)",
-    "emoji": "emoji"
+    "emoji": "emoji",
+    "breadcrumb": "jejak laluan",
+    "radio": "set radio"
   },
   "playbill": {
     "easel1": "setiap alamat",
@@ -287,6 +291,10 @@
       [
         "Halaman Yang Tak Wujud",
         "Betul. Memang tak wujud."
+      ],
+      [
+        "Jejak Laluan",
+        "Setiap pintu alamat yang dalam, daripada kadbod."
       ]
     ],
     "secret": "Beberapa watak tidak disenaraikan dalam program. Orang yang ingin tahu akan menemuinya."
@@ -341,7 +349,7 @@
     "offlineTitle": "Luar talian",
     "offline": "Selepas satu lawatan, service worker menyimpan teater ini dalam pelayar anda, jadi halaman yang hilang masih ada pelakon gantinya bila rangkaian terputus.",
     "statusTitle": "Kod status",
-    "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis miring atau .html dialih sekali dengan 301.",
+    "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis condong atau .html dialih sekali dengan 301.",
     "worldTitle": "The Last Transmission",
     "world": "Dibina untuk dunia Haunted dalam 404 Hackathon, yang briefnya The Last Transmission: alamat yang hilang ialah frekuensi terakhir sebuah stesen yang senyap; bina penerimanya, pulihkan secebis siaran terakhir, dan temui jalan pulang. Di sini stesen itu ialah teater yang menyiarkan dramanya secara langsung sehingga malam ia gelap. Pentas ialah penerimanya, lakonan pelakon ganti ialah cebisan siaran terakhir, dan satu isyarat yang masih ingat jalan pulang ialah papan KELUAR di atas pintu pentas."
   },

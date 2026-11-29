@@ -223,6 +223,9 @@ input, textarea { caret-color: var(--recording); }
 .is-pulled .onair__box, .is-dark .onair__box { fill: #2a1114; stroke: #4b2227; transition-delay: 0s; }
 .is-pulled .onair__text, .is-dark .onair__text { fill: #6c393d; transition-delay: 0s; }
 /* The broadcast microphone over the stage: its tally light comes on with the ON AIR lamp. */
+.corner { transition: opacity .4s; }
+.is-open .corner { opacity: 0; }
+.corner__text { font-size: 15px; fill: #25314d; }
 .mic__tally { fill: #4b2227; transition: fill .35s; }
 .is-open .mic__tally { fill: var(--recording); transition-delay: 1.1s; }
 .is-pulled .mic__tally, .is-dark .mic__tally { fill: #4b2227; transition-delay: 0s; }
@@ -324,6 +327,14 @@ input, textarea { caret-color: var(--recording); }
 .book__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
 .book__hint { margin: 0; font: italic .9rem/28px var(--serif); color: var(--ink-soft); }
 /* Before the show, the empty page is the evening's programme. */
+/* The cue at the foot of the book: more below (the lighting desk, the call board). Side by side only. */
+.book__more {
+  position: sticky; bottom: -18px; display: flex; align-items: center; justify-content: center; gap: 6px; width: calc(100% + 56px);
+  margin: 8px -22px -18px -34px; min-height: 44px; padding: 18px 12px 10px; border: 0; cursor: pointer;
+  background: linear-gradient(rgba(242, 234, 217, 0), var(--paper) 45%); color: var(--cue); font: 700 .8rem/1.2 var(--sans);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.book__more:hover { color: #7d1424; }
 .tonight { margin-top: 28px; font: .92rem/28px var(--mono); }
 .tonight__title { margin: 0; font: 700 .74rem/28px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--cue); }
 .tonight__list { margin: 0; }
@@ -512,7 +523,7 @@ input, textarea { caret-color: var(--recording); }
   .strip__title { grid-column: 2; font-size: 1.3rem; margin: 0; }
   .strip__asked, .strip__why { grid-column: 1 / -1; }
   .strip__asked { margin: 4px 0 0; }
-  .strip__why { font-size: 1rem; }
+  .strip__why { font-size: .95rem; }
   .exits { gap: 6px; flex-wrap: nowrap; }
   .exit--best { flex: 1 1 auto; min-width: 0; }
   .exit:not(.exit--best) { padding: 0; width: 44px; flex: none; }

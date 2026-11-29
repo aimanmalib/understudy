@@ -10,9 +10,9 @@ npx playwright test test/e2e/status.spec.js --project=chromium                  
 BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.spec.js --project=chromium
 ```
 
-- 101 different missing addresses (the 96 in `test/unit/fixtures/urls.json` plus 5 more) answer 404 with the theatre
+- 105 different missing addresses (the 100 in `test/unit/fixtures/urls.json` plus 5 more) answer 404 with the theatre
   locally.
-- On the live site 98 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
+- On the live site 102 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
   host's proxy with 400 before nginx) and `//cast` (the proxy merges the slashes and serves the cast page).
 - `HEAD` on a missing address: 404. Real pages: 200. Trailing slash or `.html` on a real page: one 301.
 - Headers on the 404: `Content-Security-Policy` with `script-src 'self'`, `X-Content-Type-Options: nosniff`,
@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-35 tests. 96 of 96 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+35 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -90,8 +90,9 @@ The first paint already has a way out: the strip's links are plain HTML and work
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 29 November, 17:50 UTC): HTML 6.3 KB, CSS 7.6 KB, JS 31.3 KB, 45.2 KB
+First load of the 404 with gzip (`npm run check`, 29 November, 18:20 UTC): HTML 6.4 KB, CSS 7.8 KB, JS 32.4 KB, 46.6 KB
 together (budget 48 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines,
-the console ghost, the call board, the secrets and the on-air tab took the page from 39.1 to 45.2 KB that night). The two font subsets
+the console ghost, the call board, the secrets, the on-air tab and the deep-address costumes took the page from 39.1
+to 46.6 KB that night). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

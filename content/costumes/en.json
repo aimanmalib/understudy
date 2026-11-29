@@ -130,6 +130,14 @@
     ],
     "emoji": [
       "Tonight I play {title}. I made the costume myself. It took ages, and it still doesn't look like a page."
+    ],
+    "breadcrumb": [
+      "You went {n} doors deep. I built every one of them out of cardboard, and they all open onto this.",
+      "Welcome to {title}, and everything under it. All of it is me, standing on a chair.",
+      "Down the corridor, past {title}, third door on the left: me again."
+    ],
+    "radio": [
+      "This is the last transmission, live from a page that isn't here. Stay tuned: there's nothing else on."
     ]
   }
 }

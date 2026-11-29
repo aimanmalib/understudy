@@ -77,7 +77,7 @@
       "Anda sebut nama drama Scotland itu di dalam teater! Cepat: keluar, pusing tiga kali, dan ketuk untuk dibenarkan masuk semula."
     ],
     "leg": [
-      "Terima kasih! (Sebelah kaki kadbod tercabut.) …Itu cuma peribahasa."
+      "Terima kasih! (Sebelah kaki kadbod tercabut.) …Itu cuma simpulan bahasa."
     ],
     "ghost": [
       "Rahsia saya terbongkar. Tolong jangan beritahu pelakon utama."
@@ -130,6 +130,14 @@
     ],
     "emoji": [
       "Malam ini saya melakonkan {title}. Saya buat kostum ini sendiri. Lama juga, dan ia tetap tak serupa halaman."
+    ],
+    "breadcrumb": [
+      "Awak masuk {n} pintu ke dalam. Saya bina setiap satu daripada kadbod, dan semuanya terbuka ke sini.",
+      "Selamat datang ke {title}, dan semua yang di bawahnya. Semuanya saya, berdiri atas kerusi.",
+      "Terus ke hujung koridor, lepas {title}, pintu ketiga di kiri: saya lagi."
+    ],
+    "radio": [
+      "Inilah siaran terakhir, secara langsung dari halaman yang tiada. Jangan ke mana-mana: tiada rancangan lain."
     ]
   }
 }

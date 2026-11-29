@@ -123,6 +123,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     }
     fitOnBoard(lines.map(([id, , max]) => [$(id), max]));
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);
+    $('corner-text').textContent = costume.blocked ? '…' : clip(costume.type === 'breadcrumb' ? costume.crumbs.join(' › ') : costume.title, 16);
     $('knock-label').textContent = t('stage.knock');
     $('knock').setAttribute('aria-disabled', String(state.knocks > 0));
     $('pull').textContent = state.pulled ? t('stage.putBack') : t(touch() ? 'stage.pullTouch' : 'stage.pull');
@@ -229,6 +230,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
       const fresh = lines.slice(before, shown);
       for (let i = before; i < shown; i += 1) list.children[i].classList.add('line--new');
       $('announcer').textContent = fresh.map(lineText).join(' ');
+      setTimeout(bookCue, 700);
       // On air: with sound on, the understudy's lines go out in a voice (queued, one after another).
       for (const [kind, , b, c] of fresh) {
         if (kind === 'say') sound.say(b, i18n.lang);
@@ -240,15 +242,24 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (book && wide()) {
         const top = (el) => el.getBoundingClientRect().top - book.getBoundingClientRect().top + book.scrollTop;
         const newest = list.children[shown - 1];
-        let target = top(newest) + newest.offsetHeight + 16 - book.clientHeight;
-        const anchor = state.events.length ? list.children[before] : list.querySelector('.line--costume');
-        if (anchor) target = Math.min(target, top(anchor) - 12);
-        // Snap to a ruled line, so the top line of the page is never cut in half.
         const first = top(list.children[0]);
-        if (target > first) target = first + Math.floor((target - first) / 28) * 28;
+        // Whole ruled lines only (every line of the script is 28px), so nothing is cut in half at the top; rounded up,
+        // so the newest line clears the "more below" cue at the foot once the show is on.
+        const snap = (y) => (y > first ? first + Math.ceil((y - first) / 28) * 28 : y > first / 2 ? first : 0);
+        let target = snap(top(newest) + newest.offsetHeight + (state.open ? 64 : 16) - book.clientHeight);
+        const anchor = state.events.length ? list.children[before] : list.querySelector('.line--costume');
+        if (anchor) target = Math.min(target, top(anchor));
         book.scrollTo({ top: Math.max(0, target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
     }
+  }
+
+  function bookCue() {
+    const page = document.querySelector('.book__page');
+    const more = $('book-more');
+    if (!page || !more) return;
+    const below = page.scrollHeight - page.scrollTop - page.clientHeight > 40;
+    more.hidden = !(state.open && wide() && below);
   }
 
   function revealAll(step = LINE_GAP_MS) {
@@ -316,6 +327,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('desk').hidden = false;
     stage.parentElement.classList.add('is-live');
     board.show();
+    setTimeout(bookCue, 300);
   }
 
   function openCurtain() {
@@ -485,7 +497,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
   else dressSoon();
   liven();
   if (!state.open) {
-    const later = () => { psstTimer = setTimeout(showPsst, 2600); };
+    const later = () => { psstTimer = setTimeout(showPsst, 1200); };
     if (document.readyState === 'complete') later();
     else window.addEventListener('load', later, { once: true });
   }
@@ -496,6 +508,12 @@ export function startStage({ i18n, memory, sound, data, site }) {
     if (document.hidden) { hiddenAt = Date.now(); return; }
     if (hiddenAt && Date.now() - hiddenAt > 2500 && state.revealed >= model().length) remember('returned');
   });
+  // Side by side, the book scrolls on its own; a cue at its foot says the lighting desk and the call board are below.
+  const bookPage = document.querySelector('.book__page');
+  bookPage.addEventListener('scroll', bookCue, { passive: true });
+  window.addEventListener('resize', bookCue, { passive: true });
+  $('book-more').addEventListener('click', () => $('desk').scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
+
   // Secrets for the curious (the brief: "a key, a code, a click"). A code: type "boo" during the show.
   let typed = '';
   document.addEventListener('keydown', (e) => {

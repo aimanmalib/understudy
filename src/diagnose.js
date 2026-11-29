@@ -9,6 +9,7 @@ const LITERAL = new Set([
   'this-does-not-exist', 'this-page-does-not-exist', 'this-page-doesnt-exist', 'does-not-exist', 'doesnt-exist', 'does-not-exists',
   'nonexistent', 'non-existent', 'not-found', 'notfound', 'page-not-found', 'missing', 'missing-page', 'nothing', 'nothing-here',
   'nowhere', 'lost', 'i-am-lost', 'im-lost', 'get-lost', 'broken', 'broken-link', 'dead-link', 'void', 'fake', 'fake-page', 'gone',
+  'this-route-does-not-exist', 'route-does-not-exist', 'this-url-does-not-exist', 'not-a-real-page', 'not-real', 'i-do-not-exist',
 ]);
 const JS_VALUES = new Set(['undefined', 'null', 'nan', '[object object]', 'object-object', 'nil', 'none']);
 const TEST_WORDS = new Set([
@@ -110,6 +111,12 @@ export function diagnose(rawPath, ctx) {
   if (segments.length === 1 && LITERAL.has(first)) return done('literal', { seg: rawSegments[0] });
   if (segments.length === 1 && JS_VALUES.has(first)) return done('jsValue', { seg: rawSegments[0] });
   if (segments.length === 1 && TEST_WORDS.has(first)) return done('testWord', { seg: rawSegments[0] });
+  // Deep addresses that say what they are: "/deep/lost/page" is lost, "/x/y" and "/a/b/c" are somebody testing.
+  if (segments.length > 1) {
+    const literalAt = segments.findIndex((sg) => LITERAL.has(sg));
+    if (literalAt >= 0 && !ctx.routeBySlug.has(first)) return done('literalDeep', { seg: rawSegments[literalAt], depth: segments.length });
+    if (segments.every((sg) => sg.length <= 2 || TEST_WORDS.has(sg))) return done('testWord', { seg: rawSegments.join('/') });
+  }
 
   const probe = botProbe(lowerFull, segments, ctx.bots);
   if (probe) return done('bot', { seg: rawSegments.join('/'), thing: probe.thing });

@@ -24,11 +24,14 @@ export const SECRET_ROLES = {
   200: 'fine', '200-ok': 'fine',
   null: 'void', undefined: 'void', nan: 'void', nil: 'void',
   503: 'interval',
+  // The brief's own world: The Last Transmission.
+  radio: 'radio', transmission: 'radio', 'the-last-transmission': 'radio', 'last-transmission': 'radio', signal: 'radio',
+  frequency: 'radio', broadcast: 'radio', 'on-air': 'radio',
 };
 const CODE_VALUES = { null: 'null', undefined: 'undefined', nan: 'NaN', nil: 'nil' };
 
 /** Every role, for the repertoire count: ordinary costumes first, then the secret ones. */
-export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal'];
+export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal', 'breadcrumb'];
 // The emoji role has no word: any address with an emoji in it gets it (see pickCostume).
 export const SECRET_ROLE_TYPES = [...new Set([...Object.values(SECRET_ROLES), 'emoji'])];
 
@@ -75,7 +78,9 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'numbers' || verdict.kind === 'statusCode') return make('numbers', { n: clip(segs[0], 12) });
   // What judges type most: a hand across the keyboard, or "test". Both get a costume of their own.
   if (verdict.kind === 'mash') return make('keyboard', { title: clip(segs[0].replace(/[^a-z0-9]/g, ''), 24) });
-  if (verdict.kind === 'testWord') return make('testcard', { title: clip(verdict.segments[0], 24) });
+  if (verdict.kind === 'testWord') return make('testcard', { title: clip(verdict.segments.join('/'), 24) });
+  const crumbs = () => make('breadcrumb', { title: clip(titleFromSlug(verdict.segments[0]), 24), crumbs: verdict.segments.slice(0, 4).map((sg) => clip(sg, 12)), n: String(verdict.segments.length), lost: verdict.kind === 'literalDeep' ? verdict.segments.findIndex((sg) => sg === verdict.info.seg) : 0 });
+  if (verdict.kind === 'literalDeep') return crumbs();
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
   // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was.
@@ -86,6 +91,8 @@ export function pickCostume(verdict, { offline = false } = {}) {
   for (const [type, list] of COSTUME_WORDS) {
     if (words.some((w) => list.includes(w))) return make(type);
   }
+  // A deep address no costume word fits: every door of it, in cardboard.
+  if (verdict.kind === 'deepUnknown') return crumbs();
   const lastWords = slugWords(verdict.segments[verdict.segments.length - 1] || '');
   if (lastWords.length >= 3) return make('article');
   return make('generic');

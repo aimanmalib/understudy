@@ -70,12 +70,12 @@
             <line x1="118" y1="100" x2="118" y2="248"/><rect x="106" y="248" width="24" height="30" rx="8" fill="#3a2e25"/>
           </g>
           <g class="mic">
-            <line x1="772" y1="100" x2="772" y2="132" stroke="#5b4f45" stroke-width="2"/>
-            <g transform="rotate(-14 772 166)">
-              <rect x="754" y="132" width="36" height="64" rx="16" fill="#241e1a" stroke="#d4bd90" stroke-width="2.6"/>
-              <path d="M760 144h24M759 152h26M759 160h26M759 168h26M759 176h26M760 184h24" stroke="#8a7a62" stroke-width="1.4"/>
-              <path d="M749 164a23 23 0 0 0 46 0" fill="none" stroke="#d4bd90" stroke-width="2.6"/>
-              <circle class="mic__tally" cx="772" cy="205" r="4.5"/>
+            <line x1="330" y1="100" x2="330" y2="132" stroke="#5b4f45" stroke-width="2"/>
+            <g transform="rotate(14 330 166)">
+              <rect x="312" y="132" width="36" height="64" rx="16" fill="#241e1a" stroke="#d4bd90" stroke-width="2.6"/>
+              <path d="M318 144h24M317 152h26M317 160h26M317 168h26M317 176h26M318 184h24" stroke="#8a7a62" stroke-width="1.4"/>
+              <path d="M307 164a23 23 0 0 0 46 0" fill="none" stroke="#d4bd90" stroke-width="2.6"/>
+              <circle class="mic__tally" cx="330" cy="205" r="4.5"/>
             </g>
           </g>
           <g class="old-set" opacity=".55">
@@ -123,10 +123,10 @@
         </g>
 
         <g id="peek" class="peek">
-          <path d="M480 236c-7 18-9 44-9 66s2 48 9 66c7-18 9-44 9-66s-2-48-9-66z" fill="#0b0605"/>
-          <path d="M480 262c-5 12-6 26-6 40s1 28 6 40c5-12 6-26 6-40s-1-28-6-40z" fill="#e8e1d4"/>
-          <ellipse class="peek__eye" cx="477.5" cy="296" rx="1.9" ry="4.2" fill="#1d1613"/>
-          <ellipse class="peek__eye" cx="483.5" cy="296" rx="1.9" ry="4.2" fill="#1d1613"/>
+          <path d="M480 226c-10 20-13 48-13 76s3 54 13 76c10-22 13-48 13-76s-3-56-13-76z" fill="#0b0605"/>
+          <path d="M480 252c-7 14-9 32-9 50s2 34 9 50c7-16 9-32 9-50s-2-36-9-50z" fill="#e8e1d4"/>
+          <ellipse class="peek__eye" cx="476.6" cy="296" rx="2.5" ry="5.4" fill="#1d1613"/>
+          <ellipse class="peek__eye" cx="483.4" cy="296" rx="2.5" ry="5.4" fill="#1d1613"/>
         </g>
 
         <path class="pelmet" d="M0 0H960V58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0Z" fill="#6d0f1d"/>
@@ -144,6 +144,12 @@
         </g>
         <rect x="0" y="600" width="960" height="10" fill="#3f2c1f"/>
         <rect x="0" y="610" width="960" height="30" fill="#050403"/>
+
+        <g class="corner" id="corner" aria-hidden="true">
+          <path d="M548 470l112-8 6 42-116 8z" fill="#c9a46c" stroke="#8a6a3e" stroke-width="2"/>
+          <path d="M548 470l112-8 2 10-113 8z" fill="#000" opacity=".22"/>
+          <text class="mk corner__text" id="corner-text" x="606" y="497" text-anchor="middle" transform="rotate(-4 606 490)"></text>
+        </g>
 
         <g id="easel" class="easel">
           <line x1="772" y1="420" x2="752" y2="596" stroke="#2b211a" stroke-width="7" stroke-linecap="round"/>
@@ -251,6 +257,7 @@
         <h3 class="curtain-call__title" data-i18n="stage.curtainCall">{{t:stage.curtainCall}}</h3>
         <ol class="curtain-call__list" id="curtain-call-list"></ol>
       </div>
+      <button type="button" class="book__more" id="book-more" hidden><span aria-hidden="true">↓</span> <span data-i18n="stage.moreBelow">{{t:stage.moreBelow}}</span></button>
     </div>
   </section>
   <p class="sr-only" id="announcer" aria-live="polite"></p>
