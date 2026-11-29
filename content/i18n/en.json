@@ -21,7 +21,8 @@
     "tickets": "Tickets",
     "cast": "Cast",
     "notes": "Notes",
-    "search": "Search"
+    "search": "Search",
+    "footer": "Site map"
   },
   "strip": {
     "code": "404",

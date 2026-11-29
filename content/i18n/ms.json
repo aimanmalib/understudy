@@ -21,7 +21,8 @@
     "tickets": "Tiket",
     "cast": "Pelakon",
     "notes": "Nota",
-    "search": "Cari"
+    "search": "Cari",
+    "footer": "Peta laman"
   },
   "strip": {
     "code": "404",
@@ -161,18 +162,54 @@
     "title": "Program malam ini",
     "lede": "Pelakon ganti membaca alamat yang anda taip dan memilih kostum yang sepadan. Inilah senarai wataknya.",
     "roles": [
-      ["Halaman Harga", "Tiga pelan, semuanya dilukis dengan pen penanda."],
-      ["Artikel", "Tajuk daripada alamat anda. Selebihnya conteng."],
-      ["Pintu Log Masuk", "Terima apa-apa kata laluan. Terbuka ke arah kosong."],
-      ["Kedai", "Satu barang dalam stok: sebuah kotak."],
-      ["Halaman Tentang Kami", "Seluruh pasukan ialah seekor hantu."],
-      ["Halaman Hubungi", "Telefon 404-404-404. Ia berdering di sebalik tabir."],
-      ["Halaman Bantuan", "Bab 404: apa yang perlu dibuat bila halaman hilang."],
-      ["Halaman Kerjaya", "Sedang mengambil pekerja: pelakon ganti."],
-      ["Halaman Acara", "Pintu tidak pernah dibuka."],
-      ["Halaman Utama Tempat Lain", "Untuk perkataan yang belum pernah digunakan sesiapa."],
-      ["Sebuah Nombor", "Setiap nombor di sini sedang sibuk."],
-      ["Peti Besi", "Dikhaskan untuk robot yang mencari WordPress."]
+      [
+        "Halaman Harga",
+        "Tiga pelan, semuanya dilukis dengan pen penanda."
+      ],
+      [
+        "Artikel",
+        "Tajuk daripada alamat anda. Selebihnya conteng."
+      ],
+      [
+        "Pintu Log Masuk",
+        "Terima apa-apa kata laluan. Terbuka ke arah kosong."
+      ],
+      [
+        "Kedai",
+        "Satu barang dalam stok: sebuah kotak."
+      ],
+      [
+        "Halaman Tentang Kami",
+        "Seluruh pasukan ialah seekor hantu."
+      ],
+      [
+        "Halaman Hubungi",
+        "Telefon 404-404-404. Ia berdering di sebalik tabir."
+      ],
+      [
+        "Halaman Bantuan",
+        "Bab 404: apa yang perlu dibuat bila halaman hilang."
+      ],
+      [
+        "Halaman Kerjaya",
+        "Sedang mengambil pekerja: pelakon ganti."
+      ],
+      [
+        "Halaman Acara",
+        "Pintu tidak pernah dibuka."
+      ],
+      [
+        "Halaman Utama Tempat Lain",
+        "Untuk perkataan yang belum pernah digunakan sesiapa."
+      ],
+      [
+        "Sebuah Nombor",
+        "Setiap nombor di sini sedang sibuk."
+      ],
+      [
+        "Peti Besi",
+        "Dikhaskan untuk robot yang mencari WordPress."
+      ]
     ],
     "secret": "Beberapa watak tidak disenaraikan dalam program. Orang yang ingin tahu akan menemuinya."
   },
@@ -188,9 +225,18 @@
   "castPage": {
     "title": "Pelakon & krew",
     "cast": [
-      ["Pelakon Ganti", "setiap halaman yang tak wujud"],
-      ["Lampu Hantu", "dirinya sendiri, setiap malam sejak teater ini gelap"],
-      ["Pintu Pentas", "jalan keluar"]
+      [
+        "Pelakon Ganti",
+        "setiap halaman yang tak wujud"
+      ],
+      [
+        "Lampu Hantu",
+        "dirinya sendiri, setiap malam sejak teater ini gelap"
+      ],
+      [
+        "Pintu Pentas",
+        "jalan keluar"
+      ]
     ],
     "crewTitle": "Krew",
     "director": "Diarahkan oleh Aiman Malib",

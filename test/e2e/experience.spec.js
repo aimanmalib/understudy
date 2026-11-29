@@ -1,0 +1,167 @@
+// The visit itself: the way out first, the show, keyboard, reduced motion, phone layout, no console errors,
+// nothing sent anywhere else, works without JavaScript, works offline.
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+function watch(page) {
+  const problems = [];
+  const origin = new URL(process.env.BASE_URL || `http://localhost:${process.env.PORT || 4041}`).origin;
+  page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    // Chromium logs the 404 status of the page itself; that is the point of the page, not a broken asset.
+    if (/status of 404/.test(m.text()) && m.location().url === page.url()) return;
+    problems.push(`console: ${m.text()} @ ${m.location().url}`);
+  });
+  page.on('request', (r) => {
+    if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) problems.push(`third-party request: ${r.url()}`);
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400 && r.url() !== page.url() && r.request().resourceType() !== 'document') problems.push(`broken asset ${r.status()}: ${r.url()}`);
+  });
+  return problems;
+}
+
+async function knockThrice(page) {
+  // Only the first visit of the night starts behind a closed curtain.
+  const knock = page.locator('#knock');
+  if (await knock.isVisible()) for (let i = 0; i < 3; i += 1) await knock.click();
+  await expect(page.locator('#stage')).toHaveClass(/is-open/);
+}
+
+test('first screen: what went wrong, and the way out', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't here.");
+  await expect(page.locator('#why')).toContainText('one “e” short of “tickets”');
+  const best = page.getByRole('link', { name: 'Go to Tickets' });
+  await expect(best).toBeVisible();
+  await expect(best).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Home/ }).first()).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Search/ }).first()).toBeInViewport();
+  await best.click();
+  await expect(page).toHaveURL(/\/tickets$/);
+  expect(problems).toEqual([]);
+});
+
+test('the show: three knocks, the curtain, the costume, the exit, pulling the costume off', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/our-pricing-plans');
+  await knockThrice(page);
+  await expect(page.locator('#script')).toContainText('THE UNDERSTUDY', { timeout: 15_000 });
+  await expect(page.locator('#script .line--exit a')).toHaveAttribute('href', '/tickets', { timeout: 15_000 });
+  await expect(page.locator('#costume-art text').first()).toBeAttached();
+  await page.getByRole('button', { name: 'Pull the costume off' }).click();
+  await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
+  await expect(page.locator('#script')).toContainText('there was never a page');
+  expect(problems).toEqual([]);
+});
+
+test('keyboard only: the way out is the first thing, the show works with Enter and Escape', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit on iOS has no Tab navigation');
+  await page.goto('/serach');
+  const names = [];
+  for (let i = 0; i < 5; i += 1) {
+    await page.keyboard.press('Tab');
+    names.push(await page.evaluate(() => document.activeElement?.textContent?.trim()));
+  }
+  expect(names[0]).toMatch(/Skip the show/);
+  expect(names.slice(1, 5).join(' | ')).toMatch(/Go to Search.*Home.*Back|Go to Search.*Home.*Search/);
+  await page.locator('#knock').focus();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(page.locator('#stage')).toHaveClass(/is-open/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
+});
+
+test('reduced motion: nothing animates', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/asdfgh');
+  await knockThrice(page);
+  const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+  expect(running).toBe(0);
+  await expect(page.locator('#script .line--exit')).toBeVisible();
+});
+
+test('accessibility: no axe violations on the 404 (three costumes) and every real page', async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const p of ['/tickts', '/wp-admin', '/blog/my-first-post']) {
+    await page.goto(p);
+    await knockThrice(page);
+    await expect(page.locator('#script .line--exit')).toBeVisible({ timeout: 15_000 });
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map((v) => `${p} ${v.id}: ${v.nodes.length}`)).toEqual([]);
+  }
+  for (const p of ['/', '/shows', '/tickets', '/cast', '/notes', '/search?q=help']) {
+    await page.goto(p);
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map((v) => `${p} ${v.id}: ${v.nodes.length}`)).toEqual([]);
+  }
+});
+
+test('phone and laptop: no sideways scrolling, touch targets at least 44px', async ({ page }) => {
+  for (const p of ['/tickts', '/', '/shows', '/cast']) {
+    await page.goto(p);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(wide, p).toBeLessThanOrEqual(0);
+  }
+  await page.goto('/tickts');
+  const small = await page.$$eval('.exits a, .exits button, .tools button, .book button, .exit-sign', (els) =>
+    els.filter((e) => e.offsetParent !== null).map((e) => [e.textContent.trim(), e.getBoundingClientRect().height]).filter(([, h]) => h < 44));
+  expect(small).toEqual([]);
+});
+
+test('languages: Malay and Hindi switch the honest strip and the script', async ({ page }) => {
+  await page.goto('/tickts');
+  await page.getByRole('button', { name: 'BM' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halaman ini tiada di sini.');
+  await expect(page.locator('#why')).toContainText('Satu huruf hilang');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
+  await page.getByRole('button', { name: 'हिंदी' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('यह पेज यहाँ नहीं है।');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+  await page.getByRole('button', { name: 'EN' }).click();
+});
+
+test('returning visitors: second visit opens at once, fifth visit is a curtain call', async ({ page }) => {
+  for (let i = 1; i <= 5; i += 1) await page.goto(`/lost-number-${i}`);
+  await expect(page.locator('#stage')).toHaveClass(/is-open/);
+  await expect(page.locator('#curtain-call')).toBeVisible();
+  await expect(page.locator('#curtain-call-list li')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Forget me' }).click();
+  await expect(page.locator('#forget-done')).toContainText('Forgotten');
+});
+
+test('secret roles', async ({ page }) => {
+  await page.goto('/hamlet');
+  await knockThrice(page);
+  await expect(page.locator('#script')).toContainText('Alas, poor URL', { timeout: 15_000 });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the strip still explains and offers the way out', async ({ page }) => {
+    const res = await page.goto('/tickts');
+    expect(res.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't here.");
+    await expect(page.locator('#why')).toContainText("doesn't match any page");
+    await expect(page.getByRole('link', { name: /Home/ }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Search/ }).first()).toBeVisible();
+  });
+});
+
+test('offline after one visit: a missing page still gets the theatre', async ({ page, context, browserName }) => {
+  test.skip(browserName === 'webkit', 'Playwright WebKit offline + service worker is not reliable');
+  await page.goto('/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  const res = await page.goto('/never-seen-before');
+  expect(res.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't here.");
+  await expect(page.locator('#why')).toContainText("You're offline");
+  const real = await page.goto('/cast');
+  expect(real.status()).toBe(200);
+  await context.setOffline(false);
+});

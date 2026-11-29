@@ -68,7 +68,6 @@ export function startStage({ i18n, memory, sound, data }) {
     const sign = $('exit-sign');
     sign.href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
-    sign.setAttribute('aria-label', t('stage.stageDoor', { page: pageName(best) }));
     $('easel-tonight').textContent = t('stage.tonight').toUpperCase();
     $('easel-by').textContent = t('stage.performedBy');
     $('easel-path').textContent = verdict.blocked ? '/ . . .' : clip(shown, 15);

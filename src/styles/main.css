@@ -121,7 +121,7 @@ img, svg { max-width: 100%; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .tool[aria-pressed="true"] { color: var(--ink); background: var(--ghostlight); border-color: var(--ghostlight); }
 .langs { display: inline-flex; border: 1.5px solid #4a3d33; border-radius: 999px; padding: 2px; gap: 2px; }
-.lang { border: 0; min-height: 40px; padding: 6px 10px; }
+.lang { border: 0; min-height: 44px; padding: 6px 12px; }
 .lang[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
 .lang:hover { color: #fff; }
 .lang[aria-pressed="true"]:hover { color: var(--ink); }

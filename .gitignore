@@ -1,10 +1,10 @@
+CLAUDE.md
 dalaman/
+dist/
 .env
 .env.*
-state/
-node_modules/
-dist/
-test-results/
-playwright-report/
-CLAUDE.md
 NEXT.md
+node_modules/
+playwright-report/
+state/
+test-results/
