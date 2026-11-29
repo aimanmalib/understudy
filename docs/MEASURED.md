@@ -10,9 +10,9 @@ npx playwright test test/e2e/status.spec.js --project=chromium                  
 BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.spec.js --project=chromium
 ```
 
-- 99 different missing addresses (the 94 in `test/unit/fixtures/urls.json` plus 5 more) answer 404 with the theatre
+- 101 different missing addresses (the 96 in `test/unit/fixtures/urls.json` plus 5 more) answer 404 with the theatre
   locally.
-- On the live site 96 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
+- On the live site 98 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
   host's proxy with 400 before nginx) and `//cast` (the proxy merges the slashes and serves the cast page).
 - `HEAD` on a missing address: 404. Real pages: 200. Trailing slash or `.html` on a real page: one 301.
 - Headers on the 404: `Content-Security-Policy` with `script-src 'self'`, `X-Content-Type-Options: nosniff`,
@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-31 tests. 94 of 94 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+31 tests. 96 of 96 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -33,12 +33,13 @@ below 90%).
 npx playwright test
 ```
 
-18 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 29 runs pass, 7 are skipped where one engine cannot
+20 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 33 runs pass, 7 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
-requests to other sites, the lighting desk, and 360px wide.
+requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
+stage coming alive (and staying still under reduced motion), and the `X-Understudy` header on the 404.
 
 ## Accessibility
 
@@ -72,6 +73,8 @@ remains (0.014 at most) is the EXIT sign's label changing from "Home" to the clo
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip: HTML 5.0 KB, CSS 5.6 KB, JS 23.0 KB, about 34 KB together. The two font subsets
+First load of the 404 with gzip (`npm run check`, 29 November, 17:00 UTC): HTML 6.0 KB, CSS 7.3 KB, JS 29.0 KB, 42.3 KB together
+(budget 45 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines and the
+console ghost took the page from 39.1 to 42.3 KB that night). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

@@ -224,6 +224,9 @@ export function startStage({ i18n, memory, sound, data, site }) {
         let target = top(newest) + newest.offsetHeight + 16 - book.clientHeight;
         const anchor = state.events.length ? list.children[before] : list.querySelector('.line--costume');
         if (anchor) target = Math.min(target, top(anchor) - 12);
+        // Snap to a ruled line, so the top line of the page is never cut in half.
+        const first = top(list.children[0]);
+        if (target > first) target = first + Math.floor((target - first) / 28) * 28;
         book.scrollTo({ top: Math.max(0, target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
     }

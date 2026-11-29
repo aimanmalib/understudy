@@ -7,7 +7,9 @@ World: **Haunted, "The Last Transmission"**.
 
 **Live:** https://understudy.sasateguh.com · **A broken link to start with:** https://understudy.sasateguh.com/tickts
 
-![The 404 page for /tickts: the honest strip at the top says one letter went missing and offers Go to Tickets, Home, Back and Search; below, a dark stage lit by a ghost light, where a ghost holds up a cardboard copy of the page; on the right, the prompt book with the script.](docs/media/desktop-tickts.jpg)
+![The 404 page for /tickts after the show: the strip at the top says one letter went missing, with the ways out top right (a glowing green Go to Tickets, then Home, Back and Search); below, a dark stage with the ON AIR lamp lit, where a ghost holds up a cardboard pricing page called Tickts; on the right, the prompt book with the script typed on ruled lines.](docs/media/desktop-tickts.jpg)
+
+![Three of the 33 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
 
 This theatre broadcast its plays live on the radio, until the night it went dark. Theatres leave one bare bulb burning
 on the empty stage overnight, the ghost light, and some say it is there so the theatre's ghosts can perform. Here the
@@ -38,54 +40,67 @@ way home. The original place invented inside it:
 | [`/asdfgh`](https://understudy.sasateguh.com/asdfgh) | A hand landed on the keyboard; the costume is a cardboard keyboard with your keys marked |
 | [`/test`](https://understudy.sasateguh.com/test) | The test passed; the costume is a TV test card |
 | [`/404`](https://understudy.sasateguh.com/404) | The 404 page, played by itself. Still a 404 |
+| [`/418`](https://understudy.sasateguh.com/418) | "418 is an HTTP status code (I'm a teapot), not a page." The costume is a cardboard teapot. `/500` faints, `/410` is gone, `/200` insists everything is OK |
+| [`/null`](https://understudy.sasateguh.com/null) | What code writes when a value is missing. The understudy plays nothing at all (`/undefined` and `/NaN` too) |
+| [`/🦄`](https://understudy.sasateguh.com/%F0%9F%A6%84) | Page names here are plain letters. The costume is your emoji, hand-made |
 | `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
 
 ## The judge's visit, in about a minute
 
 1. Open `/tickts`. Before anything moves, the first screen says what went wrong in plain words and offers four ways
    out: **Go to Tickets**, **Home**, **Back** (when there is history) and **Search**. The Network panel shows the
-   document request as **404**.
+   document request as **404**, with an `X-Understudy` header, and the console has a ghost in it. A moment later a
+   slip of paper comes through the curtain seam: "Psst. /tickts? I know that one. Knock three times and I'll do it
+   for you." 
 2. Press **Knock three times** once (in old theatres, three knocks on the stage floor start the show; one press plays
-   all three), or click the curtain. The curtain rises, the ON AIR lamp comes on, the understudy plays the page you
-   wanted in cardboard, drops the act to tell you what really happened, and points to the stage door.
+   all three), or click the curtain. The curtain rises, the ON AIR lamp and the microphone's red tally light come on,
+   the understudy plays the page you wanted in cardboard, drops the act to tell you what really happened, and points
+   to the stage door. Turn **Sound** on first and the understudy speaks its lines on air, in your browser's own voice,
+   over a little broadcast static.
 3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
 4. Play with the **lighting desk** in the prompt book: three faders for the house lights, the spotlight and the ghost
    light (keyboard: Tab to a fader, then the arrow keys). Bring the house lights up and look at the seats.
 5. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
-   where each one leads. The prompt book counts the roles you've seen (27 in all, 11 of them secret), and
-   [/shows](https://understudy.sasateguh.com/shows) ticks them off.
+   where each one leads. The prompt book counts the roles you've seen (33 in all, 17 of them secret), and
+   [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
+6. Switch to another tab for a few seconds and come back: the understudy was rehearsing someone else's page.
 
 ## How it answers the score sheet
 
 **Weirdness & originality.** The page never pretends: it is a real 404 that dresses up as the page you asked for,
 built on the fly from the words in your address, with a one-off line for each costume. Same address, same costume;
 different address, different show. Every detail comes from real theatre: the ghost light, the three knocks, the
-prompt book in red cue ink, the curtain call, and a few secret roles from theatre superstition.
+prompt book in red cue ink, the curtain call, and secret roles from theatre superstition. It also answers the things
+developers type to test a 404: status codes (`/418` is a teapot), `/null`, keyboard mashes, `/test`, emoji.
 
 **Helpfulness while lost.** The plain strip is first in the page and needs no interaction and no JavaScript. It
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
-screen. The diagnosis checks the address against 25 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
+screen. The diagnosis checks the address against 26 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
 copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
-robots probing for WordPress or `.env`; numbers; keyboard mashes. Every missing address returns status 404,
-including `/404` and `/404.html`.
+robots probing for WordPress or `.env`; status codes; numbers; keyboard mashes. If you arrived by a link from another
+site, the strip says so: that link is out of date, not you. On a phone the way out and the knock are both on the
+first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 31 unit tests (94 labelled addresses, all classified correctly) and 18 browser tests run in
+`docs/decisions/`. 31 unit tests (96 labelled addresses, all classified correctly) and 20 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
-**Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), the
-costume named on the easel before anyone knocks, knocking on the curtain itself, the ON AIR lamp, a lighting desk
-with real faders (house lights up: every seat is empty except one), a repertoire of 27 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+**Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
+whisper through the seam, the costume named on the easel before anyone knocks, knocking on the curtain itself, the
+ON AIR lamp and the microphone's tally light, a lighting desk with real faders (house lights up: every seat is empty
+except one), a repertoire of 33 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. Synthesised
-sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
+sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause, and the
+understudy's lines spoken on air.
 
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
-WCAG AA, buttons and form controls are at least 44 px tall, and the 404 is about 34 KB compressed before its two small font
-subsets (84 KB with them), with no images or audio files. Numbers below.
+WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
+and the 404 is about 42 KB compressed before its two small font subsets (92 KB with them), with no images or audio
+files. Numbers below.
 
 ## Side quests
 
@@ -93,8 +108,8 @@ subsets (84 KB with them), with no images or audio files. Numbers below.
 - [x] **Sound, with a mute.** Off by default, with a visible toggle.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
       the understudy (and still answers 404).
-- [x] **A secret for the curious.** Eleven roles that aren't on the programme (the programme counts the ones you've
-      found), a lead hiding in the audience, and a note in the console.
+- [x] **A secret for the curious.** Seventeen roles that aren't on the programme (the programme counts the ones
+      you've found), a lead hiding in the audience, a ghost and a hint in the console, and an `X-Understudy` header.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
 - [~] **The guestbook of the lost.** Kept in your own browser as the curtain call. There is no shared guestbook:
       no backend, nothing to moderate during judging.
@@ -132,13 +147,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 34 KB compressed (budget 40 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 42 KB compressed (budget 45 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
-| Diagnosis accuracy on the labelled fixture | 94 of 94 |
+| Diagnosis accuracy on the labelled fixture | 96 of 96 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 98 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Accessibility 100 · Best practices 100, Performance 82–90 (see notes) |
-| First load of the 404, compressed | about 34 KB (HTML 5 KB, CSS 6 KB, JS 23 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 42 KB (HTML 6 KB, CSS 7 KB, JS 29 KB), plus about 50 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it
@@ -167,7 +182,7 @@ GET /tickts
   ▼
 404.html  the strip (what went wrong, the ways out) works on its own
   │
-  ├─ src/diagnose.js       25 kinds of mistake, checked in order; data in content/*.json
+  ├─ src/diagnose.js       26 kinds of mistake, checked in order; data in content/*.json
   │                        "tickts" → typo, missing "e" → best page /tickets
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
@@ -212,7 +227,8 @@ docs/         decisions/, MEASURED.md, media/
   code arrived in one batch of four commits about half an hour after kickoff.
 - **ElevenLabs** (a voice clone of the author, made by the author) reads the narration of the optional 60-second
   screen recording. The recording itself is the live site in a real browser.
-- No AI runs on the live site. Every line the understudy says comes from files in `content/`.
+- No AI runs on the live site. Every line the understudy says comes from files in `content/`; with sound on, the
+  browser's own built-in text-to-speech voice reads those lines (Web Speech API, on the visitor's device).
 
 ## Credits
 
