@@ -1,0 +1,61 @@
+// Entry point for every page. The pages work without this file; it adds the show, languages and offline support.
+/* global __I18N_FILES__ */
+
+import routes from '../content/routes.json';
+import synonyms from '../content/synonyms.json';
+import bots from '../content/bots.json';
+import absent from '../content/absent.json';
+import blocked from '../content/blocked.json';
+import site from '../content/site.json';
+import en from '../content/i18n/en.json';
+import enCostumes from '../content/costumes/en.json';
+import { createI18n, detectLanguage } from './i18n.js';
+import { createMemory } from './memory.js';
+import { createSound } from './sound.js';
+import { startStage } from './stage.js';
+import { startPage } from './pages.js';
+
+const data = { routes: routes.routes, synonyms, bots: bots.probes, absent: absent.words, blocked: blocked.words };
+const i18n = createI18n({ en: { ui: en, lines: enCostumes.lines }, files: __I18N_FILES__, languages: site.languages });
+const memory = createMemory(site.storageKey, site.maxRemembered);
+const sound = createSound();
+
+document.documentElement.classList.add('js');
+
+function wireCommon() {
+  for (const group of document.querySelectorAll('.langs')) group.hidden = false;
+  for (const btn of document.querySelectorAll('.lang[data-lang]')) {
+    if (btn.dataset.lang !== 'en' && !__I18N_FILES__[btn.dataset.lang]) {
+      btn.hidden = true;
+      continue;
+    }
+    btn.addEventListener('click', async () => {
+      const lang = await i18n.use(btn.dataset.lang);
+      memory.set('lang', lang);
+    });
+  }
+  const forget = document.getElementById('forget');
+  if (forget) {
+    document.getElementById('forget-wrap').hidden = false;
+    forget.addEventListener('click', () => {
+      memory.forget();
+      document.getElementById('forget-done').textContent = i18n.t('stage.forgotten');
+    });
+  }
+}
+
+async function main() {
+  const stored = memory.load().lang;
+  const lang = detectLanguage(site.languages, stored, navigator.languages || [navigator.language]);
+  if (lang !== 'en') await i18n.use(lang);
+  wireCommon();
+  if (document.body.classList.contains('is-404')) startStage({ i18n, memory, sound, data });
+  else startPage({ i18n, site, data });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+  console.info(`%c${en.footer.consoleNote}`, 'font: 14px/1.5 Georgia, serif; color: #c9a45c');
+}
+
+main();

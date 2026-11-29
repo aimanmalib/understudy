@@ -1,0 +1,70 @@
+// Which costume the understudy wears for an address, and what it says in it.
+// Deterministic: the same address always gets the same costume and the same line.
+
+import { slugWords, titleFromSlug, clip, fill } from '../text.js';
+import { seeded } from '../hash.js';
+
+/** Secret roles: famous theatre words that aren't on the programme. */
+export const SECRET_ROLES = {
+  hamlet: 'skull', 'to-be-or-not-to-be': 'skull', yorick: 'skull', 'alas-poor-yorick': 'skull',
+  'exit-pursued-by-a-bear': 'bear', 'pursued-by-a-bear': 'bear', bear: 'bear',
+  macbeth: 'scottish', 'the-scottish-play': 'scottish', 'scottish-play': 'scottish',
+  'break-a-leg': 'leg',
+  ghost: 'ghost', 'ghost-light': 'ghost', ghostlight: 'ghost', boo: 'ghost',
+  understudy: 'mirror', 'the-understudy': 'mirror',
+  romeo: 'balcony', juliet: 'balcony', 'romeo-and-juliet': 'balcony', wherefore: 'balcony',
+};
+
+/** Words that pick a costume, checked in this order (the first type with a matching word wins). */
+export const COSTUME_WORDS = [
+  ['login', ['login', 'signin', 'sign', 'signup', 'register', 'account', 'admin', 'dashboard', 'profile', 'password', 'user', 'users', 'auth', 'settings', 'logout', 'member', 'members']],
+  ['pricing', ['pricing', 'price', 'prices', 'plans', 'plan', 'pro', 'premium', 'enterprise', 'subscribe', 'subscription', 'billing', 'upgrade', 'tickets', 'ticket', 'tix']],
+  ['shop', ['shop', 'store', 'product', 'products', 'cart', 'basket', 'checkout', 'buy', 'order', 'orders', 'merch', 'item', 'items', 'sale', 'deals', 'gift']],
+  ['careers', ['careers', 'career', 'jobs', 'job', 'hiring', 'join', 'work', 'apply', 'vacancies', 'internship', 'intern']],
+  ['events', ['events', 'event', 'calendar', 'schedule', 'shows', 'show', 'agenda', 'tonight', 'conference', 'meetup', 'webinar', 'whats', 'programme', 'program']],
+  ['contact', ['contact', 'email', 'mail', 'phone', 'call', 'address', 'location', 'reach', 'hello']],
+  ['docs', ['docs', 'doc', 'documentation', 'help', 'faq', 'faqs', 'guide', 'manual', 'api', 'wiki', 'tutorial', 'howto', 'readme', 'reference', 'support', 'notes']],
+  ['about', ['about', 'team', 'people', 'company', 'who', 'mission', 'crew', 'cast', 'founders', 'story']],
+  ['article', ['blog', 'news', 'post', 'posts', 'article', 'articles', 'journal', 'press', 'stories', 'updates']],
+];
+
+function titleOf(segments) {
+  const meaningful = [...segments].reverse().find((s) => /[a-z]/i.test(s) && slugWords(s).length);
+  return meaningful ? clip(titleFromSlug(meaningful), 48) : '';
+}
+
+/**
+ * @param {{kind: string, segments: string[], path: string, blocked: boolean, info: object}} verdict from diagnose()
+ * @param {{offline?: boolean}} options
+ * @returns {{type: string, title: string, n?: string, thing?: string, secret?: boolean, blocked?: boolean, seed: string}}
+ */
+export function pickCostume(verdict, { offline = false } = {}) {
+  const segs = verdict.segments.map((s) => s.toLowerCase());
+  const seed = verdict.path || '/';
+  const title = titleOf(verdict.segments) || 'Somewhere';
+  const make = (type, extra = {}) => ({ type, title, seed, ...extra });
+
+  if (offline) return make('offline');
+  if (verdict.blocked) return make('blank', { blocked: true, title: '' });
+  if (verdict.kind === 'self404') return make('self404');
+  if (verdict.kind === 'literal') return make('literal');
+  const secret = segs.map((s) => SECRET_ROLES[s]).find(Boolean);
+  if (secret) return make(secret, { secret: true });
+  if (verdict.kind === 'bot') return make('vault', { thing: verdict.info.thing });
+  if (verdict.kind === 'numbers') return make('numbers', { n: clip(segs[0], 12) });
+
+  const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
+  for (const [type, list] of COSTUME_WORDS) {
+    if (words.some((w) => list.includes(w))) return make(type);
+  }
+  const lastWords = slugWords(verdict.segments[verdict.segments.length - 1] || '');
+  if (lastWords.length >= 3) return make('article');
+  return make('generic');
+}
+
+/** The understudy's line in this costume, in the current language. */
+export function costumeLine(costume, lines) {
+  const options = lines(costume.type === 'blank' ? 'generic' : costume.type);
+  const line = seeded(`${costume.seed}#line`).pick(options);
+  return fill(line, { title: costume.title, n: costume.n ?? '', thing: costume.thing ?? '' });
+}

@@ -1,0 +1,69 @@
+// What the theatre remembers about you: lost visits tonight and where they led. One localStorage key, nothing leaves
+// the browser. Every access is wrapped: private windows and blocked storage simply mean "first visit, every time".
+
+const NIGHT_MS = 6 * 60 * 60 * 1000; // a gap longer than this starts a new night
+
+function blank() {
+  return { v: 1, visits: 0, last: 0, lost: [], sound: false, lang: null };
+}
+
+export function createMemory(key, max = 10, storage = globalThis.localStorage) {
+  function load() {
+    try {
+      const raw = storage?.getItem(key);
+      if (!raw) return blank();
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return blank();
+      return {
+        ...blank(),
+        visits: Number.isFinite(data.visits) ? data.visits : 0,
+        last: Number.isFinite(data.last) ? data.last : 0,
+        lost: Array.isArray(data.lost) ? data.lost.filter((x) => x && typeof x.path === 'string').slice(0, max) : [],
+        sound: data.sound === true,
+        lang: typeof data.lang === 'string' ? data.lang : null,
+      };
+    } catch {
+      return blank();
+    }
+  }
+
+  function save(data) {
+    try {
+      storage?.setItem(key, JSON.stringify(data));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  return {
+    load,
+    save,
+    /** Count this 404 visit. Returns the visit number for tonight (1 = first). */
+    recordVisit(path, best, now = Date.now()) {
+      const data = load();
+      if (now - data.last > NIGHT_MS) {
+        data.visits = 0;
+        data.lost = [];
+      }
+      data.visits += 1;
+      data.last = now;
+      data.lost = [{ path: String(path).slice(0, 200), best: best || '/', t: now }, ...data.lost.filter((x) => x.path !== path)].slice(0, max);
+      save(data);
+      return data.visits;
+    },
+    set(field, value) {
+      const data = load();
+      data[field] = value;
+      save(data);
+    },
+    forget() {
+      try {
+        storage?.removeItem(key);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+}
