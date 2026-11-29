@@ -56,17 +56,19 @@ robots probing for WordPress or `.env`; numbers; keyboard mashes. Every missing 
 including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 27 unit tests (94 labelled addresses, all classified correctly) and 17 browser tests run in
+`docs/decisions/`. 28 unit tests (94 labelled addresses, all classified correctly) and 17 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
-**Delight & interaction.** Knocking, the curtain, the ghost's shadow on the back wall, the flickering bulb, the
-cardboard that tears on your third visit, a marker on the fourth, a curtain call on the fifth. Synthesised sound
-(off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
+**Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer),
+knocking on the curtain itself, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
+and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. Synthesised
+sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause.
 
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
 announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
-WCAG AA, touch targets are at least 44 px, and the whole 404 is about 30 KB compressed with no images, fonts or
-audio files. Numbers below.
+WCAG AA, touch targets are at least 44 px, and the 404 is about 34 KB compressed before its two small font
+subsets (84 KB with them), with no images or audio files. Numbers below.
 
 ## Side quests
 
@@ -96,9 +98,9 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 | Missing addresses answering 404 with the theatre | 100 of 100 locally; 97 of 97 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 94 of 94 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
-| Lighthouse, mobile, home page | Performance 97 · Accessibility 100 · Best practices 100 · SEO 100 |
-| Lighthouse, mobile, 404 page (served with 200 for the audit) | Performance 98 · Accessibility 100 · Best practices 100 |
-| First load of the 404, compressed | about 31 KB (HTML 4 KB, CSS 5 KB, JS 22 KB) |
+| Lighthouse, home page (live) | Mobile: Performance 98 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
+| Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Accessibility 100 · Best practices 100, Performance 82–90 (see notes) |
+| First load of the 404, compressed | about 34 KB (HTML 5 KB, CSS 6 KB, JS 23 KB), plus 51 KB of fonts (two subsets) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it
@@ -154,8 +156,8 @@ docs/         decisions/, MEASURED.md, media/
 - The host's proxy refuses addresses with a broken percent-escape (`/%zz`) with a 400 before nginx sees them, so on
   the live site those never reach the theatre (locally they do, with their own explanation). It also merges double
   slashes, so `//cast` shows the cast page. See `docs/decisions/0003-hosting-and-the-proxy.md`.
-- The cardboard lettering uses the system's handwriting font (Marker Felt on Apple devices, Segoe Print on Windows),
-  so it looks different from one system to the next. No web font is downloaded.
+- The two web fonts are Latin subsets. Hindi text uses the system's Devanagari fonts, so it looks a little different
+  from one system to the next.
 - The Malay and Hindi copy was translated with AI assistance and checked for meaning, not by a professional
   translator.
 - Return-visit memory and the curtain call live in your browser only; the theatre has no backend.
@@ -174,7 +176,10 @@ docs/         decisions/, MEASURED.md, media/
 
 Built during the 404 Hackathon by haX.baby, 29–30 November 2026. First commit `f31dc38` at 11:49 UTC on 29 November,
 two minutes after kickoff. Served by [nginx](https://nginx.org); built with [esbuild](https://esbuild.github.io);
-tested with [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core). The ghost
+tested with [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core). Headings
+are set in [IM Fell English](https://github.com/google/fonts/tree/main/ofl/imfellenglish) (SIL Open Font License),
+the cardboard lettering in [Permanent Marker](https://github.com/google/fonts/tree/main/apache/permanentmarker) by
+Font Diner (Apache License 2.0); both subset files and their licences are in `src/fonts/`. The ghost
 light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre.
 
 ## License

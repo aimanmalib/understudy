@@ -40,8 +40,9 @@ cardboard tears, it hands you a marker, it takes a curtain call. Some roles aren
 
 How it's built: plain HTML, CSS and SVG with small ES modules, no framework and no runtime dependencies, served by
 nginx with a real 404 for every missing route, including /404 itself. The diagnosis checks 25 kinds of mistake and
-finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 27 unit
-tests and 17 browser tests (Chromium and iPhone WebKit), zero axe violations, about 31 KB compressed.
+finds the closest page by edit distance. Every word on stage lives in JSON, in English, Malay and Hindi. 28 unit
+tests and 17 browser tests (Chromium and iPhone WebKit), zero axe violations, about 34 KB compressed plus two small
+font subsets.
 
 ## AI tools used, and what each helped with
 

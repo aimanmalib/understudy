@@ -23,7 +23,8 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-94 of 94 labelled addresses get the expected kind of mistake and the expected best page (the test fails below 90%).
+28 tests. 94 of 94 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+below 90%).
 
 ## Browser checks
 
@@ -44,21 +45,25 @@ axe-core 4.14 through `@axe-core/playwright` 4.14.0: 0 violations on the 404 in 
 `/blog/my-first-post`, after the curtain rises) and on `/`, `/shows`, `/tickets`, `/cast`, `/notes`,
 `/search?q=help`, in both engines.
 
-## Lighthouse (mobile, simulated slow 4G)
+## Lighthouse
 
 ```sh
 npx lighthouse@13.6.0 https://understudy.sasateguh.com/ --only-categories=performance,accessibility,best-practices,seo
+npx lighthouse@13.6.0 https://understudy.sasateguh.com/ --preset=desktop --only-categories=performance,accessibility,best-practices,seo
 ```
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
-|---|---|---|---|---|---|---|---|
-| `/` (live) | 97 | 100 | 100 | 100 | 0.8 s | 0.064 | 160 ms |
-| 404 page | 98 | 100 | 100 | 54 | 0.8 s | 0 | 180 ms |
+| Page | Form factor | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` (live) | mobile | 98 | 100 | 100 | 100 | 1.0 s | 0 | 180 ms |
+| `/` (live) | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
+| 404 page | desktop | 100 | 100 | 100 | – | 0.4 s | 0.004 | 10 ms |
+| 404 page | mobile | 82–90 over 5 runs | 100 | 100 | – | 1.5–1.8 s | 0–0.014 | 400–710 ms |
 
-Lighthouse refuses to audit a document whose status is 404 (`ERRORED_DOCUMENT_REQUEST`), so the 404 row was measured
-on the same `dist/404.html`, CSS and JS served with status 200 by a throwaway local server. Its SEO score is low on
-purpose: the 404 page carries `noindex`, and the throwaway server had no `robots.txt`. The home page layout shift
-came from the language buttons appearing; they now keep their space before JavaScript runs.
+Lighthouse refuses to audit a document whose status is 404 (`ERRORED_DOCUMENT_REQUEST`), so the 404 rows were measured
+on the same `dist/404.html`, CSS, JS and fonts served with status 200 by a throwaway local server. The mobile runs of
+the 404 happened while the build server was under heavy load (load average 19–30), which is where the spread in Total
+Blocking Time comes from: Lighthouse's mobile preset slows the CPU four times on top of that. The layout shift that
+remains (0.014 at most) is the EXIT sign's label changing from "Home" to the closest page.
 
 ## Size
 
@@ -66,5 +71,6 @@ came from the language buttons appearing; they now keep their space before JavaS
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip: HTML 4.2 KB, CSS 4.9 KB, JS 21.7 KB, about 31 KB together. No images, fonts or
-audio files are downloaded by any page except the favicon.
+First load of the 404 with gzip: HTML 5.0 KB, CSS 5.6 KB, JS 23.0 KB, about 34 KB together. The two font subsets
+add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
+No images or audio files are downloaded by any page except the favicon.
