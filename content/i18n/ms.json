@@ -1,0 +1,252 @@
+{
+  "lang": "ms",
+  "langName": "Bahasa Melayu",
+  "meta": {
+    "siteName": "The Understudy",
+    "tagline": "Bila sesuatu halaman tak muncul, pelakon gantinya naik pentas.",
+    "description": "Halaman 404 teater berhantu. Bila sesuatu halaman tak muncul, pelakon gantinya naik pentas dalam kostum kadbod, menerangkan apa yang salah pada alamat itu, dan menunjukkan jalan keluar."
+  },
+  "pages": {
+    "/": "papan tayangan",
+    "/shows": "Persembahan",
+    "/tickets": "Tiket",
+    "/cast": "Pelakon & krew",
+    "/notes": "Nota pengarah",
+    "/search": "Cari"
+  },
+  "nav": {
+    "label": "Teater",
+    "home": "Papan tayangan",
+    "shows": "Persembahan",
+    "tickets": "Tiket",
+    "cast": "Pelakon",
+    "notes": "Nota",
+    "search": "Cari"
+  },
+  "strip": {
+    "code": "404",
+    "title": "Halaman ini tiada di sini.",
+    "asked": "Anda minta",
+    "generic": "Alamat yang anda taip tidak sepadan dengan mana-mana halaman di laman ini.",
+    "exits": "Jalan keluar",
+    "goTo": "Pergi ke {page}",
+    "home": "Utama",
+    "back": "Kembali",
+    "search": "Cari",
+    "soundOn": "Bunyi: hidup",
+    "soundOff": "Bunyi: mati",
+    "language": "Bahasa"
+  },
+  "why": {
+    "encoding": "Alamat ini ada kod “%” yang rosak, jadi ia tak boleh dibaca sebagai nama halaman.",
+    "self404": "Anda minta halaman 404 dengan namanya. Inilah dia, dan kerana ia bukan halaman sebenar, statusnya tetap 404.",
+    "literal": "Betul: “{seg}” memang tak wujud. Terima kasih kerana memeriksa.",
+    "jsValue": "“{seg}” ialah apa yang kod tulis bila sesuatu nilai hilang. Di suatu tempat, pautan ini dibina daripada kosong.",
+    "testWord": "Ujian, ujian. Ujian lulus: “{seg}” bukan halaman di sini, dan kod status menyebut 404.",
+    "bot": "Ini ketukan robot. Skrip mencuba “/{seg}” di setiap laman web, berharap menemui {thing}. Tiada semua itu di sini. Kalau anda manusia: hai.",
+    "emoji": "Nama halaman di sini hanya huruf biasa dan sengkang, jadi tiada halaman bernama “{seg}”. Tapi nama itu comel.",
+    "nonAscii": "Nama halaman di sini guna huruf Inggeris biasa, jadi “{seg}” tak sepadan dengan mana-mana.",
+    "tooLong": "Alamat itu panjangnya {n} aksara. Alamat sebenar yang paling panjang di sini cuma {longest}.",
+    "trailingJunk": "Ada “{ch}” tersesat yang ikut sekali bila pautan ini disalin. Tanpanya, anda sudah berada di {page}.",
+    "extension": "Halaman di sini tidak berakhir dengan “.{ext}”. Halaman yang anda cari ialah {page}.",
+    "extensionUnknown": "Laman ini tidak menjalankan {tech}, jadi tiada apa-apa di sini yang berakhir dengan “.{ext}”.",
+    "case": "Alamat di sini huruf kecil: “{seg}” dan “{lower}” ialah dua pintu yang berbeza.",
+    "doubleSlash": "Ada dua garis miring dalam alamat ini, seolah-olah satu langkah tertinggal. Tanpanya, anda sudah berada di {page}.",
+    "deepPath": "{prefix} wujud, tetapi tiada apa-apa di “{rest}” di bawahnya. Jejak hilang selepas {prefix}.",
+    "deepSynonym": "Tiada bahagian “{head}” di sini. Yang paling hampir di laman ini ialah {page}.",
+    "plural": "Hampir: halamannya {page}, bukan “{seg}”.",
+    "synonym": "Laman ini tidak menggunakan nama “{seg}”. Yang anda cari mungkin {page}.",
+    "synonymWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” ada di {page} di laman ini.",
+    "absent": "Laman ini tiada “{seg}”. Ia laman kecil: enam halaman, tiada akaun, tiada pejabat belakang.",
+    "typo": {
+      "missing": "Satu huruf hilang: “{seg}” kurang satu “{char}” untuk jadi “{target}”.",
+      "extra": "Terlebih satu huruf: “{seg}” ada “{char}” tambahan. Mungkin maksud anda “{target}”.",
+      "transpose": "Dua huruf bertukar tempat: “{seg}” sepatutnya “{target}”.",
+      "wrong": "Satu huruf tersilap: “{seg}” ada “{char}” di tempat “{target}” ada “{want}”.",
+      "near": "“{seg}” hanya beberapa huruf jauh daripada “{target}”. Itu mungkin halaman yang anda maksudkan."
+    },
+    "aliasNote": "Di sini, “{target}” ada di {page}.",
+    "numbers": "Hanya nombor. Kalau ia satu ID, apa-apa yang ditunjuknya tiada di sini.",
+    "mash": "Nampaknya tangan terjatuh di atas papan kekunci. Tak apa, biasa berlaku.",
+    "deepUnknown": "Tiada satu pun daripada {depth} bahagian alamat ini sepadan dengan halaman di sini.",
+    "unknown": "Tiada halaman di sini pernah bernama “{seg}”. Mungkin ia sudah berpindah, tak pernah wujud, atau tersalah taip.",
+    "offline": "Anda di luar talian, dan alamat ini tidak disimpan untuk kegunaan luar talian. Halaman yang pernah anda lawati masih boleh dibuka.",
+    "blockedWord": "Tiada halaman di sini dengan nama itu."
+  },
+  "pageRef": "{name} ({path})",
+  "stage": {
+    "label": "Pentas",
+    "promptbook": "Buku skrip",
+    "knock": "Ketuk tiga kali",
+    "knockAgain": "Ketuk lagi ({n} daripada 3)",
+    "knockHint": "Di teater lama, tiga ketukan pada lantai pentas memulakan persembahan.",
+    "pull": "Tarik kostum",
+    "putBack": "Biar dia cuba lagi",
+    "forget": "Lupakan saya",
+    "forgotten": "Sudah dilupakan. Pelakon ganti tak pernah kenal anda.",
+    "skipShow": "Langkau persembahan",
+    "exitSign": "KELUAR",
+    "stageDoor": "Pintu pentas: {page}",
+    "tonight": "Malam ini",
+    "performedBy": "dilakonkan oleh pelakon ganti",
+    "markerLabel": "Anda tulis babaknya: taip halaman yang hendak dicari",
+    "markerGo": "Cari",
+    "curtainCall": "Tunduk hormat: alamat sesat malam ini",
+    "curtainCallEmpty": "Tiada orang lain sesat malam ini. Cuma anda.",
+    "leadsTo": "menuju ke",
+    "secretFound": "Watak rahsia. Ia tiada dalam program."
+  },
+  "script": {
+    "act": "BABAK I, ADEGAN 404.",
+    "dark": "(Panggung gelap. Satu lampu hantu menyala di pentas yang kosong.)",
+    "knock1": "(Satu ketukan bergema di seluruh teater yang kosong.)",
+    "knock2": "(Ketukan kedua. Sesuatu bergerak di sebalik tabir.)",
+    "knock3": "(Ketukan ketiga. Tirai naik.)",
+    "enter": "(PELAKON GANTI melayang masuk, memakai {costume} daripada kadbod.)",
+    "who": "PELAKON GANTI",
+    "whisper": "(berhenti berlakon, kepada anda)",
+    "points": "(Pelakon ganti menuding lengan bajunya ke pintu pentas.)",
+    "exit": "KELUAR → {page}",
+    "pulled": "(Kadbod jatuh rata. Di belakangnya, memang tak pernah ada halaman.)",
+    "pulledLine": "Yalah. Ini 404. Tapi 404 yang bagus, kan?",
+    "blocked": "(Pelakon ganti memandang alamat itu, dan enggan memakai kostum yang itu.)",
+    "visit2": "(Pelakon ganti mengenali anda.) Awak lagi? Kadbod ni dah makin lembik, tapi persembahan diteruskan.",
+    "visit3": "(Satu bucu kostum terkoyak dan melayang jatuh ke dalam pit.) Kali ketiga malam ini. Kadbod sudah kalah.",
+    "visit4": "(Pelakon ganti menghulurkan sebatang pen penanda.) Awak dah lebih kenal pentas ini daripada saya. Awak tulis babaknya.",
+    "visit5": "(Lampu panggung menyala separuh.) Awak dah sesat di sini {n} kali malam ini. Tunduk hormat.",
+    "offline": "(Rangkaian terlepas isyaratnya. Pelakon ganti meneruskan dari ingatan.)",
+    "restored": "(Pelakon ganti mengutip semula kadbod itu, menepuk habuknya, dan meneruskan lakonan.)"
+  },
+  "costumes": {
+    "pricing": "halaman harga",
+    "article": "artikel",
+    "login": "halaman log masuk",
+    "shop": "kedai",
+    "about": "halaman tentang kami",
+    "contact": "halaman hubungi",
+    "docs": "halaman bantuan",
+    "careers": "halaman kerjaya",
+    "events": "halaman acara",
+    "generic": "halaman utama",
+    "numbers": "halaman bernombor",
+    "vault": "peti besi bank",
+    "self404": "halaman 404",
+    "literal": "halaman yang tak wujud",
+    "skull": "tengkorak",
+    "bear": "kostum beruang",
+    "scottish": "mahkota",
+    "leg": "kaki",
+    "ghost": "kostum hantu",
+    "mirror": "cermin",
+    "balcony": "balkoni",
+    "offline": "radio"
+  },
+  "playbill": {
+    "kicker": "Kini ditayangkan di setiap alamat yang hilang",
+    "title": "The Understudy",
+    "lede": "Bila sesuatu halaman tak muncul, teater menjadi gelap dan lampu hantu tetap menyala. Kemudian pelakon ganti naik pentas: hantu yang sudah menghafal setiap halaman yang tak pernah ditulis, dan melakonkannya dalam kadbod.",
+    "getLost": "Sesatkan saya",
+    "tryLabel": "Cuba satu alamat yang tak wujud",
+    "tryButton": "Pergi",
+    "suggestionsTitle": "Cadangan malam ini",
+    "rulesTitle": "Peraturan rumah",
+    "rules": [
+      "Setiap alamat yang hilang menjawab dengan status 404 yang sebenar.",
+      "Jalan keluar sentiasa di skrin pertama: utama, kembali, cari, dan halaman sebenar yang paling hampir.",
+      "Berfungsi tanpa JavaScript, dengan papan kekunci, dengan pembaca skrin, dengan gerakan dikurangkan, dan di luar talian.",
+      "Tiada kuki, tiada penjejak, tiada akaun."
+    ]
+  },
+  "showsPage": {
+    "title": "Program malam ini",
+    "lede": "Pelakon ganti membaca alamat yang anda taip dan memilih kostum yang sepadan. Inilah senarai wataknya.",
+    "roles": [
+      ["Halaman Harga", "Tiga pelan, semuanya dilukis dengan pen penanda."],
+      ["Artikel", "Tajuk daripada alamat anda. Selebihnya conteng."],
+      ["Pintu Log Masuk", "Terima apa-apa kata laluan. Terbuka ke arah kosong."],
+      ["Kedai", "Satu barang dalam stok: sebuah kotak."],
+      ["Halaman Tentang Kami", "Seluruh pasukan ialah seekor hantu."],
+      ["Halaman Hubungi", "Telefon 404-404-404. Ia berdering di sebalik tabir."],
+      ["Halaman Bantuan", "Bab 404: apa yang perlu dibuat bila halaman hilang."],
+      ["Halaman Kerjaya", "Sedang mengambil pekerja: pelakon ganti."],
+      ["Halaman Acara", "Pintu tidak pernah dibuka."],
+      ["Halaman Utama Tempat Lain", "Untuk perkataan yang belum pernah digunakan sesiapa."],
+      ["Sebuah Nombor", "Setiap nombor di sini sedang sibuk."],
+      ["Peti Besi", "Dikhaskan untuk robot yang mencari WordPress."]
+    ],
+    "secret": "Beberapa watak tidak disenaraikan dalam program. Orang yang ingin tahu akan menemuinya."
+  },
+  "ticketsPage": {
+    "title": "Tiket",
+    "lede": "Percuma. Anda sudah pun di dalam.",
+    "rules": [
+      "Tiada kuki, tiada penjejak, tiada akaun, tiada analitik.",
+      "Teater hanya ingat berapa kali anda sesat, dan di mana. Ingatan itu kekal dalam pelayar anda sendiri, di bawah satu kunci, dan butang Lupakan saya memadamnya.",
+      "Waktu kaunter tiket: bila-bila masa ada halaman yang hilang."
+    ]
+  },
+  "castPage": {
+    "title": "Pelakon & krew",
+    "cast": [
+      ["Pelakon Ganti", "setiap halaman yang tak wujud"],
+      ["Lampu Hantu", "dirinya sendiri, setiap malam sejak teater ini gelap"],
+      ["Pintu Pentas", "jalan keluar"]
+    ],
+    "crewTitle": "Krew",
+    "director": "Diarahkan oleh Aiman Malib",
+    "aiTitle": "Bantuan AI",
+    "ai": "Claude (Anthropic) membantu menulis pelan sebelum acara bermula. Semasa acara, Claude Code (ejen pengekodan Anthropic, model Claude Opus 5.5) menulis kod, ujian, teks halaman dan terjemahan Bahasa Melayu dan Hindi, mengikut pelan itu. Aiman Malib memilih idea dan dunia teater berhantu. Tiada AI berjalan di laman hidup: setiap ayat pelakon ganti datang daripada fail dalam repositori awam.",
+    "creditsTitle": "Sumber terbuka",
+    "credits": "Dihidangkan oleh nginx. Dibina dengan esbuild. Diuji dengan Playwright dan axe-core. Semua yang anda lihat di pentas dilukis dengan kod: tiada imej, fon atau bunyi dimuat turun."
+  },
+  "notesPage": {
+    "title": "Nota pengarah",
+    "how": "Cara ia berfungsi",
+    "steps": [
+      "Pelayan menjawab setiap alamat yang hilang dengan status 404 dan teater ini.",
+      "Halaman membaca alamat itu dan meneka apa yang paling mungkin salah: huruf tertinggal, dua huruf bertukar, kurungan tersesat daripada mesej sembang, robot yang mencari WordPress.",
+      "Ia mencari halaman sebenar yang paling hampir dan meletakkannya di skrin pertama sebagai jalan keluar.",
+      "Kemudian pelakon ganti memakai kostum halaman yang anda mahu, daripada kadbod, dan melakonkannya. Tarik kostum itu, dan 404 yang biasa ada di bawahnya."
+    ],
+    "whyTitle": "Kenapa lampu hantu",
+    "why": "Teater membiarkan satu mentol menyala di pentas kosong sepanjang malam: lampu hantu. Ada yang kata ia untuk keselamatan. Ada yang kata ia supaya hantu teater boleh berlakon. Halaman yang hilang ialah pentas yang gelap; yang ini tetap memasang lampu.",
+    "a11yTitle": "Kebolehcapaian",
+    "a11y": "Jalan keluar datang dahulu dalam halaman dan berfungsi tanpa JavaScript. Semua di pentas boleh dibuat dengan papan kekunci. Pembaca skrin mendapat skrip sebagai teks. Gerakan dikurangkan mematikan semua animasi. Bunyi mati sehingga anda menghidupkannya.",
+    "privacyTitle": "Privasi",
+    "privacy": "Tiada kuki, tiada penjejak, tiada permintaan ke laman lain. Bilangan lawatan dan sepuluh alamat sesat terakhir kekal dalam storan tempatan pelayar anda di bawah kunci understudy.v1.",
+    "offlineTitle": "Luar talian",
+    "offline": "Selepas satu lawatan, service worker menyimpan teater ini dalam pelayar anda, jadi halaman yang hilang masih ada pelakon gantinya bila rangkaian terputus.",
+    "statusTitle": "Kod status",
+    "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis miring atau .html dialih sekali dengan 301."
+  },
+  "searchPage": {
+    "title": "Cari dalam teater",
+    "label": "Cari halaman",
+    "button": "Cari",
+    "all": "Setiap halaman dalam teater",
+    "results": "Halaman yang sepadan dengan “{q}”",
+    "none": "Tiada yang sepadan dengan “{q}”. Setiap halaman dalam teater disenaraikan di bawah.",
+    "descriptions": {
+      "/": "Papan tayangan: apa ini dan cara sesat dengan sengaja.",
+      "/shows": "Program: setiap watak yang dilakonkan pelakon ganti.",
+      "/tickets": "Masuk percuma, peraturan rumah dan privasi.",
+      "/cast": "Siapa yang membuatnya, dan bagaimana AI membantu.",
+      "/notes": "Cara ia berfungsi, kebolehcapaian, luar talian, kod status.",
+      "/search": "Halaman ini."
+    }
+  },
+  "footer": {
+    "built": "Dibina semasa 404 Hackathon oleh haX.baby, 29–30 November 2026.",
+    "source": "Kod sumber",
+    "consoleNote": "Nota pengurus pentas: beberapa watak tiada dalam program. Cuba satu tragedi terkenal. Bukan yang dari Scotland."
+  },
+  "a11y": {
+    "skipToContent": "Langkau ke kandungan"
+  },
+  "titles": {
+    "404": "404 · Halaman ini tiada di sini · The Understudy",
+    "404path": "404: {path} · The Understudy",
+    "/": "The Understudy · 404 teater berhantu",
+    "page": "{page} · The Understudy"
+  }
+}

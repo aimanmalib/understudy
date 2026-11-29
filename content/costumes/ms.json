@@ -1,0 +1,95 @@
+{
+  "_note": "Dialog pelakon ganti dalam setiap kostum (Bahasa Melayu). {title} = perkataan daripada alamat; {n} = nombor; {thing} = apa yang dicari robot.",
+  "lines": {
+    "pricing": [
+      "Selamat datang ke {title}! Tiga pelan, setiap satu lebih telus daripada yang sebelumnya.",
+      "Harga kami sangat kompetitif. Terutamanya kerana ia dilukis dengan pen penanda.",
+      "Asas, Pro dan Korporat. Korporat bermaksud anda tanya hantu."
+    ],
+    "article": [
+      "Cerita hari ini: “{title}”. Saya tulis tadi. Kebanyakannya conteng.",
+      "“{title}”: bacaan lima minit. Empat minit daripadanya ialah jeda dramatik.",
+      "Berita terkini: {title}. Butiran lanjut diperbuat daripada kadbod."
+    ],
+    "login": [
+      "Sila log masuk. Apa-apa nama. Apa-apa kata laluan. Pintunya tetap kadbod.",
+      "Akses diberi! Kepada kosong. Tiada apa-apa di sebalik pintu ini.",
+      "Lupa kata laluan? Saya pun. Saya tak pernah ada satu."
+    ],
+    "shop": [
+      "Satu barang dalam stok: kotak ini. Isinya: harapan.",
+      "Tambah ke troli! Tiada troli. Sayalah trolinya.",
+      "Hari ini sahaja: diskaun seratus peratus untuk semua yang tak wujud."
+    ],
+    "about": [
+      "Tentang kami: kebanyakannya saya. Sayalah seluruh pasukan bila pasukan tak muncul.",
+      "Misi kami: ada di sini setiap kali halaman anda tiada.",
+      "Ditubuhkan sebentar tadi. Ibu pejabat: kepingan kadbod ini."
+    ],
+    "contact": [
+      "Hubungi kami! Telefon: 404-404-404. Ia berdering di sebalik tabir.",
+      "Tulis kepada kami di: kiri pentas, belakang lampu hantu.",
+      "Kami membalas serta-merta. Sentiasa dengan ayat yang sama ini."
+    ],
+    "docs": [
+      "Bab 404: apa yang perlu dibuat bila halaman hilang. Langkah pertama: ambil seorang pelakon ganti.",
+      "Seluruh manual, diringkaskan: halaman tiada di sini, tapi pintu keluar ada.",
+      "Soalan lazim: “Ini betul ke?” Jawapan: kadbod."
+    ],
+    "careers": [
+      "Kami sedang mengambil pekerja! Jawatan: pelakon ganti. Mesti bersedia bila-bila masa ada yang hilang.",
+      "Faedah: satu lampu hantu, kadbod tanpa had, penonton yang sangat setia.",
+      "Mohon secara bersemuka. Ketuk tiga kali."
+    ],
+    "events": [
+      "Acara malam ini: {title}. Pintu tak pernah dibuka. Tempat duduk hanya bayangan.",
+      "Tandakan kalendar anda! Saya yang lukis kalendar itu. Tarikhnya ikut rasa.",
+      "Habis dijual. Juga, tak wujud."
+    ],
+    "generic": [
+      "Selamat datang ke {title}! Ditubuhkan sebentar tadi. Sila kagumi kadbod ini.",
+      "Inilah {title}, halaman rasmi. Rasminya diperbuat daripada kadbod.",
+      "{title}: saya latih seluruh halaman ini dalam masa anda menaipnya."
+    ],
+    "numbers": [
+      "Halaman {n} buku telefon! Setiap nombor di sini sedang sibuk.",
+      "Barang nombor {n}. Dinomborkan dengan penuh kasih. Hilang dengan tragis.",
+      "{n}. Nombor yang baik. Tiada apa-apa tinggal di situ."
+    ],
+    "vault": [
+      "Selamat datang ke peti besi. Di dalamnya tiada {thing}, tiada rahsia, dan seekor hantu yang kesejukan.",
+      "Robot, selamat datang. Sila lap roda anda di tikar.",
+      "Kombinasinya 4-0-4. Ia tetap tak terbuka."
+    ],
+    "self404": [
+      "Malam ini, untuk satu malam sahaja, saya melakonkan… diri saya sendiri. Halaman 404. Watak yang saya dilahirkan untuknya."
+    ],
+    "literal": [
+      "Betul. Memang tak wujud. Terima kasih kerana memeriksa."
+    ],
+    "skull": [
+      "Aduhai, URL yang malang! Aku mengenalinya, Horatio: halaman yang penuh jenaka. Kini ia 404."
+    ],
+    "bear": [
+      "Keluar, dikejar beruang! (Arahan pentas itu betul. Beruangnya pun betul. Yalah, kadbod.)"
+    ],
+    "scottish": [
+      "Anda sebut nama drama Scotland itu di dalam teater! Cepat: keluar, pusing tiga kali, dan ketuk untuk dibenarkan masuk semula."
+    ],
+    "leg": [
+      "Terima kasih! (Sebelah kaki kadbod tercabut.) …Itu cuma peribahasa."
+    ],
+    "ghost": [
+      "Rahsia saya terbongkar. Tolong jangan beritahu pelakon utama."
+    ],
+    "mirror": [
+      "Anda minta pelakon ganti dengan namanya. Tak pernah ada orang minta pelakon ganti."
+    ],
+    "balcony": [
+      "Di manakah engkau, wahai halaman? (Ia tiada di sini. Tak pernah ada.)"
+    ],
+    "offline": [
+      "Ini pelakon ganti, bersiaran dari ingatan pelayar anda. Rangkaian terputus. Persembahan tidak."
+    ]
+  }
+}

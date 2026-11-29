@@ -1,0 +1,80 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { diagnose, prepare } from '../../src/diagnose.js';
+import { pickCostume, costumeLine } from '../../src/costume/index.js';
+import { costumeArt, fitTitle, boardPath } from '../../src/costume/art.js';
+import { contentData, readJson } from './load.js';
+
+const ctx = prepare(contentData());
+const lines = (type) => readJson('content/costumes/en.json').lines[type];
+const dress = (p, opts) => pickCostume(diagnose(p, ctx), opts);
+
+test('the address picks the costume', () => {
+  const cases = {
+    '/pricing': 'pricing', '/our-pricing-plans': 'pricing', '/login': 'login', '/admin/settings': 'login', '/shop/cart': 'shop',
+    '/careers': 'careers', '/events/2026': 'events', '/contact': 'contact', '/docs/api': 'docs', '/about': 'about',
+    '/blog/my-first-post': 'article', '/how-i-learned-to-stop-worrying': 'article', '/tickts': 'generic', '/12345': 'numbers',
+    '/wp-admin': 'vault', '/.env': 'vault', '/404': 'self404', '/this-does-not-exist': 'literal',
+  };
+  for (const [p, type] of Object.entries(cases)) assert.equal(dress(p).type, type, p);
+});
+
+test('secret roles are found, and are not on the programme', () => {
+  const secrets = { '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost', '/understudy': 'mirror', '/romeo': 'balcony' };
+  for (const [p, type] of Object.entries(secrets)) {
+    const c = dress(p);
+    assert.equal(c.type, type, p);
+    assert.equal(c.secret, true, p);
+  }
+  const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
+  for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo']) assert.ok(!programme.includes(word), word);
+});
+
+test('same address, same costume and line; different address, usually different', () => {
+  const a1 = dress('/pricing-for-teams');
+  const a2 = dress('/pricing-for-teams');
+  assert.deepEqual(a1, a2);
+  assert.equal(costumeLine(a1, lines), costumeLine(a2, lines));
+  const seen = new Set(['/pricing-a', '/pricing-b', '/pricing-c', '/pricing-d', '/pricing-e', '/pricing-f'].map((p) => costumeLine(dress(p), lines)));
+  assert.ok(seen.size >= 2);
+});
+
+test('blocked words: no costume, nothing repeated in big letters', () => {
+  const c = dress('/fuck-this-page');
+  assert.equal(c.type, 'blank');
+  const text = costumeArt(c).filter((s) => s.tag === 'text').map((s) => s.text).join(' ');
+  assert.ok(!/fuck/i.test(text));
+});
+
+test('offline gets the radio', () => {
+  assert.equal(dress('/pricing', { offline: true }).type, 'offline');
+});
+
+test('hostile addresses only ever reach text nodes', () => {
+  const nasty = ['/%3Cscript%3Ealert(1)%3C/script%3E', '/%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E', '/javascript:alert(1)', '/blog/%3Csvg%20onload=alert(1)%3E'];
+  for (const p of nasty) {
+    const shapes = costumeArt(dress(p));
+    for (const s of shapes) {
+      for (const [k, v] of Object.entries(s.attrs)) {
+        assert.ok(!/^on/i.test(k), `${p}: attribute ${k}`);
+        assert.ok(!/[<>]/.test(String(v)) || k === 'd', `${p}: ${k}=${v}`);
+      }
+    }
+  }
+});
+
+test('titles fit the cardboard', () => {
+  assert.deepEqual(fitTitle('Pricing', 260, 30, 15), { lines: ['Pricing'], size: 30 });
+  const long = fitTitle('A Very Long Article Title About Many Things', 260, 22, 13);
+  assert.equal(long.lines.length, 2);
+  assert.ok(long.size >= 13 && long.size <= 22);
+  for (const l of long.lines) assert.ok(l.length * long.size * 0.58 <= 262 || long.size === 13);
+});
+
+test('every costume draws something, and the board can tear', () => {
+  for (const type of ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'self404', 'literal', 'skull', 'bear', 'scottish', 'leg', 'ghost', 'mirror', 'balcony', 'offline', 'blank']) {
+    const shapes = costumeArt({ type, title: 'Test Title', seed: `/${type}`, n: '42', thing: 'WordPress' });
+    assert.ok(shapes.length > 4, type);
+  }
+  assert.notEqual(boardPath('/x', false), boardPath('/x', true));
+});
