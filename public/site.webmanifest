@@ -1,0 +1,13 @@
+{
+  "name": "The Understudy",
+  "short_name": "Understudy",
+  "description": "A haunted-theatre 404 page: when a page doesn't show up, its understudy goes on.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0a09",
+  "theme_color": "#0d0a09",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

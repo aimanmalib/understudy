@@ -1,0 +1,95 @@
+{
+  "_note": "What the understudy says in each costume. {title} = words from the address; {n} = a number from it; {thing} = what a robot hoped to find. One line is picked per address, the same one every time for the same address.",
+  "lines": {
+    "pricing": [
+      "Welcome to {title}! Three plans, each more transparent than the last.",
+      "Our prices are very competitive. Mostly because they're drawn in marker.",
+      "Basic, Pro, and Enterprise. Enterprise means you ask the ghost."
+    ],
+    "article": [
+      "Today's story: “{title}”. I wrote it just now. It's mostly squiggles.",
+      "“{title}”: a five-minute read. Four of those minutes are dramatic pauses.",
+      "Breaking news: {title}. Further details are cardboard."
+    ],
+    "login": [
+      "Please sign in. Any username. Any password. The door is still cardboard.",
+      "Access granted! To nothing. There's nothing behind this door.",
+      "Forgot your password? So did I. I never had one."
+    ],
+    "shop": [
+      "One item in stock: this box. Contents: optimism.",
+      "Add to cart! There is no cart. I am the cart.",
+      "Today only: one hundred percent off everything that doesn't exist."
+    ],
+    "about": [
+      "About us: it's mostly me. I'm the whole team when the team doesn't show up.",
+      "Our mission: to be here whenever your page isn't.",
+      "Founded just now. Headquarters: this piece of cardboard."
+    ],
+    "contact": [
+      "Contact us! Phone: 404-404-404. It rings in the wings.",
+      "Write to us at: stage left, behind the ghost light.",
+      "We reply instantly. Always with this exact sentence."
+    ],
+    "docs": [
+      "Chapter 404: what to do when a page is missing. Step one: hire an understudy.",
+      "The whole manual, abridged: the page isn't here, but the exit is.",
+      "Frequently asked question: “Is this real?” Answer: cardboard."
+    ],
+    "careers": [
+      "We're hiring! Role: understudy. Must be available whenever anything is missing.",
+      "Benefits: one ghost light, unlimited cardboard, a very loyal audience.",
+      "Apply in person. Knock three times."
+    ],
+    "events": [
+      "Tonight's event: {title}. Doors open never. Seating is imaginary.",
+      "Mark your calendar! I drew the calendar. The dates are vibes.",
+      "Sold out. Also, not real."
+    ],
+    "generic": [
+      "Welcome to {title}! Established just now. Please admire the cardboard.",
+      "This is {title}, the official page. Officially made of cardboard.",
+      "{title}: I rehearsed this whole page in the time it took you to type it."
+    ],
+    "numbers": [
+      "Page {n} of the phone book! Every number here is busy.",
+      "Item number {n}. Lovingly numbered. Tragically missing.",
+      "{n}. A fine number. Nothing lives there."
+    ],
+    "vault": [
+      "Welcome to the vault. It contains no {thing}, no secrets, and one draughty ghost.",
+      "Robots, welcome. Please wipe your wheels on the mat.",
+      "The combination is 4-0-4. It still doesn't open."
+    ],
+    "self404": [
+      "Tonight, for one night only, I play… myself. The 404 page. A role I was born for."
+    ],
+    "literal": [
+      "Correct. It doesn't. Thank you for checking."
+    ],
+    "skull": [
+      "Alas, poor URL! I knew it, Horatio: a page of infinite jest. Now it's a 404."
+    ],
+    "bear": [
+      "Exit, pursued by a bear! (The stage direction is real. So is the bear. Well, cardboard.)"
+    ],
+    "scottish": [
+      "You said the name of the Scottish play inside a theatre! Quick: step outside, turn around three times, and knock to be let back in."
+    ],
+    "leg": [
+      "Thank you! (A cardboard leg falls off.) …It's an expression."
+    ],
+    "ghost": [
+      "You found me out. Please don't tell the lead."
+    ],
+    "mirror": [
+      "You asked for the understudy by name. Nobody ever asks for the understudy."
+    ],
+    "balcony": [
+      "Wherefore art thou, page? (It isn't here. It never was.)"
+    ],
+    "offline": [
+      "This is the understudy, broadcasting from your browser's memory. The network is off. The show isn't."
+    ]
+  }
+}

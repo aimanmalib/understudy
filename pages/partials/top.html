@@ -1,0 +1,21 @@
+<a class="skip" href="#main">{{i:a11y.skipToContent}}</a>
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="/" aria-label="{{t:meta.siteName}}, {{t:nav.home}}">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="12" r="9" fill="#ffd98a" opacity=".25"/><circle cx="16" cy="12" r="4.5" fill="#fff3cf"/><path d="M16 17v11M11 29h10" stroke="#c9a45c" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand__name">{{t:meta.siteName}}</span>
+    </a>
+    <nav class="top__nav" aria-label="{{t:nav.label}}" data-i18n-label="nav.label">
+      <a href="/shows"{{current:/shows}}>{{i:nav.shows}}</a>
+      <a href="/tickets"{{current:/tickets}}>{{i:nav.tickets}}</a>
+      <a href="/cast"{{current:/cast}}>{{i:nav.cast}}</a>
+      <a href="/notes"{{current:/notes}}>{{i:nav.notes}}</a>
+      <a href="/search"{{current:/search}}>{{i:nav.search}}</a>
+    </nav>
+    <div class="langs" role="group" aria-label="{{t:strip.language}}" data-i18n-label="strip.language" hidden>
+      <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang" data-lang="ms" lang="ms" aria-pressed="false">BM</button>
+      <button type="button" class="lang" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</header>

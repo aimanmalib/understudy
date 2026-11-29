@@ -1,0 +1,11 @@
+{{top}}
+<main id="main" class="page">
+  <h1 class="page__title">{{i:searchPage.title}}</h1>
+  <form class="try" id="search-form" action="/search" method="get" role="search">
+    <label class="try__label" for="search-q">{{i:searchPage.label}}</label>
+    <div class="try__row"><input class="try__input" id="search-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit">{{i:searchPage.button}}</button></div>
+  </form>
+  <h2 class="page__h2" id="results-title">{{i:searchPage.all}}</h2>
+  <ul class="results" id="results">{{allpages}}</ul>
+</main>
+{{footer}}

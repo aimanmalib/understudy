@@ -1,0 +1,155 @@
+<a class="skip" href="#exits" data-i18n="stage.skipShow">{{t:stage.skipShow}}</a>
+<header class="strip" id="strip">
+  <div class="strip__inner">
+    <div class="strip__msg">
+      <p class="strip__code" aria-hidden="true">404</p>
+      <div class="strip__text">
+        <h1 class="strip__title" data-i18n="strip.title">{{t:strip.title}}</h1>
+        <p class="strip__asked" id="asked" hidden><span data-i18n="strip.asked">{{t:strip.asked}}</span> <code class="strip__path" id="asked-path"></code></p>
+        <p class="strip__why" id="why">{{t:strip.generic}}</p>
+      </div>
+    </div>
+    <nav class="exits" id="exits" aria-label="{{t:strip.exits}}" data-i18n-label="strip.exits">
+      <a class="exit exit--best" id="exit-best" href="/" hidden></a>
+      <a class="exit" href="/"><span aria-hidden="true">⌂ </span><span data-i18n="strip.home">{{t:strip.home}}</span></a>
+      <button class="exit" type="button" id="back" hidden><span aria-hidden="true">← </span><span data-i18n="strip.back">{{t:strip.back}}</span></button>
+      <a class="exit" href="/search"><span aria-hidden="true">⌕ </span><span data-i18n="strip.search">{{t:strip.search}}</span></a>
+    </nav>
+    <div class="tools" id="tools" hidden>
+      <button type="button" class="tool" id="sound" aria-pressed="false"><span class="tool__icon" aria-hidden="true"></span><span id="sound-label">{{t:strip.soundOff}}</span></button>
+      <div class="langs" role="group" aria-label="{{t:strip.language}}" data-i18n-label="strip.language">
+        <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang" data-lang="ms" lang="ms" aria-pressed="false">BM</button>
+        <button type="button" class="lang" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="theatre" id="main">
+  <div class="stage-wrap">
+    <a class="exit-sign" id="exit-sign" href="/"><span class="exit-sign__word" data-i18n="stage.exitSign">{{t:stage.exitSign}}</span><span class="exit-sign__to" id="exit-sign-to">{{t:strip.home}}</span></a>
+    <figure class="stage" id="stage" aria-hidden="true">
+      <svg class="stage__svg" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <defs>
+          <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1513"/><stop offset="1" stop-color="#0b0807"/></linearGradient>
+          <linearGradient id="g-apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a281c"/><stop offset="1" stop-color="#1e150f"/></linearGradient>
+          <linearGradient id="g-velvet" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#4e0a15"/><stop offset=".32" stop-color="#8f1a2b"/><stop offset=".5" stop-color="#b3283b"/><stop offset=".68" stop-color="#851626"/><stop offset="1" stop-color="#4e0a15"/></linearGradient>
+          <linearGradient id="g-velvet-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+          <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".62"/><stop offset=".18" stop-color="#ffd58a" stop-opacity=".26"/><stop offset=".55" stop-color="#ffc36b" stop-opacity=".07"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-pool"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-vignette" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+          <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b27a"/><stop offset="1" stop-color="#b48d55"/></linearGradient>
+          <linearGradient id="g-ghost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e7"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
+          <linearGradient id="g-pillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0908"/><stop offset=".8" stop-color="#1d1511"/><stop offset="1" stop-color="#2a1f18"/></linearGradient>
+        </defs>
+
+        <rect width="960" height="640" fill="#0a0807"/>
+        <rect x="70" y="40" width="820" height="440" fill="url(#g-wall)"/>
+        <g class="upstage" stroke="#120c09" stroke-width="2">
+          <polygon points="70,480 890,480 862,446 98,446" fill="#24180f"/>
+          <line x1="98" y1="458" x2="862" y2="458"/><line x1="84" y1="469" x2="876" y2="469"/>
+        </g>
+
+        <g id="actor" class="actor">
+          <g class="ghost" id="ghost">
+            <path class="ghost__body" d="M530 176c-54 0-88 42-88 98v190l18-14 20 16 18-15 18 16 18-16 18 16 18-16 18 15 20-16 18 14V274c0-56-34-98-88-98z" fill="url(#g-ghost)" opacity=".94"/>
+            <ellipse class="ghost__eye" cx="511" cy="224" rx="6.5" ry="10" fill="#1d1613"/>
+            <ellipse class="ghost__eye" cx="549" cy="224" rx="6.5" ry="10" fill="#1d1613"/>
+            <ellipse class="ghost__blush" cx="497" cy="246" rx="9" ry="4" fill="#e7a3a3"/>
+            <ellipse class="ghost__blush" cx="563" cy="246" rx="9" ry="4" fill="#e7a3a3"/>
+          </g>
+          <g id="flat" class="flat" transform="translate(380 244)">
+            <path class="flat__board" id="flat-board" d="M0 4 L300 0 L302 228 L-2 230 Z" fill="url(#g-card)" stroke="#8a6a3e" stroke-width="2"/>
+            <g id="costume-art" class="costume-art"></g>
+          </g>
+          <g class="hands">
+            <ellipse cx="378" cy="300" rx="13" ry="16" fill="#efe9dd"/>
+            <ellipse cx="682" cy="300" rx="13" ry="16" fill="#efe9dd"/>
+          </g>
+        </g>
+
+        <g id="curtain" class="curtain">
+          <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet)"/>
+          <rect x="70" y="40" width="820" height="442" fill="url(#g-velvet-shade)"/>
+          <line x1="480" y1="40" x2="480" y2="482" stroke="#2c050b" stroke-width="4"/>
+          <rect x="70" y="474" width="820" height="8" fill="#c9a45c" opacity=".85"/>
+        </g>
+
+        <path class="pelmet" d="M0 0H960V58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0Z" fill="#6d0f1d"/>
+        <path d="M960 58q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0q-40 30-80 0" fill="none" stroke="#c9a45c" stroke-width="3"/>
+        <rect x="0" y="0" width="70" height="640" fill="url(#g-pillar)"/>
+        <rect x="890" y="0" width="70" height="640" fill="url(#g-pillar)" transform="matrix(-1 0 0 1 1850 0)"/>
+
+        <rect x="0" y="482" width="960" height="118" fill="url(#g-apron)"/>
+        <g stroke="#140d09" stroke-width="2" opacity=".9">
+          <line x1="0" y1="506" x2="960" y2="506"/><line x1="0" y1="533" x2="960" y2="533"/><line x1="0" y1="563" x2="960" y2="563"/>
+          <line x1="140" y1="482" x2="140" y2="506"/><line x1="420" y1="482" x2="420" y2="506"/><line x1="760" y1="482" x2="760" y2="506"/>
+          <line x1="260" y1="506" x2="260" y2="533"/><line x1="610" y1="506" x2="610" y2="533"/><line x1="880" y1="506" x2="880" y2="533"/>
+          <line x1="90" y1="533" x2="90" y2="563"/><line x1="470" y1="533" x2="470" y2="563"/><line x1="720" y1="533" x2="720" y2="563"/>
+          <line x1="330" y1="563" x2="330" y2="600"/><line x1="660" y1="563" x2="660" y2="600"/>
+        </g>
+        <rect x="0" y="600" width="960" height="10" fill="#3f2c1f"/>
+        <rect x="0" y="610" width="960" height="30" fill="#050403"/>
+
+        <g id="easel" class="easel">
+          <line x1="772" y1="420" x2="752" y2="596" stroke="#2b211a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="852" y1="420" x2="872" y2="596" stroke="#2b211a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="812" y1="420" x2="812" y2="590" stroke="#231b15" stroke-width="5" stroke-linecap="round"/>
+          <rect x="744" y="386" width="136" height="156" rx="3" fill="#ebe3d2" stroke="#2c221b" stroke-width="4"/>
+          <text x="812" y="412" class="easel__tonight" text-anchor="middle" id="easel-tonight">TONIGHT</text>
+          <line x1="762" y1="422" x2="862" y2="422" stroke="#8a1426" stroke-width="1.5"/>
+          <text x="812" y="450" class="easel__path" text-anchor="middle" id="easel-path">/ . . .</text>
+          <text x="812" y="505" class="easel__code" text-anchor="middle">404</text>
+          <text x="812" y="528" class="easel__by" text-anchor="middle" id="easel-by">performed by the understudy</text>
+        </g>
+
+        <g id="ghostlight" class="ghostlight">
+          <ellipse class="glow glow--pool" cx="250" cy="592" rx="230" ry="34" fill="url(#g-pool)"/>
+          <circle class="glow glow--air" cx="250" cy="392" r="250" fill="url(#g-glow)"/>
+          <g stroke="#2d2622" stroke-width="6" stroke-linecap="round">
+            <line x1="250" y1="528" x2="214" y2="598"/><line x1="250" y1="528" x2="286" y2="598"/><line x1="250" y1="528" x2="252" y2="600"/>
+          </g>
+          <rect x="246" y="410" width="8" height="122" rx="3" fill="#3a322d"/>
+          <rect x="238" y="404" width="24" height="12" rx="3" fill="#4a403a"/>
+          <circle class="bulb" cx="250" cy="388" r="13" fill="#fff6dc"/>
+          <path d="M245 392q5-10 10 0" fill="none" stroke="#ffb53d" stroke-width="2"/>
+          <g fill="none" stroke="#5b514a" stroke-width="2.2">
+            <circle cx="250" cy="386" r="21"/>
+            <path d="M229 386h42M250 365v42M235 371l30 30M265 371l-30 30"/>
+          </g>
+          <g class="motes" fill="#ffe7b8">
+            <circle cx="214" cy="344" r="1.6"/><circle cx="292" cy="320" r="1.2"/><circle cx="268" cy="452" r="1.4"/>
+            <circle cx="198" cy="420" r="1"/><circle cx="318" cy="396" r="1.3"/><circle cx="236" cy="300" r="1.1"/>
+          </g>
+        </g>
+
+        <rect width="960" height="640" fill="url(#g-vignette)" pointer-events="none"/>
+      </svg>
+    </figure>
+  </div>
+
+  <section class="book" aria-labelledby="book-title">
+    <div class="book__page">
+      <h2 class="book__title" id="book-title" data-i18n="stage.promptbook">{{t:stage.promptbook}}</h2>
+      <ol class="script" id="script">
+        <li class="line line--act" data-i18n="script.act">{{t:script.act}}</li>
+        <li class="line line--dir" data-i18n="script.dark">{{t:script.dark}}</li>
+      </ol>
+      <div class="book__actions" id="actions" hidden>
+        <button type="button" class="btn btn--knock" id="knock"><span class="knocks" aria-hidden="true"><i></i><i></i><i></i></span><span id="knock-label">{{t:stage.knock}}</span></button>
+        <button type="button" class="btn btn--quiet" id="pull" hidden>{{t:stage.pull}}</button>
+      </div>
+      <p class="book__hint" id="knock-hint" data-i18n="stage.knockHint">{{t:stage.knockHint}}</p>
+      <form class="marker" id="marker" action="/search" method="get" role="search" hidden>
+        <label class="marker__label" for="marker-q" data-i18n="stage.markerLabel">{{t:stage.markerLabel}}</label>
+        <div class="marker__row"><input class="marker__input" id="marker-q" name="q" type="search" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="stage.markerGo">{{t:stage.markerGo}}</button></div>
+      </form>
+      <div class="curtain-call" id="curtain-call" hidden>
+        <h3 class="curtain-call__title" data-i18n="stage.curtainCall">{{t:stage.curtainCall}}</h3>
+        <ol class="curtain-call__list" id="curtain-call-list"></ol>
+      </div>
+    </div>
+  </section>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+</main>
+{{footer}}

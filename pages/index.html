@@ -1,0 +1,26 @@
+{{top}}
+<main id="main" class="page page--playbill">
+  <div class="playbill">
+    <p class="playbill__kicker">{{i:playbill.kicker}}</p>
+    <h1 class="playbill__title">{{i:playbill.title}}</h1>
+    <p class="playbill__tagline">{{i:meta.tagline}}</p>
+    <div class="playbill__rule" aria-hidden="true"></div>
+    <p class="playbill__lede">{{i:playbill.lede}}</p>
+    <div class="playbill__actions">
+      <a class="btn btn--knock" id="get-lost" href="/the-velvet-ledger">{{i:playbill.getLost}}</a>
+    </div>
+    <form class="try" id="try" action="/search" method="get">
+      <label class="try__label" for="try-q">{{i:playbill.tryLabel}}</label>
+      <div class="try__row"><span class="try__slash" aria-hidden="true">{{origin-host}}/</span><input class="try__input" id="try-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tickts"><button class="btn" type="submit">{{i:playbill.tryButton}}</button></div>
+    </form>
+  </div>
+  <section class="sheet" aria-labelledby="sugg-title">
+    <h2 class="sheet__title" id="sugg-title">{{i:playbill.suggestionsTitle}}</h2>
+    <ul class="suggestions">{{suggestions}}</ul>
+  </section>
+  <section class="sheet" aria-labelledby="rules-title">
+    <h2 class="sheet__title" id="rules-title">{{i:playbill.rulesTitle}}</h2>
+    <ul class="rules">{{list:playbill.rules}}</ul>
+  </section>
+</main>
+{{footer}}

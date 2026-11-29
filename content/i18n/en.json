@@ -1,0 +1,297 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "meta": {
+    "siteName": "The Understudy",
+    "tagline": "When a page doesn't show up, its understudy goes on.",
+    "description": "A haunted-theatre 404 page. When a page doesn't show up, its understudy goes on in a cardboard costume, explains what went wrong with the address, and points to the way out."
+  },
+  "pages": {
+    "/": "the playbill",
+    "/shows": "Shows",
+    "/tickets": "Tickets",
+    "/cast": "Cast & crew",
+    "/notes": "Director's notes",
+    "/search": "Search"
+  },
+  "nav": {
+    "label": "Theatre",
+    "home": "Playbill",
+    "shows": "Shows",
+    "tickets": "Tickets",
+    "cast": "Cast",
+    "notes": "Notes",
+    "search": "Search"
+  },
+  "strip": {
+    "code": "404",
+    "title": "This page isn't here.",
+    "asked": "You asked for",
+    "generic": "The address you typed doesn't match any page on this site.",
+    "exits": "Ways out",
+    "goTo": "Go to {page}",
+    "home": "Home",
+    "back": "Back",
+    "search": "Search",
+    "soundOn": "Sound: on",
+    "soundOff": "Sound: off",
+    "language": "Language"
+  },
+  "why": {
+    "encoding": "The address has a broken “%” code in it, so it can't be read as the name of a page.",
+    "self404": "You asked for the 404 page by name. This is it, and because it isn't a real page, the status is still 404.",
+    "literal": "Correct: “{seg}” doesn't exist. Thank you for checking.",
+    "jsValue": "“{seg}” is what code writes when a value is missing. Somewhere, a link was built out of nothing.",
+    "testWord": "Testing, testing. The test passed: “{seg}” isn't a page here, and the status code says 404.",
+    "bot": "This is a robot's knock. Scripts try “/{seg}” on every website, hoping to find {thing}. There's none of that here. If you're a person: hello.",
+    "emoji": "Page names here are plain letters and dashes, so no page is called “{seg}”. Lovely name, though.",
+    "nonAscii": "Page names here use plain English letters, so “{seg}” doesn't match any of them.",
+    "tooLong": "That address is {n} characters long. The longest real one here is {longest}.",
+    "trailingJunk": "A stray “{ch}” came along when this link was copied. Without it, you'd be on {page}.",
+    "extension": "Pages here don't end in “.{ext}”. The page you're after is {page}.",
+    "extensionUnknown": "This site doesn't run {tech}, so nothing here ends in “.{ext}”.",
+    "case": "Addresses here are lowercase: “{seg}” and “{lower}” are different doors.",
+    "doubleSlash": "There's a double slash in the address, as if a step went missing. Without it, you'd be on {page}.",
+    "deepPath": "{prefix} exists, but nothing lives at “{rest}” underneath it. The trail goes cold after {prefix}.",
+    "deepSynonym": "There's no “{head}” section here. The closest thing on this site is {page}.",
+    "plural": "Close: the page is {page}, not “{seg}”.",
+    "synonym": "This site doesn't use the name “{seg}”. What you're after is probably {page}.",
+    "synonymWord": "No page is called “{seg}”, but “{word}” lives at {page} on this site.",
+    "absent": "This site has no “{seg}”. It's a small site: six pages, no accounts, no back office.",
+    "typo": {
+      "missing": "One letter went missing: “{seg}” is one “{char}” short of “{target}”.",
+      "extra": "One letter too many: “{seg}” has an extra “{char}”. You probably meant “{target}”.",
+      "transpose": "Two letters swapped places: “{seg}” should be “{target}”.",
+      "wrong": "One letter is off: “{seg}” has a “{char}” where “{target}” has a “{want}”.",
+      "near": "“{seg}” is a few letters away from “{target}”. That's probably the page you meant."
+    },
+    "aliasNote": "Here, “{target}” lives at {page}.",
+    "numbers": "Just a number. If it was an ID, whatever it pointed to isn't here.",
+    "mash": "That looks like a hand landed on the keyboard. No judgement: it happens.",
+    "deepUnknown": "None of the {depth} parts of this address match a page here.",
+    "unknown": "No page here has ever been called “{seg}”. It may have moved, never existed, or been mistyped.",
+    "offline": "You're offline, and this address wasn't saved for offline use. Pages you've already visited still open.",
+    "blockedWord": "No page here goes by that name."
+  },
+  "pageRef": "{name} ({path})",
+  "stage": {
+    "label": "The stage",
+    "promptbook": "Prompt book",
+    "knock": "Knock three times",
+    "knockAgain": "Knock again ({n} of 3)",
+    "knockHint": "In old theatres, three knocks on the stage floor start the show.",
+    "pull": "Pull the costume off",
+    "putBack": "Let it try again",
+    "forget": "Forget me",
+    "forgotten": "Forgotten. The understudy has never met you.",
+    "skipShow": "Skip the show",
+    "exitSign": "EXIT",
+    "stageDoor": "Stage door: {page}",
+    "tonight": "Tonight",
+    "performedBy": "performed by the understudy",
+    "markerLabel": "You write the scene: type a page to look for",
+    "markerGo": "Look",
+    "curtainCall": "Curtain call: tonight's lost addresses",
+    "curtainCallEmpty": "Nobody else got lost tonight. Just you.",
+    "leadsTo": "leads to",
+    "secretFound": "A secret role. It isn't on the programme."
+  },
+  "script": {
+    "act": "ACT I, SCENE 404.",
+    "dark": "(The house is dark. A single ghost light burns on the empty stage.)",
+    "knock1": "(A knock echoes through the empty theatre.)",
+    "knock2": "(A second knock. Something stirs in the wings.)",
+    "knock3": "(The third knock. The curtain rises.)",
+    "enter": "(THE UNDERSTUDY glides on, wearing a cardboard {costume}.)",
+    "who": "THE UNDERSTUDY",
+    "whisper": "(dropping the act, to you)",
+    "points": "(The understudy points a sleeve at the stage door.)",
+    "exit": "EXIT → {page}",
+    "pulled": "(The cardboard falls flat. Behind it, there was never a page.)",
+    "pulledLine": "Fine. It's a 404. But it was a good 404, wasn't it?",
+    "blocked": "(The understudy looks at the address, and declines to wear that one.)",
+    "visit2": "(The understudy recognises you.) You again? The cardboard is getting soft, but the show goes on.",
+    "visit3": "(A corner of the costume tears off and drifts into the pit.) Third time tonight. The cardboard is losing.",
+    "visit4": "(The understudy hands you a marker.) You know this stage better than I do by now. You write the scene.",
+    "visit5": "(The house lights come up halfway.) You've been lost here {n} times tonight. Curtain call.",
+    "offline": "(The network missed its cue. The understudy carries on from memory.)",
+    "restored": "(The understudy picks the cardboard back up, brushes it off, and carries on.)"
+  },
+  "costumes": {
+    "pricing": "pricing page",
+    "article": "article",
+    "login": "sign-in page",
+    "shop": "shop",
+    "about": "about page",
+    "contact": "contact page",
+    "docs": "help page",
+    "careers": "careers page",
+    "events": "events page",
+    "generic": "home page",
+    "numbers": "numbered page",
+    "vault": "bank vault",
+    "self404": "404 page",
+    "literal": "page that does not exist",
+    "skull": "skull",
+    "bear": "bear costume",
+    "scottish": "crown",
+    "leg": "leg",
+    "ghost": "ghost costume",
+    "mirror": "mirror",
+    "balcony": "balcony",
+    "offline": "radio"
+  },
+  "playbill": {
+    "kicker": "Now playing at every missing address",
+    "title": "The Understudy",
+    "lede": "When a page doesn't show up, the theatre goes dark and the ghost light stays on. Then the understudy goes on: a ghost who has learned every page that was never written, and performs it in cardboard.",
+    "getLost": "Get lost",
+    "tryLabel": "Try an address that doesn't exist",
+    "tryButton": "Go",
+    "suggestionsTitle": "Tonight's suggestions",
+    "rulesTitle": "House rules",
+    "rules": [
+      "Every missing address answers with a real 404 status.",
+      "The way out is always on the first screen: home, back, search, and the closest real page.",
+      "Works without JavaScript, with a keyboard, with a screen reader, with reduced motion, and offline.",
+      "No cookies, no trackers, no accounts."
+    ]
+  },
+  "showsPage": {
+    "title": "Tonight's programme",
+    "lede": "The understudy reads the address you typed and picks a costume to match. Here's the repertoire.",
+    "roles": [
+      [
+        "The Pricing Page",
+        "Three plans, each drawn in marker."
+      ],
+      [
+        "The Article",
+        "Headline from your address. The rest is squiggles."
+      ],
+      [
+        "The Sign-in Door",
+        "Accepts any password. Opens onto nothing."
+      ],
+      [
+        "The Shop",
+        "One item in stock: a box."
+      ],
+      [
+        "The About Page",
+        "The whole team is one ghost."
+      ],
+      [
+        "The Contact Page",
+        "Phone 404-404-404. It rings in the wings."
+      ],
+      [
+        "The Help Page",
+        "Chapter 404: what to do when a page is missing."
+      ],
+      [
+        "The Careers Page",
+        "Now hiring: understudies."
+      ],
+      [
+        "The Events Page",
+        "Doors open never."
+      ],
+      [
+        "The Home Page of Somewhere Else",
+        "For words nobody has used before."
+      ],
+      [
+        "A Number",
+        "Every number here is busy."
+      ],
+      [
+        "The Vault",
+        "Reserved for robots looking for WordPress."
+      ]
+    ],
+    "secret": "A few roles are kept off the programme. Curious people find them."
+  },
+  "ticketsPage": {
+    "title": "Tickets",
+    "lede": "Free. You're already in.",
+    "rules": [
+      "No cookies, no trackers, no accounts, no analytics.",
+      "The theatre remembers only how many times you got lost, and where. That memory stays in your own browser, under one key, and the Forget me button erases it.",
+      "Box office hours: whenever a page is missing."
+    ]
+  },
+  "castPage": {
+    "title": "Cast & crew",
+    "cast": [
+      [
+        "The Understudy",
+        "every page that doesn't exist"
+      ],
+      [
+        "The Ghost Light",
+        "itself, every night since the theatre went dark"
+      ],
+      [
+        "The Stage Door",
+        "the way out"
+      ]
+    ],
+    "crewTitle": "Crew",
+    "director": "Directed by Aiman Malib",
+    "aiTitle": "AI assistance",
+    "ai": "Claude (Anthropic) helped write the plan before kickoff. During the event, Claude Code (Anthropic's coding agent, model Claude Opus 5.5) wrote the code, the tests, the page copy and the Malay and Hindi translations, following that plan. Aiman Malib chose the idea and the haunted-theatre world. No AI runs on the live site: every line the understudy says comes from files in the public repository.",
+    "creditsTitle": "Open source",
+    "credits": "Served by nginx. Built with esbuild. Tested with Playwright and axe-core. Everything you see on stage is drawn in code: no images, fonts or sounds are downloaded."
+  },
+  "notesPage": {
+    "title": "Director's notes",
+    "how": "How it works",
+    "steps": [
+      "The server answers every missing address with status 404 and this theatre.",
+      "The page reads the address and works out what most likely went wrong: a missing letter, a swapped pair, a stray bracket from a chat message, a robot looking for WordPress.",
+      "It finds the closest real page and puts it on the first screen as the way out.",
+      "Then the understudy dresses up as the page you wanted, in cardboard, and performs it. Pull the costume off and the plain 404 is underneath."
+    ],
+    "whyTitle": "Why a ghost light",
+    "why": "Theatres leave one bare bulb burning on the empty stage overnight, the ghost light. Some say it's for safety. Some say it's so the theatre's ghosts can perform. A missing page is a dark stage; this one keeps the light on.",
+    "a11yTitle": "Accessibility",
+    "a11y": "The way out comes first in the page and works without JavaScript. Everything on stage can be done with a keyboard. Screen readers get the script as text. Reduced motion turns off every animation. Sound is off until you turn it on.",
+    "privacyTitle": "Privacy",
+    "privacy": "No cookies, no trackers, no requests to other sites. A visit count and the last ten lost addresses stay in your browser's local storage under the key understudy.v1.",
+    "offlineTitle": "Offline",
+    "offline": "After one visit, a service worker keeps the theatre in your browser, so a missing page still has an understudy when the network is gone.",
+    "statusTitle": "Status codes",
+    "status": "Real pages answer 200. Every missing address answers 404, including /404 itself. Addresses with a trailing slash or .html on a real page redirect once with 301."
+  },
+  "searchPage": {
+    "title": "Search the theatre",
+    "label": "Look for a page",
+    "button": "Search",
+    "all": "Every page in the theatre",
+    "results": "Pages matching “{q}”",
+    "none": "Nothing matches “{q}”. Every page in the theatre is listed below.",
+    "descriptions": {
+      "/": "The playbill: what this is and how to get lost on purpose.",
+      "/shows": "The programme: every role the understudy plays.",
+      "/tickets": "Free entry, house rules and privacy.",
+      "/cast": "Who made this, and how AI helped.",
+      "/notes": "How it works, accessibility, offline, status codes.",
+      "/search": "This page."
+    }
+  },
+  "footer": {
+    "built": "Built during the 404 Hackathon by haX.baby, 29–30 November 2026.",
+    "source": "Source code",
+    "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy. Not the Scottish one."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "titles": {
+    "404": "404 · This page isn't here · The Understudy",
+    "404path": "404: {path} · The Understudy",
+    "/": "The Understudy · a haunted-theatre 404",
+    "page": "{page} · The Understudy"
+  }
+}
