@@ -23,6 +23,23 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
 keyboard, reduced motion and offline.
 
+### Medium (about 200 words, if the form's field is short)
+
+Haunted, "The Last Transmission". My lost destination is a theatre that broadcast its plays live on the radio until
+the night it went dark. Its ghost is the understudy, the actor who goes on when the lead doesn't show up.
+
+The first screen says in plain words what went wrong (a missing letter, a stray bracket from a chat message, wrong
+capitals, a robot looking for WordPress, a status code) and puts the closest real page next to Home, Back and Search.
+If a typo could mean two pages, both are offered. Nobody has to play along to get home.
+
+If you want the show, knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the
+page you asked for, in cardboard, built from your address. Then it drops the act and points to the stage door, and
+the ghost light starts flickering the way out in Morse, the way the station signed off. Thirty-five roles (eighteen
+secret), a lighting desk, a call board for the next lost visitor, three languages.
+
+Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 40 unit tests
+and 27 browser tests, zero axe violations.
+
 ### Full (about 410 words)
 
 World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
