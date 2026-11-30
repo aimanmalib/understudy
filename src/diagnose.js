@@ -269,6 +269,7 @@ export function diagnose(rawPath, ctx) {
   if (ctx.absent.has(seg)) return done('absent', { seg: typedHead }, '/');
   if (ctx.synonymOf.has(seg)) return done('synonym', { seg: typedHead }, ctx.synonymOf.get(seg));
 
+  if (parts.length === 1 && SELF_404.has(seg)) return done('self404'); // "/404." copied from a sentence, "/404)"
   if (/^\d+$/.test(seg)) {
     return STATUS_CODES[seg] ? done('statusCode', { code: seg, name: STATUS_CODES[seg] }) : done('numbers', { seg: typedHead });
   }

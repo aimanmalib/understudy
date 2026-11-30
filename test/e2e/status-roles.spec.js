@@ -40,6 +40,23 @@ for (const role of ROLES) {
   });
 }
 
+// Copied out of a sentence, a code keeps its full stop ("try /451."), or arrives with an ending: the strip already read
+// the code through it, and the costume has to play the same code, not "Item number 451..".
+test('a code with a full stop or an ending after it still plays its own role, and /404. is the 404 page', async ({ page }) => {
+  test.setTimeout(60_000);
+  const problems = watch(page);
+  for (const [path, code] of [['/451.', '451'], ['/500.html', '500']]) {
+    expect((await page.goto(path)).status()).toBe(404);
+    await expect(page.locator('#why')).toContainText(`${code} is an HTTP status code`);
+    await knockThrice(page);
+    await expect(page.locator('#costume-art text').first()).toHaveText(code);
+    await expect(page.locator('#stage')).toHaveClass(/is-secret/);
+  }
+  await page.goto('/404.');
+  await expect(page.locator('#why')).toContainText('You asked for the 404 page by name');
+  expect(problems).toEqual([]);
+});
+
 test('the meaning follows the language, and Devanagari is never letter-spaced', async ({ page }) => {
   await page.goto('/503');
   await page.locator('.lang[data-lang="hi"]').click();
