@@ -33,6 +33,16 @@ test.describe('status codes', () => {
     expect(missing.length).toBeGreaterThanOrEqual(60);
   });
 
+  test('a very long address is still a 404 with the theatre, past the 8 KB a server allows by default', async ({ request }) => {
+    for (const length of [9_000, 100_000]) {
+      const long = `/${'lost-'.repeat(length / 5)}`;
+      const res = await request.get(at(long), { maxRedirects: 0 });
+      expect(res.status(), `${length} characters`).toBe(404);
+      expect(await res.text(), `${length} characters`).toContain('id="stage"');
+      expect((await request.head(at(long), { maxRedirects: 0 })).status(), `HEAD, ${length} characters`).toBe(404);
+    }
+  });
+
   test('HEAD on a missing address is 404 too', async ({ request }) => {
     const res = await request.head('/not-a-page-at-all', { maxRedirects: 0 });
     expect(res.status()).toBe(404);
