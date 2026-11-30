@@ -264,7 +264,7 @@ scripts/      build.mjs (esbuild), images.mjs (icons and the social card from th
 deploy/       nginx.conf, headers.inc, Dockerfile
 test/unit/    node:test; test/e2e/: Playwright
 docs/         decisions/, MEASURED.md, media/
-.pagar/       the author's build-standards baseline (file sizes, duplicates), read by his own tooling
+.pagar/       the author's build-standards baseline (file sizes, duplicates), read by the author's own tooling
 ```
 
 ## Limitations
