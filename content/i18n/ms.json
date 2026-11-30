@@ -498,6 +498,9 @@
     "looking": "Lampu sorot kini {place}.",
     "found": "Dijumpai {place}, dalam {seconds} saat.",
     "revealed": "Rupa-rupanya ia {place} sejak tadi, bernafas perlahan-lahan.",
+    "best": "Masa terbaik anda: {best} saat.",
+    "newBest": "Masa terbaik anda setakat ini: sebelum ini {best} saat.",
+    "firstBest": "Itulah masa yang perlu dikalahkan.",
     "clue": {
       "lost": "Cari “{piece}” yang ditulis dengan kapur di pentas: huruf yang tercicir daripada alamat anda. Pelakon ganti menyorok di dekatnya.",
       "swapped": "Cari “{piece}” yang ditulis dengan kapur di pentas: huruf yang tertukar tempat dalam alamat anda. Pelakon ganti menyorok di dekatnya.",

@@ -498,6 +498,9 @@
     "looking": "The spot is {place}.",
     "found": "Found {place}, in {seconds} seconds.",
     "revealed": "It was {place} all along, breathing quietly.",
+    "best": "Your best: {best} seconds.",
+    "newBest": "Your best yet: it was {best} seconds.",
+    "firstBest": "That is the time to beat.",
     "clue": {
       "lost": "Look for “{piece}” chalked on the boards: the letter your address lost. The understudy hides near it.",
       "swapped": "Look for “{piece}” chalked on the boards: the letters your address swapped. The understudy hides near it.",

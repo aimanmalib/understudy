@@ -40,7 +40,7 @@ addBeats({ huntFound: ['hunt.foundDir', 'hunt.foundLine'], huntGaveUp: ['hunt.ga
 
 const make = (tag, className, props) => Object.assign(document.createElement(tag), { className, ...props });
 
-export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ }) {
+export function wireHunt({ i18n, t, memory, sound, state, stage, remember, verdict, $ }) {
   const box = $('play-hunt');
   const svg = stage?.querySelector('svg');
   if (!box || !svg) return;
@@ -199,8 +199,15 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     intro.hidden = startBtn.hidden = on;
     control.hidden = giveUpBtn.hidden = help.hidden = clueLine.hidden = hint.hidden = !on;
     result.hidden = on || !outcome;
-    if (outcome) result.textContent = t(outcome[0] ? 'hunt.revealed' : 'hunt.found', { place: t(`hunt.places.${outcome[1]}`), seconds: outcome[2] });
+    if (outcome) result.textContent = resultText(...outcome);
     if (on) showHint();
+  }
+
+  // "Found behind the easel, in 4 seconds. Your best: 3 seconds." The best is this visitor's, kept in this browser.
+  function resultText(gaveUp, where, seconds, best) {
+    const text = t(gaveUp ? 'hunt.revealed' : 'hunt.found', { place: t(`hunt.places.${where}`), seconds });
+    if (gaveUp) return text;
+    return `${text} ${best ? t(seconds < best ? 'hunt.newBest' : 'hunt.best', { best }) : t('hunt.firstBest')}`;
   }
 
   function start() {
@@ -254,6 +261,11 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     hiding = dwell = null;
     last = place;
     outcome = [gaveUp, place, Math.max(1, Math.round((performance.now() - at) / 1000))];
+    if (!gaveUp) {
+      const best = memory?.load().huntBest ?? null;
+      if (!best || outcome[2] < best) memory?.set('huntBest', outcome[2]);
+      outcome.push(best);
+    }
     spot.setAttribute('transform', `translate(${tx} ${ty})`);
     face.classList.add('is-lit');
     cue.textContent = '';

@@ -83,7 +83,7 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   for (const key of keysTo({ x: 480, y: 300 }, await face(page))) await page.keyboard.press(key);
   await expect(hint).toHaveText(/^Hot: something is breathing\./);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
+  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
   await expect(page.locator('.hunt__result')).toBeFocused();
   await expect.poll(said).toMatch(/Found .+, in \d+ seconds\./);
   await expect(page.locator('#script')).toContainText('The understudy climbs back into its costume and bows');
@@ -172,6 +172,41 @@ test('from the second round it slips away once when the light comes close and mo
   expect(problems).toEqual([]);
 });
 
+test('a best time per visitor: kept in this browser, shown with each find, still there on the next visit', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  const result = page.locator('.hunt__result');
+  // Straight to the face and Enter (the light never comes close and moves on, so it stays put in the second round).
+  const findIt = async () => {
+    for (const key of keysTo({ x: 480, y: 300 }, await face(page))) await page.keyboard.press(key);
+    await page.keyboard.press('Enter');
+  };
+  const kept = () => page.evaluate(() => {
+    for (const key of Object.keys(localStorage)) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key));
+        if (v && 'huntBest' in v) return v.huntBest;
+      } catch { /* not the theatre's memory */ }
+    }
+    return null;
+  });
+  await findIt();
+  await expect(result).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
+  const first = await kept();
+  expect(first).toBeGreaterThan(0);
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0);
+  await press(page, 'Play again');
+  await findIt();
+  await expect(result).toHaveText(/^Found .+, in \d+ seconds\. (Your best: \d+ seconds|Your best yet: it was \d+ seconds)\.$/);
+  const best = await kept();
+  expect(best).toBeLessThanOrEqual(first);
+  // Another missing page, another visit: the best time is still there.
+  await page.goto('/tikcets');
+  await expect(page.locator('#stage')).toBeVisible();
+  expect(await kept()).toBe(best);
+  expect(problems).toEqual([]);
+});
+
 test('pointer or finger: the spot follows, a miss says so, a click or tap on the face finds it', async ({ page, hasTouch }) => {
   const problems = watch(page);
   await page.goto('/tickts');
@@ -190,7 +225,7 @@ test('pointer or finger: the spot follows, a miss says so, a click or tap on the
   await expect(page.locator('#stage')).toHaveClass(/is-hunting/);
   if (touch) await page.touchscreen.tap(client.x, client.y);
   else await page.mouse.click(client.x, client.y);
-  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
+  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
   // The lights come up, the understudy bows, and the stage is exactly as it was.
   await expect.poll(() => stageState(page), { timeout: 5_000 }).toEqual(before);
   await expect(page.locator('.hunt-hider')).toHaveCount(0);
