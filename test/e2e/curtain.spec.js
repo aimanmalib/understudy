@@ -205,3 +205,15 @@ test('Tickets after arriving through the stage door: no accessibility violations
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   expect(problems).toEqual([]);
 });
+
+// The whisper hangs from the curtain seam, so only the stage's left half is free for it. A long word that can't break
+// ("/supercalifragilistic…?") made it wider than that, and the stage cut off the first letter of every line.
+test('phone: a long address in the whisper wraps inside the stage, with no letter cut off', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/supercalifragilisticexpialidocious'); // a first visit: the whisper only comes before the first show
+  const psst = page.locator('#psst');
+  await expect(psst).toBeVisible({ timeout: 6_000 });
+  await page.waitForTimeout(700); // its entrance, a short slide from the seam, is over
+  const [bubble, stage] = [await psst.boundingBox(), await page.locator('#stage').boundingBox()];
+  expect(bubble.x).toBeGreaterThanOrEqual(stage.x);
+});
