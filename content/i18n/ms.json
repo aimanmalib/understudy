@@ -232,6 +232,7 @@
     "tryLabel": "Cuba satu alamat yang tak wujud",
     "tryButton": "Pergi",
     "suggestionsTitle": "Cadangan malam ini",
+    "lostTitle": "Sesat di sini malam ini",
     "rulesTitle": "Peraturan rumah",
     "rules": [
       "Setiap alamat yang hilang menjawab dengan status 404 yang sebenar.",

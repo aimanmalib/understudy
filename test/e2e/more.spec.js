@@ -146,3 +146,13 @@ test('keep your ticket stub: tonight\'s show at this address, saved as a file', 
   await expect(page.locator('#share-status')).toContainText('ticket stub');
   await download.saveAs('test-results/ticket-tickts.svg');
 });
+
+test('the playbill lists the addresses you lost tonight, and where each one leads', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#home-lost')).toBeHidden();
+  await page.goto('/tickts');
+  await page.goto('/');
+  await expect(page.locator('#home-lost')).toBeVisible();
+  await expect(page.locator('#home-lost-list li').first()).toContainText('/tickts leads to Tickets');
+  await expect(page.locator('#home-lost-list a').first()).toHaveAttribute('href', '/tickets');
+});

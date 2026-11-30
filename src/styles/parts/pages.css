@@ -91,3 +91,6 @@
 /* Hints for the secret roles not found yet, on the programme. */
 .secret-hints__title { margin: 18px 0 6px; color: var(--bone-dim); }
 .secret-hints { margin: 0; padding-left: 1.2em; color: var(--bone-dim); font: italic 1rem/1.6 var(--serif); }
+/* The addresses you lost tonight, on the playbill (from this browser's memory only). */
+.home-lost__list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.home-lost__list code { color: var(--bone); background: #2a211c; padding: 1px 6px; border-radius: 5px; }

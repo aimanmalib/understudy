@@ -5,6 +5,7 @@
 
 import { $, prefersReducedMotion } from './stage-kit.js';
 import { clip } from './text.js';
+import { moonPhase, moonPath } from './moon.js';
 
 export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock, signal }) {
   const t = i18n.t;
@@ -94,6 +95,9 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
   // The network goes down mid-show: every light dies but the ghost light (its own battery), and the show goes on.
   window.addEventListener('offline', () => { stage.classList.add('is-power-cut'); remember('powerCut'); });
   window.addEventListener('online', () => { stage.classList.remove('is-power-cut'); remember('powerBack'); });
+
+  // The props department cut tonight's moon: the cardboard backstage has the real phase of the moon.
+  $('moon-body').querySelector('path')?.setAttribute('d', moonPath(moonPhase()));
 
   // A click: the moon hanging backstage is cardboard too.
   $('moon-body').addEventListener('click', () => {

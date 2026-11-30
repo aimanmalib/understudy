@@ -121,6 +121,26 @@ function liveHero() {
   }, { passive: true });
 }
 
+// The home page lists the addresses you lost tonight and where each one leads (they live in your browser only; the
+// footer's "Forget me" empties them).
+function homeLost(i18n, memory) {
+  const box = document.getElementById('home-lost');
+  if (!box || !memory) return;
+  const render = () => {
+    const lost = memory.load().lost;
+    box.hidden = !lost.length;
+    document.getElementById('home-lost-list').replaceChildren(...lost.map((item) => {
+      const li = document.createElement('li');
+      const link = Object.assign(document.createElement('a'), { href: item.best || '/', textContent: i18n.t(`pages.${item.best || '/'}`) });
+      li.append(Object.assign(document.createElement('code'), { textContent: item.path.slice(0, 48) }), ` ${i18n.t('stage.leadsTo')} `, link);
+      return li;
+    }));
+  };
+  render();
+  i18n.onChange(render);
+  document.addEventListener('memory:forgotten', render);
+}
+
 // The home page shows the last notes on the call board (the cast's own until visitors pin some).
 function homeNotes(i18n) {
   const list = document.getElementById('home-notes');
@@ -154,6 +174,7 @@ export function startPage({ i18n, site, data, memory }) {
   liveHero();
   homeNotes(i18n);
   arrival(i18n, memory);
+  homeLost(i18n, memory);
   if (memory) {
     markProgramme(i18n, memory, site);
     i18n.onChange(() => markProgramme(i18n, memory, site));

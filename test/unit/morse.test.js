@@ -23,3 +23,13 @@ test('Morse timing: dot 1, dash 3, gaps of 1 inside a letter, 3 between letters,
   assert.equal(units, 60); // 53 for the word, 7 after it
   assert.equal(timeline('TICKETS').filter((s) => s.last).length, 7);
 });
+
+test('the cardboard moon is cut to the real phase of the moon', async () => {
+  const { moonPhase, moonPath } = await import('../../src/moon.js');
+  const near = (a, b) => Math.min(Math.abs(a - b), 1 - Math.abs(a - b));
+  assert.ok(near(moonPhase(new Date('2024-01-11T11:57:00Z')), 0) < 0.02, 'new moon, 11 January 2024');
+  assert.ok(near(moonPhase(new Date('2024-01-25T17:54:00Z')), 0.5) < 0.02, 'full moon, 25 January 2024');
+  assert.ok(near(moonPhase(new Date('2024-01-18T03:52:00Z')), 0.25) < 0.02, 'first quarter, 18 January 2024');
+  assert.match(moonPath(0.25), /^M176 168A38 38 0 0 1 176 244A0\.0 38 0 0 [01] 176 168Z$/);
+  assert.match(moonPath(0), /A32\.3 38/); // a new moon still leaves a sliver to find
+});

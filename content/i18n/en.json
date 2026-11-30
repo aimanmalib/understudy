@@ -232,6 +232,7 @@
     "tryLabel": "Try an address that doesn't exist",
     "tryButton": "Go",
     "suggestionsTitle": "Tonight's suggestions",
+    "lostTitle": "Lost here tonight",
     "rulesTitle": "House rules",
     "rules": [
       "Every missing address answers with a real 404 status.",
