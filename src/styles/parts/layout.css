@@ -62,8 +62,8 @@
   .exit:not(.exit--best, .exit--best[hidden] + .exit) .exit__label, .tool #sound-label, .tool #motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .exit--best[hidden] + .exit { width: auto; padding: 9px 14px; flex: auto; justify-content: flex-start; }
   /* Home keeps the first place, its house where it was: the closest page, found by the script after the first
-     paint, appears beside it instead of pushing it along the row (a layout shift, measured in docs/MEASURED.md). */
-  .exit--best + .exit { order: -1; }
+     paint, appears beside it instead of pushing it along the row (a layout shift, measured in docs/MEASURED.md).
+     stage.js moves it there in the document itself, so Tab meets the exits in the order they are drawn. */
   .tool { padding: 8px 13px; }
   .theatre { padding-top: 14px; gap: 16px; }
   .exit-sign { top: 8px; right: 8px; min-width: 56px; padding: 5px 9px 6px; }

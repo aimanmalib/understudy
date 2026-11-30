@@ -61,6 +61,21 @@ export function startStage({ i18n, memory, sound, data, site }) {
     }, (prefersReducedMotion() ? 0 : left * step) + SIGNAL_AFTER_MS);
   }
 
+  // A phone draws Home first and the closest page beside it, so the row doesn't jump when the script finds that page;
+  // the page goes after Home in the document too, so Tab and a screen reader meet the exits in the order they are
+  // drawn (WCAG 2.4.3). A wider strip draws it first. A hidden one waits before Home, where the phone rules expect it.
+  const narrow = matchMedia('(max-width: 560px)');
+  function placeBest() {
+    const exitBest = $('exit-best');
+    const home = exitBest.parentElement.querySelector('.exit--home');
+    const after = narrow.matches && !exitBest.hidden;
+    if (!home || (exitBest.previousElementSibling === home) === after) return;
+    const focused = document.activeElement === exitBest;
+    home[after ? 'after' : 'before'](exitBest);
+    if (focused) exitBest.focus({ preventScroll: true });
+  }
+  narrow.addEventListener('change', placeBest);
+
   // ---- The honest strip: works on its own, first thing in the page.
   function renderStrip() {
     const shown = clip(verdict.path || location.pathname, 90);
@@ -89,6 +104,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     } else {
       exitBest.hidden = true;
     }
+    placeBest();
     $('back').hidden = !(history.length > 1);
     const words = verdict.segments.flatMap((seg) => slugWords(seg)).filter((w) => /^[a-z]{2,}$/i.test(w)).slice(0, 3).join(' ');
     $('exit-search').href = words && !verdict.blocked && verdict.kind !== 'bot' ? `/search?q=${encodeURIComponent(words)}` : '/search';
