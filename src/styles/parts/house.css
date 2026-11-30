@@ -1,1 +1,11 @@
-/* house: styles for this play (src/house.js). */
+/* house: today's house count in the prompt book (src/house.js), read by the light of a small EXIT sign. */
+.house {
+  position: relative; margin: 0; padding-left: 30px;
+  font: italic .95rem/28px var(--serif); color: var(--ink-soft);
+  animation: rise-in .6s ease-out both;
+}
+.house::before {
+  content: ""; position: absolute; left: 2px; top: 9px; width: 18px; height: 10px; border-radius: 2px;
+  background: var(--exit); box-shadow: 0 0 0 1.5px #0a1f12, 0 0 12px 2px rgba(47, 212, 127, .45);
+  animation: flicker 7s linear infinite;
+}

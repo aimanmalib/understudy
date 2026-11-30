@@ -435,7 +435,12 @@
     "copied": "Disalin: tampal di mana-mana.",
     "failed": "Pelayar ini tidak boleh berkongsi dari sini. Pautannya ada di bar alamat."
   },
-  "house": {},
+  "house": {
+    "one": "Penonton hari ini: {heads} pelawat sesat, iaitu anda. Kerusi lain kosong. Agaknya.",
+    "other": "Penonton hari ini: {heads} pelawat sesat, termasuk anda.",
+    "countDir": "(Pengurus dewan mengira kepala dalam cahaya tanda KELUAR: {heads} hari ini, termasuk anda.)",
+    "performance": "PERSEMBAHAN KE-{heads}"
+  },
   "titles": {
     "404": "404 · Halaman ini tiada di sini · The Understudy",
     "404path": "404: {path} · The Understudy",
