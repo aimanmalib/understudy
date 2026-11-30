@@ -14,5 +14,5 @@ export default [
     files: ['api/**/*.mjs', 'scripts/**/*.mjs', 'server.js', 'test/**/*.js', '*.config.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node } },
   },
-  { files: ['scripts/images.mjs', 'scripts/record.mjs', 'test/e2e/**/*.js'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+  { files: ['scripts/images.mjs', 'scripts/record.mjs', 'scripts/judge-pack.mjs', 'test/e2e/**/*.js'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
 ];
