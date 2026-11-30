@@ -13,7 +13,7 @@ const boardFile = process.env.CALLBOARD_FILE;
 const house = createHouse({
   file: process.env.HOUSE_FILE || (boardFile ? path.join(path.dirname(boardFile), 'house.json') : null),
   gapMs: Number(process.env.HOUSE_GAP_MS || 10_000),
-  perMinute: Number(process.env.HOUSE_PER_MINUTE || 60),
+  perMinute: Number(process.env.HOUSE_PER_MINUTE) || 60, // never uncapped by a typo
 });
 const port = Number(process.env.PORT || 8090);
 
