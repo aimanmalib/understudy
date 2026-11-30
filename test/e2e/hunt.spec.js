@@ -80,21 +80,130 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   await expect(hint).toHaveText(/^(Cold|Cool|Warmer)/);
   const said = () => page.evaluate(() => globalThis.said.join(' | '));
   await expect.poll(said).toContain('The house goes dark');
-  const { x, y } = await face(page);
-  const keys = [
-    ...Array(Math.abs(Math.round((x - 480) / STEP))).fill(x > 480 ? 'ArrowRight' : 'ArrowLeft'),
-    ...Array(Math.abs(Math.round((y - 300) / STEP))).fill(y > 300 ? 'ArrowDown' : 'ArrowUp'),
-  ];
-  for (const key of keys) await page.keyboard.press(key);
+  for (const key of keysTo({ x: 480, y: 300 }, await face(page))) await page.keyboard.press(key);
   await expect(hint).toHaveText(/^Hot: something is breathing\./);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
+  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
   await expect(page.locator('.hunt__result')).toBeFocused();
   await expect.poll(said).toMatch(/Found .+, in \d+ seconds\./);
   await expect(page.locator('#script')).toContainText('The understudy climbs back into its costume and bows');
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
   await expect(page.locator('#stage .hunt-layer')).toHaveCount(0);
   await expect(page.locator('#stage')).not.toHaveClass(/is-hunting/);
+  expect(problems).toEqual([]);
+});
+
+// Arrow keys from where the spot is (it starts in the middle, 480 × 300) to a point on the stage.
+const keysTo = (from, to) => [
+  ...Array(Math.abs(Math.round((to.x - from.x) / STEP))).fill(to.x > from.x ? 'ArrowRight' : 'ArrowLeft'),
+  ...Array(Math.abs(Math.round((to.y - from.y) / STEP))).fill(to.y > from.y ? 'ArrowDown' : 'ArrowUp'),
+];
+
+// Where the chalk mark is, in stage units, and what it says.
+const chalk = (page) => page.locator('#stage .hunt-chalk').first().evaluate((g) => {
+  const m = g.transform.baseVal.consolidate().matrix;
+  return { x: m.e, y: m.f, text: g.textContent };
+});
+
+test('the typo is the clue: the letter the address lost is chalked beside the hiding place, and said in words', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  await expect(page.locator('.hunt__clue')).toHaveText('Look for “e” chalked on the boards: the letter your address lost. The understudy hides near it.');
+  const said = () => page.evaluate(() => globalThis.said.join(' | '));
+  await expect.poll(said).toContain('Look for “e” chalked on the boards');
+  // Two copies of the mark, plain in the light and faint over the dark, beside the face and nearer it than any other place.
+  await expect(page.locator('#stage .hunt-chalk')).toHaveCount(2);
+  const mark = await chalk(page);
+  const { x, y } = await face(page);
+  expect(mark.text).toBe('e');
+  expect(Math.hypot(mark.x - x, mark.y - y)).toBeLessThan(90);
+  // With the light on the chalk, the words read it out.
+  for (const key of keysTo({ x: 480, y: 300 }, mark)) await page.keyboard.press(key);
+  await expect(page.locator('.hunt__hint')).toContainText('Chalk on the boards here: “e”.');
+  // Gone with the round (holding the light there may have found it already).
+  if (await page.getByRole('application', { name: 'Follow-spot' }).isVisible()) await page.keyboard.press('Escape');
+  await expect(page.locator('.hunt__result')).toBeVisible();
+  await expect(page.locator('#stage .hunt-chalk')).toHaveCount(0, { timeout: 5_000 });
+  expect(problems).toEqual([]);
+});
+
+test('never unfair: misses make the chalk bigger, then glow tape shows it in the dark and says where', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  const hint = page.locator('.hunt__hint');
+  const marks = page.locator('#stage .hunt-chalk');
+  // The spot starts in the middle of the stage, far from every hiding place: Enter there is a miss.
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(hint).toHaveText(/^Nothing there\. Someone has chalked it bigger\./);
+  await expect(marks.first()).toHaveClass(/is-big/);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(marks.first()).toHaveClass(/is-glow/);
+  await expect(hint).toContainText(/Glow tape marks a spot (behind|in|among|under) /);
+  // The copy over the dark is glowing now, not faint.
+  expect(await marks.last().evaluate((g) => Number(getComputedStyle(g).opacity))).toBeGreaterThan(0.5);
+  expect(problems).toEqual([]);
+});
+
+test('from the second round it slips away once when the light comes close and moves on; the third breathes quieter', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  await page.keyboard.press('Escape'); // the first round, given up
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0); // its face leaves with the lights
+  await press(page, 'Play again');
+  await expect(page.locator('.hunt__clue')).toContainText('Second round: it knows the light now.');
+  await expect(page.getByRole('application', { name: 'Follow-spot' })).toBeFocused();
+  const first = await face(page);
+  // Close to it but not on it (holding the light on it would find it), then three long steps away.
+  for (const key of keysTo({ x: 480, y: 300 }, { x: first.x, y: first.y + (first.y < 320 ? 100 : -100) })) await page.keyboard.press(key);
+  await expect(page.locator('.hunt__hint')).toHaveText(/^Hot/);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press(first.x > 480 ? 'Shift+ArrowLeft' : 'Shift+ArrowRight');
+  await expect(page.locator('.hunt__hint')).toHaveText(/^Something moved backstage\./);
+  const said = () => page.evaluate(() => globalThis.said.join(' | '));
+  await expect.poll(said).toContain('Something moved backstage.');
+  const second = await face(page);
+  expect([second.x, second.y]).not.toEqual([first.x, first.y]);
+  // The chalk went with it.
+  const mark = await chalk(page);
+  expect(Math.hypot(mark.x - second.x, mark.y - second.y)).toBeLessThan(90);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0);
+  await press(page, 'Play again');
+  await expect(page.locator('.hunt__clue')).toContainText('Round 3: it breathes more quietly now.');
+  expect(problems).toEqual([]);
+});
+
+test('a best time per visitor: kept in this browser, shown with each find, still there on the next visit', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  const result = page.locator('.hunt__result');
+  // Straight to the face and Enter (the light never comes close and moves on, so it stays put in the second round).
+  const findIt = async () => {
+    for (const key of keysTo({ x: 480, y: 300 }, await face(page))) await page.keyboard.press(key);
+    await page.keyboard.press('Enter');
+  };
+  const kept = () => page.evaluate(() => {
+    for (const key of Object.keys(localStorage)) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key));
+        if (v && 'huntBest' in v) return v.huntBest;
+      } catch { /* not the theatre's memory */ }
+    }
+    return null;
+  });
+  await findIt();
+  await expect(result).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
+  const first = await kept();
+  expect(first).toBeGreaterThan(0);
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0);
+  await press(page, 'Play again');
+  await findIt();
+  await expect(result).toHaveText(/^Found .+, in \d+ seconds\. (Your best: \d+ seconds|Your best yet: it was \d+ seconds)\.$/);
+  const best = await kept();
+  expect(best).toBeLessThanOrEqual(first);
+  // Another missing page, another visit: the best time is still there.
+  await page.goto('/tikcets');
+  await expect(page.locator('#stage')).toBeVisible();
+  expect(await kept()).toBe(best);
   expect(problems).toEqual([]);
 });
 
@@ -116,7 +225,7 @@ test('pointer or finger: the spot follows, a miss says so, a click or tap on the
   await expect(page.locator('#stage')).toHaveClass(/is-hunting/);
   if (touch) await page.touchscreen.tap(client.x, client.y);
   else await page.mouse.click(client.x, client.y);
-  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
+  await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\. That is the time to beat\.$/);
   // The lights come up, the understudy bows, and the stage is exactly as it was.
   await expect.poll(() => stageState(page), { timeout: 5_000 }).toEqual(before);
   await expect(page.locator('.hunt-hider')).toHaveCount(0);

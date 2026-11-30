@@ -9,6 +9,15 @@
 .hunt-hider { opacity: .25; }
 .hunt-hider.is-lit { opacity: 1; }
 .hunt-cue { font: 700 27px var(--sans); fill: #ffe6ad; }
+/* The clue (src/hunt-clue.js): the letter the address lost, chalked beside the hiding place. Plain in the light; the
+   copy over the dark is faint, chalk catching what little light there is. */
+.hunt-chalk { fill: #efe6d0; stroke: #efe6d0; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.hunt-chalk text { font-size: 38px; stroke: none; }
+.hunt-layer .hunt-chalk { opacity: .09; }
+/* When the hunt goes badly it grows: bigger, then glow tape (how a crew marks a spot for a blackout) that shows in the dark. */
+.hunt-layer .hunt-chalk.is-big { opacity: .16; }
+.hunt-chalk.is-glow { fill: #cdf7a8; stroke: #cdf7a8; }
+.hunt-layer .hunt-chalk.is-glow { opacity: .7; }
 @media (max-width: 600px) {
   .hunt-cue { font-size: 40px; transform: translateY(84px); }
 }
@@ -22,3 +31,5 @@
 .hunt__keys { font: 700 .82rem var(--mono); color: var(--ink-soft); }
 .hunt__hint, .hunt__result { margin: 0; font: 700 .95rem/28px var(--mono); color: var(--cue); }
 .hunt__result { color: var(--ink); }
+/* Devanagari has no monospace face: in Hindi the hint and the result are set in the sans, with ordinary word spaces. */
+:lang(hi) :is(.hunt__hint, .hunt__result) { font-family: var(--sans); }
