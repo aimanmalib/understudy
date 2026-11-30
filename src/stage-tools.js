@@ -6,6 +6,7 @@ import cues from '../content/console.json';
 import { $, showTime } from './stage-kit.js';
 import { ticketSvg, saveTicket, seatFor } from './ticket.js';
 import { clip } from './text.js';
+import { houseToday } from './house.js';
 import { signalWord } from './morse.js';
 
 const root = () => document.documentElement;
@@ -69,6 +70,8 @@ export function wireTools({ i18n, memory, state, verdict, costume, best, signal,
       seat: t('ticket.seat', { row, seat }),
       word: signalWord(best),
       site: location.host,
+      // Today's house count, once the house manager has answered (src/house.js): this show's number.
+      performance: houseToday() ? t('house.performance', { heads: new Intl.NumberFormat(i18n.lang).format(houseToday()) }) : '',
     });
     const slug = address.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40) || 'show';
     saveTicket(svg, `understudy-ticket-${slug}.svg`);
