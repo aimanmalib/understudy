@@ -2,7 +2,7 @@
 // Pure function: data comes in (content/*.json), a verdict comes out. The rules run in a fixed order; the first that fits wins.
 
 import { TRAILING_JUNK, slugWords, fold } from './text.js';
-import { nearest, within, describeEdit, alsoClose, closeness } from './match.js';
+import { nearest, within, describeEdit, alsoClose, closeness, editDistance } from './match.js';
 
 const SELF_404 = new Set(['404', '404.html', '404.htm', '404.php', '404.aspx', 'error-404', 'error404', '404-page', 'page-404', 'not-found.html']);
 const LITERAL = new Set([
@@ -140,16 +140,29 @@ function otherPages(words, ctx, best) {
 
 /** "/cari", "/टिकट", "/tiket-murah": a page named in Malay or Hindi. Other pages the same part names are offered too. */
 function inAnotherLanguage(segment, ctx) {
-  const seg = segment.normalize('NFC').toLowerCase();
-  const words = slugWords(seg).map((w) => w.toLowerCase());
-  const hit = ctx.spoken.get(seg) || words.map((w) => ctx.spoken.get(w)).find(Boolean);
+  // "/cari)" copied out of a chat is still "cari".
+  let typed = segment.normalize('NFC');
+  while (typed.length > 1 && TRAILING_JUNK.includes(typed[typed.length - 1])) typed = typed.slice(0, -1);
+  const seg = typed.toLowerCase();
+  const typedWords = slugWords(typed);
+  const words = typedWords.map((w) => w.toLowerCase());
+  const at = words.findIndex((w) => ctx.spoken.has(w));
+  const hit = ctx.spoken.get(seg) || (at >= 0 ? ctx.spoken.get(words[at]) : null);
   if (!hit) return null;
+  // Name only what really is in the other language: "/buy-tiket" is half English, so the Malay word is "tiket".
+  const word = ctx.spoken.has(seg) || words.every((w) => ctx.spoken.has(w)) ? typed : typedWords[at];
   const also = [];
   for (const w of words) {
     const other = ctx.spoken.get(w) || (ctx.synonymOf.has(w) ? { path: ctx.synonymOf.get(w) } : null);
     if (other && other.path !== hit.path && other.path !== '/' && also.length < 2 && !also.some((o) => o.path === other.path)) also.push({ path: other.path, word: w, reason: 'alias' });
   }
-  return { ...hit, also };
+  return { ...hit, also, word };
+}
+
+function nearAbsent(seg, absent) {
+  if (seg.length < 4) return null;
+  for (const w of absent) if (w.length >= 4 && Math.abs(w.length - seg.length) <= 1 && editDistance(seg, w) === 1) return w;
+  return null;
 }
 
 function containsBlocked(segments, blocked) {
@@ -192,7 +205,8 @@ export function diagnose(rawPath, ctx) {
   if (segments.length > 1) {
     const literalAt = segments.findIndex((sg) => LITERAL.has(sg));
     if (literalAt >= 0 && !ctx.routeBySlug.has(first)) return done('literalDeep', { seg: rawSegments[literalAt], depth: segments.length });
-    if (segments.every((sg) => sg.length <= 2 || TEST_WORDS.has(sg))) return done('testWord', { seg: rawSegments.join('/') });
+    // One or two plain characters each; an emoji is one character but two JavaScript units ("/🎭/x" is not a test).
+    if (segments.every((sg) => /^[\x21-\x7e]{1,2}$/.test(sg) || TEST_WORDS.has(sg))) return done('testWord', { seg: rawSegments.join('/') });
   }
 
   const probe = botProbe(lowerFull, segments, ctx.bots);
@@ -200,7 +214,7 @@ export function diagnose(rawPath, ctx) {
 
   // An address in one of the site's other languages: the whole first part, or else its first word that is one.
   const said = inAnotherLanguage(rawSegments[0] || '', ctx);
-  if (said) return done(`${said.lang}Word`, { seg: rawSegments[0] }, said.path, said.also);
+  if (said) return done(`${said.lang}Word`, { seg: said.word }, said.path, said.also);
 
   // Accents and full-width letters (an input method left on): read again in plain letters.
   const plain = path.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
@@ -274,6 +288,11 @@ export function diagnose(rawPath, ctx) {
     return STATUS_CODES[seg] ? done('statusCode', { code: seg, name: STATUS_CODES[seg] }) : done('numbers', { seg: typedHead });
   }
   if (isKeyboardRun(seg)) return done('mash', { seg: typedHead });
+
+  // One slip from a feature this site does not have ("/acount", "/profle", "/acounts") is still that feature, not the
+  // nearest real page that happens to be one slip away too.
+  const missing = nearAbsent(seg, ctx.absent) || (seg.endsWith('s') ? nearAbsent(seg.slice(0, -1), ctx.absent) : null);
+  if (missing) return done('absent', { seg: missing }, '/');
 
   const near = nearest(seg, ctx.candidates);
   if (near) {

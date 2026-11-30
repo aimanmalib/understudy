@@ -155,6 +155,26 @@ test("the site's own Malay and Hindi names for its pages lead to those pages, an
   assert.equal(diagnose('/tickts', ctx).kind, 'typo');
 });
 
+test('red team: a slip on a missing feature, a copied bracket, half-English and emoji are read for what they are', () => {
+  // One slip from a feature this site does not have is that feature, not the nearest real page.
+  for (const [path, word] of [['/acount', 'account'], ['/prfile', 'profile'], ['/profle', 'profile'], ['/acounts', 'account'], ['/logn', 'login']]) {
+    const v = diagnose(path, ctx);
+    assert.equal(v.kind, 'absent', `${path} → ${v.kind}/${v.best}`);
+    assert.equal(v.info.seg, word, path);
+  }
+  // "/cari)" copied out of a chat is Malay for search, not one letter off "cart".
+  assert.equal(diagnose('/cari)', ctx).kind, 'msWord');
+  assert.equal(diagnose('/cari)', ctx).best, '/search');
+  assert.equal(diagnose('/cari)', ctx).info.seg, 'cari');
+  // "/buy-tiket" is half English: only "tiket" is called Malay.
+  assert.equal(diagnose('/buy-tiket', ctx).info.seg, 'tiket');
+  assert.equal(diagnose('/buy-tiket', ctx).best, '/tickets');
+  assert.equal(diagnose('/Pelakon', ctx).info.seg, 'Pelakon');
+  // An emoji is one character but two JavaScript units: "/🎭/x" is an emoji, not somebody testing with "/x/y".
+  assert.equal(diagnose(`/${encodeURIComponent('🎭')}/x`, ctx).kind, 'emoji');
+  assert.equal(diagnose('/x/y', ctx).kind, 'testWord');
+});
+
 test('invisible characters are taken out before the address is read or shown; joiners that spell Hindi and emoji stay', () => {
   // Right-to-left override: without the cleaning, "stekcit" would be shown reading backwards.
   assert.equal(diagnose('/%E2%80%AEstekcit', ctx).path, '/stekcit');

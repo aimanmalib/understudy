@@ -205,9 +205,10 @@ export function wireHunt({ i18n, t, memory, sound, state, stage, remember, verdi
 
   // "Found behind the easel, in 4 seconds. Your best: 3 seconds." The best is this visitor's, kept in this browser.
   function resultText(gaveUp, where, seconds, best) {
-    const text = t(gaveUp ? 'hunt.revealed' : 'hunt.found', { place: t(`hunt.places.${where}`), seconds });
+    const time = (n) => t(n === 1 ? 'hunt.secondsOne' : 'hunt.secondsMany', { n }); // "in 1 second", not "1 seconds"
+    const text = t(gaveUp ? 'hunt.revealed' : 'hunt.found', { place: t(`hunt.places.${where}`), seconds: time(seconds) });
     if (gaveUp) return text;
-    return `${text} ${best ? t(seconds < best ? 'hunt.newBest' : 'hunt.best', { best }) : t('hunt.firstBest')}`;
+    return `${text} ${best ? t(seconds < best ? 'hunt.newBest' : 'hunt.best', { best: time(best) }) : t('hunt.firstBest')}`;
   }
 
   function start() {
@@ -288,7 +289,7 @@ export function wireHunt({ i18n, t, memory, sound, state, stage, remember, verdi
     if (gaveUp) {
       remember('huntGaveUp');
     } else {
-      if (!state.events.includes('huntFound')) state.beatParams = { ...state.beatParams, huntSeconds: outcome[2] };
+      if (!state.events.includes('huntFound')) state.beatParams = { ...state.beatParams, huntSeconds: t(outcome[2] === 1 ? 'hunt.secondsOne' : 'hunt.secondsMany', { n: outcome[2] }) };
       remember('huntFound');
       sound.play('applause');
     }
