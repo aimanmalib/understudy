@@ -23,7 +23,7 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
 keyboard, reduced motion and offline.
 
-### Full (about 390 words)
+### Full (about 410 words)
 
 World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
 until the night it went dark. Theatres leave one bare bulb burning on the empty stage overnight, the ghost light, so
@@ -38,7 +38,8 @@ if a typo could mean two pages, both are offered. Nobody has to play along to ge
 If you want the show, the understudy has already slipped a note through the curtain ("Psst. /tickts? I know that
 one."). Knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the page you
 asked for, in cardboard, built from the words in your address. Then it drops the act, says what really happened,
-and points at the stage door. /418 is a cardboard teapot, /null plays nothing at all, /deep/lost/page is a
+and points at the stage door. A moment later the ghost light starts to flicker in Morse, the way the station signed
+off, and a strip of telegraph tape spells out the way home. /418 is a cardboard teapot, /null plays nothing at all, /deep/lost/page is a
 breadcrumb trail with the missing door crossed out, an emoji is a hand-made costume: thirty-five roles, eighteen of
 them secret. Come back and it remembers you, until the fifth visit's curtain call. There's a lighting desk with real
 faders, a call board where you pin a note for the next lost visitor (phrases only, so it stays kind, and it reads in
@@ -46,8 +47,8 @@ their language), lines spoken in your browser's own voice when sound is on, and 
 checks the status code.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
-every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 37 unit tests,
-24 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 47 KB
+every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 39 unit tests,
+26 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 49 KB
 for the 404.
 
 ## AI tools used, and what each helped with

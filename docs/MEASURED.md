@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-37 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+39 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -33,14 +33,14 @@ below 90%).
 npx playwright test
 ```
 
-24 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 42 runs pass, 8 are skipped where one engine cannot
+26 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 46 runs pass, 8 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
 requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
 stage coming alive (and staying still under reduced motion), the `X-Understudy` header on the 404, pinning a
-note on the call board, a typo that could be two pages (both offered, and search finding the page behind a typo), the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
+note on the call board, a typo that could be two pages (both offered, and search finding the page behind a typo), the ghost light's Morse after the show (and, under reduced motion, the tape printed at once with no flicker), the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
 cover the prompt book.
 
 ## Accessibility
@@ -60,11 +60,15 @@ npx lighthouse@13.6.0 https://understudy.sasateguh.com/ --preset=desktop --only-
 |---|---|---|---|---|---|---|---|---|
 | `/` (live) | mobile | 100 | 100 | 100 | 100 | 0.9–1.0 s | 0 | 10–30 ms |
 | `/` (live) | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
-| 404 page | desktop | 100 | 100 | 100 | – | 0.4 s | 0.007 | 50 ms |
-| 404 page | mobile | 98–99 over 2 runs | 100 | 100 | – | 0.8 s | 0 | 100–170 ms |
+| 404 page | desktop | 100 (2 runs) | 100 | 100 | – | 0.4 s | 0.007 | 0 ms |
+| 404 page | mobile | 96, 100, 100, 99 over 4 runs | 100 | 100 | – | 0.8–1.6 s | 0–0.021 | 70–220 ms |
 
-Measured on 29 November 2026 between 17:33 and 17:40 UTC (the code of commit `9bc4c6b`), load average 11–25 on the build
-server.
+The home page rows were measured on 29 November 2026 between 17:33 and 17:40 UTC (the code of commit `9bc4c6b`). The
+404 rows were measured again on 30 November between 03:05 and 03:07 UTC on commit `3ccc204` (the ghost light's Morse),
+with Lighthouse 13.6.0 driving Playwright's Chromium (`CHROME_PATH=…/ms-playwright/chromium-1255/chrome-linux64/chrome`),
+load average 13–18 on the build server, which shares its CPUs with other work: the slower runs are the busier moments.
+The 0.021 layout shift in two mobile runs is the Home button narrowing to an icon when the closest page appears beside
+it, which only happens when the script runs after the first paint.
 
 Lighthouse refuses to audit a document whose status is 404 (`ERRORED_DOCUMENT_REQUEST`), so the 404 rows were measured
 on the same `dist/404.html`, CSS, JS and fonts served with status 200 by `scripts/serve-404-as-200.mjs` (measurement
