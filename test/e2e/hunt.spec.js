@@ -7,6 +7,9 @@ import { watch, knockThrice } from './helpers.js';
 
 const STEP = 40; // one arrow key press moves the spot this far, in stage units; it starts in the middle (480, 300)
 
+// A whole show plus a round or two: WebKit on a phone, two workers at once, can take more than the default.
+test.describe.configure({ timeout: 60_000 });
+
 async function begin(page, { keyboard = false } = {}) {
   await page.goto('/tickts');
   await knockThrice(page);
@@ -25,6 +28,13 @@ async function begin(page, { keyboard = false } = {}) {
     await start.click();
   }
   await expect(page.locator('#stage')).toHaveClass(/is-hunting/);
+}
+
+// Buttons in the prompt book are pressed from the keyboard once a round is on: on a phone the pinned stage can cover
+// them while the page scrolls, and a pointer resting on the stage moves the follow-spot (that is the game).
+async function press(page, name) {
+  await page.getByRole('button', { name }).focus();
+  await page.keyboard.press('Enter');
 }
 
 // The face of the hidden understudy, in stage units (the stage's SVG is 960 × 640), and where that is on the screen.
@@ -67,7 +77,7 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   await expect(spot).toBeFocused();
   expect(await spot.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
   const hint = page.locator('.hunt__hint');
-  await expect(hint).toHaveText(/^(Cold|Still cool|Warmer)/);
+  await expect(hint).toHaveText(/^(Cold|Cool|Warmer)/);
   const said = () => page.evaluate(() => globalThis.said.join(' | '));
   await expect.poll(said).toContain('The house goes dark');
   const { x, y } = await face(page);
@@ -81,9 +91,9 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
   await expect(page.locator('.hunt__result')).toBeFocused();
   await expect.poll(said).toMatch(/Found .+, in \d+ seconds\./);
-  await expect(page.locator('#script')).toContainText('The lights come up; the understudy climbs back into its costume');
+  await expect(page.locator('#script')).toContainText('The understudy climbs back into its costume and bows');
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
-  await expect(page.locator('#hunt-layer')).toHaveCount(0);
+  await expect(page.locator('#stage .hunt-layer')).toHaveCount(0);
   await expect(page.locator('#stage')).not.toHaveClass(/is-hunting/);
   expect(problems).toEqual([]);
 });
@@ -120,6 +130,12 @@ test('holding the light on it finds it too', async ({ page, isMobile }) => {
   const { client } = await face(page);
   await page.mouse.move(client.x, client.y, { steps: 4 });
   await expect(page.locator('.hunt__result')).toHaveText(/^Found /, { timeout: 3_000 });
+  // Played again at once, while the lights are still coming up: the new round keeps its dark and its hiding place.
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await page.waitForTimeout(1600);
+  await expect(page.locator('#stage')).toHaveClass(/is-hunting/);
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(1);
+  await expect(page.locator('#stage .hunt-layer')).toHaveCount(1);
   expect(problems).toEqual([]);
 });
 
@@ -130,11 +146,11 @@ test('give up: the hiding place is revealed, and play again hides it somewhere e
   const before = await stageState(page);
   await page.getByRole('button', { name: 'Find the understudy' }).click();
   const first = await face(page);
-  await page.getByRole('button', { name: 'Give up' }).click();
+  await press(page, 'Give up');
   await expect(page.locator('.hunt__result')).toHaveText(/^It was .+ all along, breathing quietly\.$/);
   await expect(page.locator('#script')).toContainText('looks a little hurt that nobody found it');
   await expect.poll(() => stageState(page), { timeout: 5_000 }).toEqual(before);
-  await page.getByRole('button', { name: 'Play again' }).click();
+  await press(page, 'Play again');
   await expect(page.locator('#stage')).toHaveClass(/is-hunting/);
   const second = await face(page);
   expect([second.x, second.y]).not.toEqual([first.x, first.y]);
@@ -152,8 +168,8 @@ test('reduced motion: the spot jumps, nothing animates, the lights come straight
   await page.keyboard.press('ArrowUp');
   const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
   expect(running).toBe(0);
-  await page.getByRole('button', { name: 'Give up' }).click();
-  await expect(page.locator('#hunt-layer')).toHaveCount(0, { timeout: 500 });
+  await press(page, 'Give up');
+  await expect(page.locator('#stage .hunt-layer')).toHaveCount(0, { timeout: 500 });
   await expect(page.locator('#stage')).not.toHaveClass(/is-hunting|hunt-bow/);
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0);
   expect(problems).toEqual([]);
@@ -170,7 +186,7 @@ test('axe finds nothing wrong while the game is on, in every language', async ({
   await expect(page.locator('.hunt__hint')).toHaveText(/\S/);
   result = await new AxeBuilder({ page }).analyze();
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-  await page.getByRole('button', { name: 'Mengalah' }).click();
+  await press(page, 'Mengalah');
   await expect(page.locator('.hunt__result')).toHaveText(/sejak tadi/);
   expect(problems).toEqual([]);
 });
