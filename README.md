@@ -64,11 +64,11 @@ way home. The original place invented inside it:
 | Gate 3: built in the 24-hour window | first commit `f31dc38` at 11:49 UTC on 29 November, two minutes after kickoff | `git log --reverse` |
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
-| Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
+| Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
-| Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors | `npm run check`; every browser test fails on a console error |
-| Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk, the call board, the secrets, the voice, the on-air tab | "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…" |
-| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 96–100 on the 404 (mobile); the ways out on screen in 1.7 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
+| Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
+| Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk, the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "share tonight's show…", "the network goes down…" |
+| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 100, Accessibility 100 (mobile and desktop); the ways out on screen in 1.7 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
 ## The judge's visit, in about a minute
 
@@ -91,9 +91,14 @@ way home. The original place invented inside it:
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
    where each one leads. The prompt book counts the roles you've seen (35 in all, 18 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
-6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab for a few
-   seconds and come back: the understudy was rehearsing someone else's page.
-7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor.
+6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab and its
+   title says "Still on air… come back"; come back after a few seconds and the understudy was rehearsing someone
+   else's page.
+7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor. From your second
+   visit, a note pinned by someone lost here before drifts onto the stage during the show.
+8. **Keep your ticket stub** (an SVG ticket for tonight's show at your address, with its seat and the way out in
+   Morse) or **Share tonight's show**. Then leave by any link: the real page says you came through the stage door.
+9. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
 
 ## How it answers the score sheet
 
@@ -115,7 +120,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 40 unit tests (100 labelled addresses, all classified correctly) and 27 browser tests run in
+`docs/decisions/`. 40 unit tests (100 labelled addresses, all classified correctly) and 34 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -124,14 +129,18 @@ ON AIR lamp and the microphone's tally light, a lighting desk with real faders (
 except one), a repertoire of 35 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. After the show
-the ghost light sends the way out in Morse code, and a strip of telegraph tape prints it letter by letter. Synthesised
+the ghost light sends the way out in Morse code, and a strip of telegraph tape prints it letter by letter. From the
+second visit, a note from the call board drifts onto the stage. If the network goes down mid-show, every light dies
+but the ghost light (it has its own battery) and the show goes on. The peeking eyes follow your pointer and your
+keyboard focus. A ticket stub to keep, a show to share, and the programme links an address for every role. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause, the Morse key, and the
 understudy's lines spoken on air.
 
 **Accessibility & performance.** The way out is reachable by keyboard before the show, the script is real text
-announced politely to screen readers, reduced motion turns every animation off, sound is opt-in, colours pass
+announced politely to screen readers, reduced motion turns every animation off and so does the page's own **Pause
+motion** switch (remembered, for anyone whose system doesn't ask for it), sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 49 KB compressed before its two small font subsets (98 KB with them), with no images or audio
+and the 404 is about 53 KB compressed before its two small font subsets (102 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -139,16 +148,18 @@ files. Numbers below.
 - [x] **It knows the way back.** The diagnosis and the closest real page, on the first screen.
 - [x] **Sound, with a mute.** Off by default, with a visible toggle.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
-      the understudy (and still answers 404).
+      the understudy (and still answers 404). Lose the network during the show and the theatre plays it as a power
+      cut: the lights die, the ghost light stays on, the show goes on.
 - [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: eighteen roles that aren't on
-      the programme (the programme counts the ones you've found), type **boo** during the show, click the **moon**
-      backstage (it's cardboard too), a lead hiding in the audience, a ghost and a hint in the console, and an
-      `X-Understudy` header.
+      the programme (the programme counts the ones you've found), type **boo** or **sos** during the show, click the
+      **moon** backstage (it's cardboard too), poke the understudy five times, a lead hiding in the audience, a ghost
+      and cues in the console (`understudy.help()`), and an `X-Understudy` header.
 - [x] **Lost in three languages.** English, Bahasa Melayu and हिंदी: the strip, the script and every page.
 - [x] **The guestbook of the lost.** The call board in the prompt book: notes pinned by the last people who got
       lost here, and a way to leave one for the next. A note is made of phrases only ("Try the exit.", "Praise the
       ghost light!"), so nothing pinned can be unkind, and it reads in the reader's own language: pinned in Malay,
-      read in Hindi. The home page shows the latest three. Your own lost addresses come back in the curtain call. See
+      read in Hindi. The home page shows the latest three, and from your second visit a note drifts into the show
+      itself. Your own lost addresses come back in the curtain call. See
       [`docs/decisions/0004-the-call-board.md`](docs/decisions/0004-the-call-board.md).
 
 ## 404 routing setup
@@ -184,13 +195,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 49.0 KB compressed (budget 50 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 52.9 KB compressed (budget 54 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
-| Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 96–100 · Accessibility 100 · Best practices 100 |
-| First load of the 404, compressed | about 49 KB (HTML 6 KB, CSS 8 KB, JS 34 KB), plus about 50 KB of fonts (two subsets) |
+| Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile and desktop: Performance 100 · Accessibility 100 · Best practices 96 (the one failing check is the browser logging the page's own 404 status) |
+| First load of the 404, compressed | about 53 KB (HTML 6.5 KB, CSS 8.4 KB, JS 38 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.6–1.7 s, diagnosis at 2.7 s, 109 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
@@ -232,6 +243,7 @@ GET /tickts
   ├─ src/prompt-book.js    the script: built from the show's state, revealed line by line, announced, spoken
   ├─ src/stage-extras.js   the whisper, the secrets, the idle nudge, the tab return, the ambient motion
   ├─ src/signal.js         after the show, the ghost light's Morse and its tape (timing from src/morse.js)
+  ├─ src/stage-tools.js    Pause motion, sharing, the ticket stub (src/ticket.js), the tab while away, console cues
   └─ src/callboard.js      the call board; notes come from /api/notes (api/server.mjs, behind the same nginx)
 ```
 

@@ -73,6 +73,12 @@ function markProgramme(i18n, memory, site) {
     li.querySelector('.pair__a').append(' ', badge);
   });
   const found = SECRET_ROLE_TYPES.filter((r) => seen.includes(r));
+  // The ones not found yet each get a hint: enough to find them, not enough to spoil them.
+  const missing = SECRET_ROLE_TYPES.filter((r) => !seen.includes(r));
+  const hintsTitle = document.getElementById('secret-hints-title');
+  hintsTitle.textContent = i18n.t('stage.secretHintsTitle');
+  hintsTitle.hidden = !missing.length;
+  document.getElementById('secret-hints').replaceChildren(...missing.map((r) => Object.assign(document.createElement('li'), { textContent: i18n.t(`secretHints.${r}`) })));
   document.getElementById('secret-count').textContent = i18n.t('stage.secretCount', { s: found.length, secret: SECRET_ROLE_TYPES.length });
   const list = document.getElementById('secret-list');
   list.replaceChildren(...found.map((r) => {

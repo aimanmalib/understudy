@@ -88,3 +88,6 @@
 /* On the programme: an address that plays each role. */
 .role-try { display: block; margin-top: 2px; color: var(--bone-dim); font-size: .92rem; }
 .role-try a { display: inline-block; padding: 2px 0; }
+/* Hints for the secret roles not found yet, on the programme. */
+.secret-hints__title { margin: 18px 0 6px; color: var(--bone-dim); }
+.secret-hints { margin: 0; padding-left: 1.2em; color: var(--bone-dim); font: italic 1rem/1.6 var(--serif); }
