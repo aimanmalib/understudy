@@ -504,6 +504,11 @@
       "page": "Cari “{piece}” yang ditulis dengan kapur di pentas: daripada {path}, halaman sebenar yang paling hampir. Pelakon ganti menyorok di dekatnya."
     },
     "chalkHere": "Ada tulisan kapur di sini: “{piece}”.",
+    "moved": "Ada sesuatu bergerak di belakang pentas.",
+    "round2": "Pusingan kedua: ia sudah kenal lampu itu. Kalau lampu datang dekat lalu beralih, ia akan menyelinap pergi.",
+    "round3": "Pusingan {n}: kini nafasnya lebih perlahan.",
+    "bigger": "Ada orang menulisnya semula dengan kapur, lebih besar.",
+    "glowTape": "Pita bercahaya menandakan satu tempat {place}.",
     "foundDir": "(Dijumpai selepas {huntSeconds} saat. Pelakon ganti masuk semula ke dalam kostumnya dan tunduk hormat.)",
     "foundLine": "Menyorok itu sebahagian besar kerja ini. Selebihnya, menunggu untuk dijumpai.",
     "gaveUpDir": "(Lampu dinyalakan. Pelakon ganti nampak sedikit terasa kerana tiada siapa menjumpainya.)",

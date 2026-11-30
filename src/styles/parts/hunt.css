@@ -14,6 +14,10 @@
 .hunt-chalk { fill: #efe6d0; stroke: #efe6d0; stroke-width: 3; stroke-linecap: round; opacity: .85; }
 .hunt-chalk text { font-size: 38px; stroke: none; }
 .hunt-layer .hunt-chalk { opacity: .09; }
+/* When the hunt goes badly it grows: bigger, then glow tape (how a crew marks a spot for a blackout) that shows in the dark. */
+.hunt-layer .hunt-chalk.is-big { opacity: .16; }
+.hunt-chalk.is-glow { fill: #cdf7a8; stroke: #cdf7a8; }
+.hunt-layer .hunt-chalk.is-glow { opacity: .7; }
 @media (max-width: 600px) {
   .hunt-cue { font-size: 40px; transform: translateY(84px); }
 }

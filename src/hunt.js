@@ -3,6 +3,9 @@
 // the prompt book), reads warmer or colder in words, and finds it by looking there (click, tap, Enter) or by holding
 // the light on it. The letter the address lost is chalked on the boards beside it (src/hunt-clue.js), faintly, and said
 // in words when the light is on it. Optional, and undone when the round ends: the stage keeps its lights, the actor its place.
+// Later rounds of a visit are harder, never unfair: from the second, a light that comes close and moves on makes it slip
+// away once (as the hunted page in the rival Insert Disk 404 runs); from the third, it shows only in the middle of the
+// light; and misses, or time, make the chalk grow, then turn to glow tape that shows in the dark (as Floor 404's clues grow).
 import { addBeats } from './beats.js';
 import { prefersReducedMotion, fitOnBoard } from './stage-kit.js';
 import { draw, lostPiece, chalkMark } from './hunt-clue.js';
@@ -18,7 +21,7 @@ const SAY_GAP_MS = 1100; // hints reach a screen reader at most this often
 const PLACES = [
   ['easel', 792, 398, 1.25, '#easel', 792, 328],
   ['ghostLight', 250, 410, 1.3, '#ghostlight', 190, 404],
-  ['leftWing', 80, 232, 1.3, 'rect[fill="url(#g-pillar)"]', 106, 288],
+  ['leftWing', 80, 232, 1.3, 'rect[fill="url(#g-pillar)"]', 104, 150],
   ['rightWing', 876, 348, 1.3, 'rect[fill="url(#g-pillar)"]', 926, 304],
   ['moon', 186, 236, 1, '#moon-body', 254, 222],
   ['trees', 728, 440, 1.15, '.old-set', 670, 472],
@@ -27,6 +30,9 @@ const PLACES = [
   ['exit', 0, 0, 1.1, '#onair', 0, 0],
 ];
 const CHALK_SEEN = 70; // the chalk is in the light when the middle of the spot is this near it
+const GROW_AT = [3, 6]; // misses before the chalk is drawn bigger, then marked in glow tape
+const GROW_MS = 20000; // or this long without finding it
+const QUIET = 0.75; // from the third round its tell (the light on its face, the warm words) reaches only this far
 const LEVELS = [[150, 'hot'], [300, 'warm'], [480, 'cool'], [1e9, 'cold']];
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
@@ -64,7 +70,9 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
   // hint in the air, the understudy's face peeking out from behind something, and the chalk beside it: plain in the
   // light, and a faint copy over the dark (chalk catches what little light there is).
   let hiding = null; // the face, while a round is on
-  let layer, spot, cue, place, tx, ty, at, dwell, level, near, onChalk, chalkAt, chalks, exitAt, outcome;
+  let layer, spot, cue, place, tx, ty, at, dwell, level, near, onChalk, chalkAt, chalks, exitAt, outcome, spots;
+  let round = 0;
+  let tell, slipped, close, misses, grown, growTimer;
   let last = '';
   let x = 480;
   let y = 300;
@@ -98,8 +106,10 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
   }
 
   const words = () => [t(`hunt.${level}`), near && t('hunt.looking', { place: t(`hunt.places.${near}`) }),
-    onChalk && t('hunt.chalkHere', { piece: clue.piece })].filter(Boolean).join(' ');
-  const clueText = () => t(`hunt.clue.${clue.why}`, { piece: clue.piece, path: clue.path });
+    onChalk && t('hunt.chalkHere', { piece: clue.piece }), grown > 1 && t('hunt.glowTape', { place: t(`hunt.places.${place}`) })]
+    .filter(Boolean).join(' ');
+  const clueText = () => [round > 1 && t(round > 2 ? 'hunt.round3' : 'hunt.round2', { n: round }),
+    t(`hunt.clue.${clue.why}`, { piece: clue.piece, path: clue.path })].filter(Boolean).join(' ');
 
   function showHint(announce, before = '') {
     const text = before + words();
@@ -116,11 +126,14 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     y = Math.max(10, Math.min(630, ny));
     spot.setAttribute('transform', `translate(${x} ${y})`);
     const d = Math.hypot(x - tx, y - ty);
+    // Came close and moved on, from the second round: it slips away, once.
+    if (round > 1 && !slipped && d <= LEVELS[0][0] * tell) close = true;
+    else if (close && !slipped && d > LEVELS[1][0] * tell) return slip();
     // Out of the light the understudy is a shade paler than the dark; in it, plain to see.
-    hiding.classList.toggle('is-lit', d < SPOT + 24);
-    const lv = LEVELS.find(([max]) => d <= max)[1];
+    hiding.classList.toggle('is-lit', d < (SPOT + 24) * tell);
+    const lv = LEVELS.find(([max]) => d <= max * tell)[1];
     const nr = nearest();
-    const ch = Math.hypot(x - chalkAt[0], y - chalkAt[1]) < CHALK_SEEN;
+    const ch = Math.hypot(x - chalkAt[0], y - chalkAt[1]) < CHALK_SEEN * (grown ? 1.4 : 1);
     if (lv !== level || nr !== near || ch !== onChalk) {
       level = lv;
       near = nr;
@@ -133,8 +146,45 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
 
   function look() {
     if (!hiding) return;
-    if (Math.hypot(x - tx, y - ty) <= HIT) end();
-    else showHint(true, `${t('hunt.miss')} `);
+    if (Math.hypot(x - tx, y - ty) <= HIT) return end();
+    misses += 1;
+    showHint(true, `${t('hunt.miss')} ${GROW_AT.includes(misses) ? grow() : ''}`);
+  }
+
+  // Hide (or slip away to) a place: the face behind its part of the picture, the chalk beside it.
+  function hide([n, hx, hy, size, before, cx, cy]) {
+    place = n;
+    tx = hx;
+    ty = hy - 15 * size;
+    chalkAt = [cx, cy];
+    hiding.setAttribute('transform', `translate(${hx} ${hy}) scale(${size})`);
+    svg.querySelector(before).before(hiding);
+    drawChalk();
+  }
+
+  const drawChalk = () => chalks.forEach((c) => c.setAttribute('transform', `translate(${chalkAt[0]} ${chalkAt[1]}) rotate(-7) scale(${grown ? 1.4 : 1})`));
+
+  // To one of the three places furthest from the light, with a rustle and a word.
+  function slip() {
+    slipped = true;
+    const far = spots.filter(([n]) => n !== place).sort((a, b) => Math.hypot(x - b[1], y - b[2]) - Math.hypot(x - a[1], y - a[2])).slice(0, 3);
+    hide(far[Math.floor(Math.random() * far.length)]);
+    dwell = clearTimeout(dwell);
+    sound.play('rustle');
+    level = null;
+    move(x, y, true);
+    showHint(true, `${t('hunt.moved')} `);
+  }
+
+  // The clue grows: bigger chalk, then glow tape that shows in the dark (and its place in words). Returns what to say.
+  function grow() {
+    clearTimeout(growTimer);
+    if (!hiding || grown > 1) return '';
+    grown += 1;
+    for (const c of chalks) c.classList.add(grown > 1 ? 'is-glow' : 'is-big');
+    drawChalk();
+    if (grown < 2) growTimer = setTimeout(() => showHint(true, grow()), GROW_MS);
+    return grown > 1 ? '' : `${t('hunt.bigger')} `;
   }
 
   function render() {
@@ -159,20 +209,19 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     const below = sign.width ? toStage(sign.left + sign.width / 2, sign.bottom) : null;
     exitAt = below && [below[0], below[1] + 18];
     const fallen = $('moon-body').classList.contains('is-fallen');
-    const open = PLACES.filter(([n]) => n !== last && !(n === 'moon' && fallen) && !(n === 'exit' && !below));
-    let [n, hx, hy, size, before, cx, cy] = open[Math.floor(Math.random() * open.length)];
-    if (n === 'exit') [hx, hy, cx, cy] = [below[0], below[1] + 34, below[0] - 62, below[1] + 30];
-    last = place = n;
-    chalkAt = [cx, cy];
+    spots = PLACES.filter(([n]) => !(n === 'moon' && fallen) && !(n === 'exit' && !below))
+      .map((p) => (p[0] === 'exit' ? ['exit', below[0], below[1] + 34, p[3], p[4], below[0] - 62, below[1] + 30] : p));
+    const open = spots.filter(([n]) => n !== last);
+    round += 1;
+    tell = round > 2 ? QUIET : 1;
+    slipped = close = false;
+    misses = grown = 0;
     chalks = [chalkMark(clue.piece), chalkMark(clue.piece)];
-    for (const c of chalks) c.setAttribute('transform', `translate(${cx} ${cy}) rotate(-7)`);
-    tx = hx;
-    ty = hy - 15 * size;
-    hiding = draw('g', { class: 'hunt-hider', transform: `translate(${hx} ${hy}) scale(${size})` },
+    hiding = draw('g', { class: 'hunt-hider' },
       draw('path', { d: 'M-22-4c0-16 9-26 22-26s22 10 22 26v4h-44z', fill: 'url(#g-ghost)' }),
       draw('ellipse', { cx: -8, cy: -15, rx: 2.8, ry: 4.4, fill: '#1d1613' }),
       draw('ellipse', { cx: 8, cy: -15, rx: 2.8, ry: 4.4, fill: '#1d1613' }));
-    svg.querySelector(before).before(hiding);
+    hide(open[Math.floor(Math.random() * open.length)]);
     // The dark is one enormous ring around the spot (its inner edge is the edge of the light, crisp like a real
     // follow-spot's), with a faint rim of light just inside it.
     spot = draw('g', { fill: 'none' }, draw('circle', { r: SPOT + 1200, stroke: '#030202', 'stroke-opacity': 0.94, 'stroke-width': 2400 }),
@@ -187,6 +236,7 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     move(480, 300, true);
     render();
     say(`${t('hunt.dark')} ${clueText()} ${words()}`, true);
+    growTimer = setTimeout(() => showHint(true, grow()), GROW_MS);
     sound.play('rustle');
     if (hadFocus) control.focus({ preventScroll: true });
     const r = stage.getBoundingClientRect();
@@ -200,7 +250,9 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, verdict, $ })
     const done = layer;
     if (!face) return;
     clearTimeout(dwell);
+    clearTimeout(growTimer);
     hiding = dwell = null;
+    last = place;
     outcome = [gaveUp, place, Math.max(1, Math.round((performance.now() - at) / 1000))];
     spot.setAttribute('transform', `translate(${tx} ${ty})`);
     face.classList.add('is-lit');

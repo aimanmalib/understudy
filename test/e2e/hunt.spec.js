@@ -127,6 +127,51 @@ test('the typo is the clue: the letter the address lost is chalked beside the hi
   expect(problems).toEqual([]);
 });
 
+test('never unfair: misses make the chalk bigger, then glow tape shows it in the dark and says where', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  const hint = page.locator('.hunt__hint');
+  const marks = page.locator('#stage .hunt-chalk');
+  // The spot starts in the middle of the stage, far from every hiding place: Enter there is a miss.
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(hint).toHaveText(/^Nothing there\. Someone has chalked it bigger\./);
+  await expect(marks.first()).toHaveClass(/is-big/);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(marks.first()).toHaveClass(/is-glow/);
+  await expect(hint).toContainText(/Glow tape marks a spot (behind|in|among|under) /);
+  // The copy over the dark is glowing now, not faint.
+  expect(await marks.last().evaluate((g) => Number(getComputedStyle(g).opacity))).toBeGreaterThan(0.5);
+  expect(problems).toEqual([]);
+});
+
+test('from the second round it slips away once when the light comes close and moves on; the third breathes quieter', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  await page.keyboard.press('Escape'); // the first round, given up
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0); // its face leaves with the lights
+  await press(page, 'Play again');
+  await expect(page.locator('.hunt__clue')).toContainText('Second round: it knows the light now.');
+  await expect(page.getByRole('application', { name: 'Follow-spot' })).toBeFocused();
+  const first = await face(page);
+  // Close to it but not on it (holding the light on it would find it), then three long steps away.
+  for (const key of keysTo({ x: 480, y: 300 }, { x: first.x, y: first.y + (first.y < 320 ? 100 : -100) })) await page.keyboard.press(key);
+  await expect(page.locator('.hunt__hint')).toHaveText(/^Hot/);
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press(first.x > 480 ? 'Shift+ArrowLeft' : 'Shift+ArrowRight');
+  await expect(page.locator('.hunt__hint')).toHaveText(/^Something moved backstage\./);
+  const said = () => page.evaluate(() => globalThis.said.join(' | '));
+  await expect.poll(said).toContain('Something moved backstage.');
+  const second = await face(page);
+  expect([second.x, second.y]).not.toEqual([first.x, first.y]);
+  // The chalk went with it.
+  const mark = await chalk(page);
+  expect(Math.hypot(mark.x - second.x, mark.y - second.y)).toBeLessThan(90);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#stage .hunt-hider')).toHaveCount(0);
+  await press(page, 'Play again');
+  await expect(page.locator('.hunt__clue')).toContainText('Round 3: it breathes more quietly now.');
+  expect(problems).toEqual([]);
+});
+
 test('pointer or finger: the spot follows, a miss says so, a click or tap on the face finds it', async ({ page, hasTouch }) => {
   const problems = watch(page);
   await page.goto('/tickts');

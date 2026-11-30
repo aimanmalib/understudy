@@ -32,7 +32,11 @@ const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // and the telegraph key, a secret role for the judges, and the director's commentary (labels on the stage and the
 // same sentences as a list for screen readers). The page was 63.1 KB before them and 64.8 KB after, about 1.7 KB for
 // all three; nothing of it runs before the ways out, which are still plain HTML.
-const budget = { page: 66 * 1024, fonts: 60 * 1024 };
+// Raised to 68 KB on 30 Nov 2026, 08:15 UTC, to make "Find the understudy" the deepest game of the entries, with what
+// the rival games had: the typo as the clue (Floor 404), a hider that slips away and rounds that get harder (Insert
+// Disk 404), a clue that grows when you struggle, and a best time per visitor. The page was 65.0 KB before them; the
+// game runs only after the show, when it is asked for, and the ways out are still plain HTML.
+const budget = { page: 68 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
 if (page > budget.page || fontTotal > budget.fonts) {
