@@ -20,6 +20,12 @@ const memory = createMemory(site.storageKey, site.maxRemembered);
 const sound = createSound();
 
 document.documentElement.classList.add('js');
+// A page change the browser carries as a view transition (the curtain, curtain.css) can be cut short by the browser
+// itself (a hidden tab, a second click); its promises then reject with no one listening, and the console calls that an
+// error. Nothing here waits on them, so they are let go quietly, on both sides of the page change.
+const letGo = (e) => { for (const p of [e.viewTransition?.ready, e.viewTransition?.finished, e.viewTransition?.updateCallbackDone]) p?.catch(() => {}); };
+addEventListener('pageswap', letGo);
+addEventListener('pagereveal', letGo);
 // "Pause motion", chosen on an earlier visit, holds on every page.
 if (memory.load().still) document.documentElement.classList.add('is-still');
 
