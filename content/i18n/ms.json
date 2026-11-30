@@ -445,6 +445,7 @@
     "onAir": "● Bersiaran · {title}",
     "away": "● Masih bersiaran… kembalilah"
   },
+  "invite": { "psst": "Psst. Nak main? Saya menyorok dalam gelap. Cari saya dengan lampu sorot." },
   "callboard": {
     "title": "Papan notis",
     "intro": "Nota yang ditampal oleh orang terakhir yang sesat di sini. Tinggalkan satu untuk yang seterusnya.",

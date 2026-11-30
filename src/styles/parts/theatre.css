@@ -191,3 +191,6 @@
 .stage-note::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #a3201c; }
 @keyframes note-drift { from { opacity: 0; transform: translate(-30px, -160px) rotate(-14deg); } 60% { transform: translate(12px, -20px) rotate(9deg); } to { opacity: 1; transform: rotate(4deg); } }
 @container (max-width: 220px) { .stage-note { display: none; } }
+/* The second whisper after the show: the invitation to the hunt, lower down so it clears the moon and the mic. */
+.psst--invite { top: auto; bottom: 30%; right: auto; left: 34%; max-width: min(40%, 280px); border-radius: 12px 12px 12px 3px; }
+.psst--invite::after { right: auto; left: -8px; border-left-color: transparent; border-right-color: var(--paper); }

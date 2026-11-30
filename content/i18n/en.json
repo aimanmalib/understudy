@@ -445,6 +445,7 @@
     "onAir": "● On air · {title}",
     "away": "● Still on air… come back"
   },
+  "invite": { "psst": "Psst. Want to play? I'll hide in the dark. Find me with the follow-spot." },
   "callboard": {
     "title": "The call board",
     "intro": "Notes pinned by the last people who got lost here. Leave one for the next.",
