@@ -10,9 +10,9 @@ npx playwright test test/e2e/status.spec.js --project=chromium                  
 BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.spec.js --project=chromium
 ```
 
-- 107 different missing addresses (the 100 in `test/unit/fixtures/urls.json` plus 7 more) answer 404 with the theatre
+- 121 different missing addresses (the 114 in `test/unit/fixtures/urls.json` plus 7 more) answer 404 with the theatre
   locally.
-- On the live site 104 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
+- On the live site 118 of them are checked and all answer 404. The other three are `/%zz` and `/%` (refused by the
   host's proxy with 400 before nginx) and `//cast` (the proxy merges the slashes and serves the cast page).
 - `HEAD` on a missing address: 404. Real pages: 200. Trailing slash or `.html` on a real page: one 301.
 - Headers on the 404: `Content-Security-Policy` with `script-src 'self'`, `X-Content-Type-Options: nosniff`,
@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-49 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+58 tests. 114 of 114 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -133,13 +133,16 @@ load.
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 30 November, 07:05 UTC, commit `970ac30`): HTML 6.7 KB, CSS 10.8 KB,
-JS 47.5 KB, 64.9 KB together (budget 66 KB). It was 39.1 KB on the evening of 29 November; the status-code and emoji
+First load of the 404 with gzip (`npm run check`, 30 November, 08:52 UTC, commit `6e8cf70`): HTML 7.1 KB, CSS 11.2 KB,
+JS 55.3 KB, 73.7 KB together (budget 75 KB). It was 39.1 KB on the evening of 29 November; the status-code and emoji
 roles, the curtain whisper, the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the
 deep-address costumes took it to 46.6 KB that night; on 30 November "Also close" with typo-reading search added 0.5 KB,
 the Morse 1.1 KB, typos inside longer addresses 0.2 KB, Pause motion, sharing, console cues, the call board inside the
 show, the power cut, the stage door and the ticket stub 3.9 KB (52.9 KB at 04:12 UTC); the four games in the wings, the
 invitation, the curtain at the stage door and the reasons beside "Also close" about 10.3 KB; haptics, the /judge role and
-the director's commentary 1.7 KB. Each raise of the budget is written down, with its reason, in `scripts/size.mjs`. The two font subsets
+the director's commentary 1.7 KB (65.0 KB at 07:05 UTC). On the last afternoon the status-code roles, the deeper hunt,
+the keys, the addresses in Malay and Hindi and the reading of accents took it to 73.7 KB (HTML 7.1 KB, CSS 11.2 KB, JS
+55.3 KB). Each raise of the budget is written down, with its reason, in
+`scripts/size.mjs`. The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

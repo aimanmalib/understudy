@@ -16,6 +16,11 @@
   telegraph key, prompt the understudy's forgotten line, and today's house count.
 - [A secret role for judges](https://understudy.sasateguh.com/judge). Press "Commentary" in the strip: numbered labels
   say how each part of the stage works.
+- [Status codes](https://understudy.sasateguh.com/451): every common code has its own role (/451 is refused a licence
+  by the Lord Chamberlain, /503 is a dark theatre, /429 is too many curtain calls); the strip says what the code means.
+- [An address in Malay or Hindi](https://understudy.sasateguh.com/cari) leads to its page; accents and invisible
+  characters copied from a chat are read through.
+- Press "?" on the 404 for every key it answers to; view the page source for a note from backstage.
 - [The programme](https://understudy.sasateguh.com/shows): every role, an address that plays it, hints for the secret ones.
 
 ## Check the gates

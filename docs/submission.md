@@ -23,7 +23,7 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. After the show, four games
 in the wings. Real 404s, three languages, keyboard, reduced motion and offline.
 
-### Medium (about 225 words, if the form's field is short)
+### Medium (about 230 words, if the form's field is short)
 
 Haunted, "The Last Transmission". My lost destination is a theatre that broadcast its plays live on the radio until
 the night it went dark. Its ghost is the understudy, the actor who goes on when the lead doesn't show up.
@@ -35,11 +35,12 @@ If a typo could mean two pages, both are offered, each with why. Nobody has to p
 If you want the show, knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the
 page you asked for, in cardboard, built from your address. Then it drops the act, and the ghost light flickers the
 way out in Morse, the way the station signed off. Forty-nine roles (thirty-two
-secret), a lighting desk, and four games in the wings: find the understudy in the dark with a follow-spot, tap a page
-on a telegraph key, prompt its forgotten line, see today's house. Leave and a curtain falls. Three languages.
+secret, every common status code among them), a lighting desk, and four games in the wings: find the understudy in the
+dark with a follow-spot, tap a page on a telegraph key, prompt its forgotten line, see today's house. Leave and a
+curtain falls. Three languages.
 
-Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 49 unit tests
-and 77 browser tests in two engines, zero axe violations.
+Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 58 unit tests
+and 94 browser tests in two engines, zero axe violations.
 
 ### Full (about 525 words)
 
@@ -69,9 +70,9 @@ understudy forgets its way out and you prompt it; and the house manager counts t
 printed on your ticket. Leave by any way out and a red curtain falls, then rises on the page you arrive at.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
-every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 49 unit tests,
-77 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 95–100 for performance and 100 for
-accessibility on the live 404 itself, about 65 KB for the 404.
+every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 58 unit tests,
+94 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse PERF_RANGE for performance and 100 for
+accessibility on the live 404 itself, about 74 KB for the 404.
 
 ## AI tools used, and what each helped with
 

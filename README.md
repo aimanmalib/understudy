@@ -63,7 +63,7 @@ way home. The original place invented inside it:
 
 | The brief asks | Here | Proven by |
 |---|---|---|
-| Gate 1: invented URLs on the live host load the custom 404 | nginx sends every address that isn't one of six real pages to the theatre (`deploy/nginx.conf`) | `status.spec.js` "missing addresses answer 404 with the theatre": 107 addresses locally, 104 on the live site |
+| Gate 1: invented URLs on the live host load the custom 404 | nginx sends every address that isn't one of six real pages to the theatre (`deploy/nginx.conf`) | `status.spec.js` "missing addresses answer 404 with the theatre": 121 addresses locally, 118 on the live site |
 | Gate 2: the document status is 404 (Network panel, Doc; `curl -I`) | `error_page 404 /404.html` keeps the status; `/404` and `/404.html` are 404 too | the same test, "HEAD on a missing address is 404 too", "the browser sees a 404 document, and a service worker does not change that" |
 | Gate 3: built in the 24-hour window | first commit `f31dc38` at 11:49 UTC on 29 November, two minutes after kickoff | `git log --reverse` |
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
@@ -135,7 +135,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 51 unit tests (114 labelled addresses, all classified correctly) and 77 browser tests run in
+`docs/decisions/`. 58 unit tests (114 labelled addresses, all classified correctly) and 94 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -160,7 +160,7 @@ understudy's lines spoken on air.
 announced politely to screen readers, reduced motion turns every animation off and so does the page's own **Pause
 motion** switch (remembered, for anyone whose system doesn't ask for it), sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 65 KB compressed before its two small font subsets (114 KB with them), with no images or audio
+and the 404 is about 74 KB compressed before its two small font subsets (123 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -216,13 +216,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 64.9 KB compressed (budget 66 KB), font subsets 49 KB (budget 60 KB) |
-| Missing addresses answering 404 with the theatre | 107 of 107 locally; 104 of 104 on the live site (three behave differently behind the proxy, see Limitations) |
+| Size budget (`npm run check`) | 404 first visit 73.7 KB compressed (budget 75 KB), font subsets 49 KB (budget 60 KB) |
+| Missing addresses answering 404 with the theatre | 121 of 121 locally; 118 of 118 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 114 of 114 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 95–99 · Accessibility 100 · Best practices 96. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
-| First load of the 404, compressed | about 65 KB (HTML 6.7 KB, CSS 10.8 KB, JS 47.5 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 74 KB (HTML 7.1 KB, CSS 11.2 KB, JS 55.3 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.8–1.9 s, diagnosis at 3.0 s, 126 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
