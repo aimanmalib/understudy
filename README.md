@@ -54,6 +54,8 @@ way home. The original place invented inside it:
 | [`/418`](https://understudy.sasateguh.com/418) | "418 is an HTTP status code (I'm a teapot), not a page." The costume is a cardboard teapot. `/500` faints, `/410` is gone, `/200` insists everything is OK |
 | [`/null`](https://understudy.sasateguh.com/null) | What code writes when a value is missing. The understudy plays nothing at all (`/undefined` and `/NaN` too) |
 | [`/🦄`](https://understudy.sasateguh.com/%F0%9F%A6%84) | Page names here are plain letters. The costume is your emoji, hand-made |
+| [`/cari`](https://understudy.sasateguh.com/cari) | Malay for "search", and what the Malay menu calls Search: the strip says the word is Malay and the way out is Search. [`/टिकट`](https://understudy.sasateguh.com/%E0%A4%9F%E0%A4%BF%E0%A4%95%E0%A4%9F), Hindi for tickets, leads to Tickets the same way |
+| [`/tíckets`](https://understudy.sasateguh.com/t%C3%ADckets) | Accents and full-width letters are read again in plain letters: Tickets. An invisible character copied out of a chat after `/tickets` is named and taken out |
 | [`/radio`](https://understudy.sasateguh.com/radio) | A secret role from the brief's own world: a cardboard radio set tuned to 404 kHz, "the last transmission, live from a page that isn't here" |
 | `/a-famous-tragedy` | Some roles aren't on the programme. The browser console has a hint |
 
@@ -67,7 +69,7 @@ way home. The original place invented inside it:
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
 | Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 36 roles, 19 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
-| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
+| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 32 kinds of mistake, and addresses typed in Malay or Hindi; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (114 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
 | Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 95–99 on mobile and 100 on desktop, Accessibility 100; the ways out on screen in 1.9 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
@@ -109,6 +111,8 @@ way home. The original place invented inside it:
 10. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
 11. Press **Commentary** in the strip: numbered glow-tape labels on the stage say how each part works (the strip, the
     costume, the ghost light, the moon, the lights, the house count), and a screen reader gets the same notes as a list.
+12. Press **?** for the keys: **K** knocks, **G** takes the way out, **P** pauses motion, **C** turns the commentary on,
+    and a switch in the list turns the letters off. Then view the page source: there is a note from backstage.
 
 ## How it answers the score sheet
 
@@ -122,15 +126,16 @@ developers type to test a 404: status codes (`/418` is a teapot), `/null`, keybo
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
 screen. When a typo is just as close to two pages ("shoe" is one letter from "show" and from "shop"), the strip
 goes to the first and adds the other with the reason ("Also close: Tickets (“shop”, one letter off)"), and the Search way out reads typos too: `/search?q=tickts` lists
-Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 28 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters, also in one word of a longer address (`/cheap-tikets`); stray brackets and quotes
-copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
+Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 32 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters, also in one word of a longer address (`/cheap-tikets`); stray brackets and quotes
+copied from chat messages, and invisible characters copied with them; accents and full-width letters; page names in
+Malay or Hindi ("cari", "टिकट"); wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
 robots probing for WordPress or `.env`; status codes; numbers; keyboard mashes. If you arrived by a link from another
 site, the strip says so: that link is out of date, not you. On a phone the way out and the knock are both on the
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 49 unit tests (100 labelled addresses, all classified correctly) and 77 browser tests run in
+`docs/decisions/`. 51 unit tests (114 labelled addresses, all classified correctly) and 77 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -213,7 +218,7 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 |---|---|
 | Size budget (`npm run check`) | 404 first visit 64.9 KB compressed (budget 66 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 107 of 107 locally; 104 of 104 on the live site (three behave differently behind the proxy, see Limitations) |
-| Diagnosis accuracy on the labelled fixture | 100 of 100 |
+| Diagnosis accuracy on the labelled fixture | 114 of 114 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 95–99 · Accessibility 100 · Best practices 96. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
@@ -249,7 +254,7 @@ GET /tickts
   ▼
 404.html  the strip (what went wrong, the ways out) works on its own
   │
-  ├─ src/diagnose.js       28 kinds of mistake, checked in order; data in content/*.json
+  ├─ src/diagnose.js       32 kinds of mistake, checked in order; data in content/*.json
   │                        "tickts" → typo, missing "e" → best page /tickets
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page, and any just as close
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
