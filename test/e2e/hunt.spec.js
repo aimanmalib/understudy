@@ -80,12 +80,7 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   await expect(hint).toHaveText(/^(Cold|Cool|Warmer)/);
   const said = () => page.evaluate(() => globalThis.said.join(' | '));
   await expect.poll(said).toContain('The house goes dark');
-  const { x, y } = await face(page);
-  const keys = [
-    ...Array(Math.abs(Math.round((x - 480) / STEP))).fill(x > 480 ? 'ArrowRight' : 'ArrowLeft'),
-    ...Array(Math.abs(Math.round((y - 300) / STEP))).fill(y > 300 ? 'ArrowDown' : 'ArrowUp'),
-  ];
-  for (const key of keys) await page.keyboard.press(key);
+  for (const key of keysTo({ x: 480, y: 300 }, await face(page))) await page.keyboard.press(key);
   await expect(hint).toHaveText(/^Hot: something is breathing\./);
   await page.keyboard.press('Enter');
   await expect(page.locator('.hunt__result')).toHaveText(/^Found .+, in \d+ seconds\.$/);
@@ -95,6 +90,40 @@ test('keyboard only: the arrow keys move the follow-spot, the hints get warmer, 
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
   await expect(page.locator('#stage .hunt-layer')).toHaveCount(0);
   await expect(page.locator('#stage')).not.toHaveClass(/is-hunting/);
+  expect(problems).toEqual([]);
+});
+
+// Arrow keys from where the spot is (it starts in the middle, 480 × 300) to a point on the stage.
+const keysTo = (from, to) => [
+  ...Array(Math.abs(Math.round((to.x - from.x) / STEP))).fill(to.x > from.x ? 'ArrowRight' : 'ArrowLeft'),
+  ...Array(Math.abs(Math.round((to.y - from.y) / STEP))).fill(to.y > from.y ? 'ArrowDown' : 'ArrowUp'),
+];
+
+// Where the chalk mark is, in stage units, and what it says.
+const chalk = (page) => page.locator('#stage .hunt-chalk').first().evaluate((g) => {
+  const m = g.transform.baseVal.consolidate().matrix;
+  return { x: m.e, y: m.f, text: g.textContent };
+});
+
+test('the typo is the clue: the letter the address lost is chalked beside the hiding place, and said in words', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  await expect(page.locator('.hunt__clue')).toHaveText('Look for “e” chalked on the boards: the letter your address lost. The understudy hides near it.');
+  const said = () => page.evaluate(() => globalThis.said.join(' | '));
+  await expect.poll(said).toContain('Look for “e” chalked on the boards');
+  // Two copies of the mark, plain in the light and faint over the dark, beside the face and nearer it than any other place.
+  await expect(page.locator('#stage .hunt-chalk')).toHaveCount(2);
+  const mark = await chalk(page);
+  const { x, y } = await face(page);
+  expect(mark.text).toBe('e');
+  expect(Math.hypot(mark.x - x, mark.y - y)).toBeLessThan(90);
+  // With the light on the chalk, the words read it out.
+  for (const key of keysTo({ x: 480, y: 300 }, mark)) await page.keyboard.press(key);
+  await expect(page.locator('.hunt__hint')).toContainText('Chalk on the boards here: “e”.');
+  // Gone with the round (holding the light there may have found it already).
+  if (await page.getByRole('application', { name: 'Follow-spot' }).isVisible()) await page.keyboard.press('Escape');
+  await expect(page.locator('.hunt__result')).toBeVisible();
+  await expect(page.locator('#stage .hunt-chalk')).toHaveCount(0, { timeout: 5_000 });
   expect(problems).toEqual([]);
 });
 

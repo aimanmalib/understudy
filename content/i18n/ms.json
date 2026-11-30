@@ -498,6 +498,12 @@
     "looking": "Lampu sorot kini {place}.",
     "found": "Dijumpai {place}, dalam {seconds} saat.",
     "revealed": "Rupa-rupanya ia {place} sejak tadi, bernafas perlahan-lahan.",
+    "clue": {
+      "lost": "Cari “{piece}” yang ditulis dengan kapur di pentas: huruf yang tercicir daripada alamat anda. Pelakon ganti menyorok di dekatnya.",
+      "swapped": "Cari “{piece}” yang ditulis dengan kapur di pentas: huruf yang tertukar tempat dalam alamat anda. Pelakon ganti menyorok di dekatnya.",
+      "page": "Cari “{piece}” yang ditulis dengan kapur di pentas: daripada {path}, halaman sebenar yang paling hampir. Pelakon ganti menyorok di dekatnya."
+    },
+    "chalkHere": "Ada tulisan kapur di sini: “{piece}”.",
     "foundDir": "(Dijumpai selepas {huntSeconds} saat. Pelakon ganti masuk semula ke dalam kostumnya dan tunduk hormat.)",
     "foundLine": "Menyorok itu sebahagian besar kerja ini. Selebihnya, menunggu untuk dijumpai.",
     "gaveUpDir": "(Lampu dinyalakan. Pelakon ganti nampak sedikit terasa kerana tiada siapa menjumpainya.)",

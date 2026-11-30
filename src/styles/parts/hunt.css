@@ -9,6 +9,11 @@
 .hunt-hider { opacity: .25; }
 .hunt-hider.is-lit { opacity: 1; }
 .hunt-cue { font: 700 27px var(--sans); fill: #ffe6ad; }
+/* The clue (src/hunt-clue.js): the letter the address lost, chalked beside the hiding place. Plain in the light; the
+   copy over the dark is faint, chalk catching what little light there is. */
+.hunt-chalk { fill: #efe6d0; stroke: #efe6d0; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.hunt-chalk text { font-size: 38px; stroke: none; }
+.hunt-layer .hunt-chalk { opacity: .09; }
 @media (max-width: 600px) {
   .hunt-cue { font-size: 40px; transform: translateY(84px); }
 }

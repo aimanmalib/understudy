@@ -498,6 +498,12 @@
     "looking": "The spot is {place}.",
     "found": "Found {place}, in {seconds} seconds.",
     "revealed": "It was {place} all along, breathing quietly.",
+    "clue": {
+      "lost": "Look for “{piece}” chalked on the boards: the letter your address lost. The understudy hides near it.",
+      "swapped": "Look for “{piece}” chalked on the boards: the letters your address swapped. The understudy hides near it.",
+      "page": "Look for “{piece}” chalked on the boards: from {path}, the nearest real page. The understudy hides near it."
+    },
+    "chalkHere": "Chalk on the boards here: “{piece}”.",
     "foundDir": "(Found after {huntSeconds} seconds. The understudy climbs back into its costume and bows.)",
     "foundLine": "Hiding is most of the job. The rest is waiting to be found.",
     "gaveUpDir": "(The lights come up. The understudy looks a little hurt that nobody found it.)",
