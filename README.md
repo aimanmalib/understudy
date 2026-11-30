@@ -15,7 +15,7 @@ World: **Haunted, "The Last Transmission"**.
 
 ![The 404 page for /tickts after the show: the strip at the top says one letter went missing, with the ways out top right (a glowing green Go to Tickets, then Home, Back and Search); below, a dark stage with the ON AIR lamp lit, where a ghost holds up a cardboard pricing page called Tickts, and above the ghost light a strip of telegraph tape spells T I C K E T S in red Morse dots and dashes; on the right, the prompt book: "The ghost light starts to flicker, and not at random... It spells T-I-C-K-E-T-S."](docs/media/desktop-tickts.jpg)
 
-![Three of the 35 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
+![Three of the 36 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
 
 This theatre broadcast its plays live on the radio, until the night it went dark. Theatres leave one bare bulb burning
 on the empty stage overnight, the ghost light, and some say it is there so the theatre's ghosts can perform. Here the
@@ -64,7 +64,7 @@ way home. The original place invented inside it:
 | Gate 3: built in the 24-hour window | first commit `f31dc38` at 11:49 UTC on 29 November, two minutes after kickoff | `git log --reverse` |
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
-| Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
+| Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 36 roles, 19 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
@@ -94,7 +94,7 @@ way home. The original place invented inside it:
    counting you).
 6. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
-   where each one leads. The prompt book counts the roles you've seen (35 in all, 18 of them secret), and
+   where each one leads. The prompt book counts the roles you've seen (36 in all, 19 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
 7. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab and its
    title says "Still on air… come back"; come back after a few seconds and the understudy was rehearsing someone
@@ -105,6 +105,8 @@ way home. The original place invented inside it:
    number and the way out in Morse) or **Share tonight's show**. Then leave by any way out: the curtain falls, rises
    on the real page, and that page says you came through the stage door.
 10. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
+11. Press **Commentary** in the strip: numbered glow-tape labels on the stage say how each part works (the strip, the
+    costume, the ghost light, the moon, the lights, the house count), and a screen reader gets the same notes as a list.
 
 ## How it answers the score sheet
 
@@ -132,7 +134,7 @@ Chromium and iPhone 13 WebKit, against the local server and the live site. No co
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
 whisper through the seam, the costume named on the easel before anyone knocks, knocking on the curtain itself, the
 ON AIR lamp and the microphone's tally light, a lighting desk with real faders (house lights up: every seat is empty
-except one), a repertoire of 35 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
+except one), a repertoire of 36 roles to collect, the ghost's shadow on the back wall, the flickering bulb, a costume that falls
 flat, the ghost light switched off (don't), the cardboard that tears on your third visit, a marker on the fourth,
 and on the fifth the house lights come up and the pages you lost tonight stand on stage in cardboard. After the show
 the ghost light sends the way out in Morse code, and a strip of telegraph tape prints it letter by letter. From the
@@ -161,7 +163,7 @@ files. Numbers below.
 - [x] **Works offline.** After one visit, a service worker keeps the theatre; a missing page offline still gets
       the understudy (and still answers 404). Lose the network during the show and the theatre plays it as a power
       cut: the lights die, the ghost light stays on, the show goes on.
-- [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: eighteen roles that aren't on
+- [x] **A secret for the curious.** A key, a code and a click, as the brief puts it: nineteen roles that aren't on
       the programme (the programme counts the ones you've found), type **boo** or **sos** during the show, click the
       **moon** backstage (it's cardboard too), poke the understudy five times, a lead hiding in the audience, a ghost
       and cues in the console (`understudy.help()`), and an `X-Understudy` header.

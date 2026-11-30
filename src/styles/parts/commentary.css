@@ -1,0 +1,45 @@
+/* The director's commentary (src/commentary.js): glow-tape numbers on the stage, each with a slip that says how that
+   part works. Sized by the stage (cqi); each place is the stage picture's own coordinate, x / 9.6 and y / 9.6 cqi
+   (the picture is 960 wide). Decoration over the picture: clicks go straight through to the stage. */
+.tool__icon--commentary {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v9H8l-4 3v-3H2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v9H8l-4 3v-3H2z'/%3E%3C/svg%3E");
+}
+@media (max-width: 560px) {
+  .tool #commentary-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.dc { position: absolute; inset: 0; z-index: 4; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.dc__cue {
+  position: absolute; display: flex; gap: .4em; align-items: flex-start; max-width: 24cqi;
+  font: 600 clamp(.6rem, 1.55cqi, .8rem)/1.3 var(--sans); animation: rise-in .4s ease-out both;
+}
+.dc__n {
+  flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%;
+  background: #12090c; color: var(--phosphor); border: 2px solid var(--phosphor); box-shadow: 0 0 .7em #9dff7a80; font-weight: 800;
+}
+.dc__text { padding: .3em .5em .35em; border-radius: 3px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 14px -6px #000; }
+.dc__cue--strip { left: 34.4cqi; top: 1cqi; }
+.dc__cue--costume { left: 65.6cqi; top: 28.1cqi; }
+.dc__cue--ghost { right: 76.3cqi; top: 38.8cqi; flex-direction: row-reverse; max-width: 22cqi; }
+.dc__cue--moon { left: 21.5cqi; top: 16.5cqi; max-width: 20cqi; }
+.dc__cue--lights { left: 61.5cqi; top: 6.7cqi; max-width: 22cqi; }
+.dc__cue--house { left: 31.3cqi; top: 50cqi; }
+.is-hunting .dc { display: none; } /* the house is dark for the hunt: the tape would give the game away */
+/* A small stage: only the numbers on the tape, and the sentences in the list under the stage. */
+@container (max-width: 639px) {
+  .dc__text { display: none; }
+  .dc__n { font-size: .72rem; }
+  .dc__cue--lights { left: 50cqi; } /* on the spotlight itself, clear of the EXIT sign, which a small stage keeps big */
+}
+.dc-list {
+  order: 3; margin: 10px 0 0; padding: 10px 14px 10px 36px; border-radius: 8px;
+  background: #1b1311; border: 1px solid #3a2c22; color: var(--bone); font: .92rem/1.45 var(--sans);
+}
+.dc-list li + li { margin-top: 4px; }
+.dc-list li::marker { color: var(--phosphor); font-weight: 800; }
+/* A big stage has the sentences on it: the list is for screen readers only. */
+@container (min-width: 640px) {
+  .dc-list { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+/* While the commentary is on, a phone's stage is not pinned: with the list under it, it would cover the prompt book. */
+.stage-wrap.is-live:has(> .dc-list) { position: relative; }

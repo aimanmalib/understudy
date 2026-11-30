@@ -25,6 +25,7 @@ test('secret roles are found, and are not on the programme', () => {
     '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost',
     '/understudy': 'mirror', '/romeo': 'balcony', '/phantom': 'chandelier', '/encore': 'roses', '/intermission': 'interval', '/backstage': 'greenroom',
     '/418': 'teapot', '/500': 'faint', '/410': 'gone', '/200': 'fine', '/null': 'void', '/undefined': 'void', '/503': 'interval',
+    '/judge': 'judge', '/judges': 'judge', '/Judge': 'judge',
   };
   for (const [p, type] of Object.entries(secrets)) {
     const c = dress(p);
@@ -32,8 +33,8 @@ test('secret roles are found, and are not on the programme', () => {
     assert.equal(c.secret, true, p);
   }
   const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
-  for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room']) assert.ok(!programme.includes(word), word);
-  assert.equal(SECRET_ROLE_TYPES.length, 18);
+  for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room', 'judge']) assert.ok(!programme.includes(word), word);
+  assert.equal(SECRET_ROLE_TYPES.length, 19);
   assert.deepEqual([dress('/radio').type, dress('/deep/lost/page').type, dress('/deep/lost/page').lost, dress('/weather/moon').crumbs], ['radio', 'breadcrumb', 1, ['weather', 'moon']]);
   assert.deepEqual([dress('/🦄').type, dress('/🦄').title, dress('/blog/🎭-night').title], ['emoji', '🦄', '🎭']);
   assert.equal(dress('/NaN').title, 'NaN');

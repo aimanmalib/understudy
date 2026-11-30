@@ -28,7 +28,11 @@ const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // Raised to 64 KB at 04:45 UTC for the games in the wings (find the understudy, the telegraph key, prompting a line),
 // the curtain at the stage door and the house count: the plays the other entries were built around. The ways out stay
 // plain HTML before any script; Lighthouse is measured again after them.
-const budget = { page: 64 * 1024, fonts: 60 * 1024 };
+// Raised to 66 KB at 06:20 UTC for three small extras the owner approved (docs/decisions/0007): haptics on the knock
+// and the telegraph key, a secret role for the judges, and the director's commentary (labels on the stage and the
+// same sentences as a list for screen readers). The page was 63.1 KB before them and 64.8 KB after, about 1.7 KB for
+// all three; nothing of it runs before the ways out, which are still plain HTML.
+const budget = { page: 66 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
 if (page > budget.page || fontTotal > budget.fonts) {

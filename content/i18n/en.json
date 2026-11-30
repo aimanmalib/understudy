@@ -221,7 +221,8 @@
     "void": "nothing at all (null)",
     "emoji": "emoji",
     "breadcrumb": "breadcrumb trail",
-    "radio": "radio set"
+    "radio": "radio set",
+    "judge": "judge"
   },
   "playbill": {
     "easel1": "every missing",
@@ -467,9 +468,20 @@
     "fine": "The code that says everything is fine.",
     "void": "What code writes when there is nothing there.",
     "radio": "What this theatre once was, on air.",
-    "emoji": "A picture where a word should be."
+    "emoji": "A picture where a word should be.",
+    "judge": "Someone in the front row with a clipboard and a pencil."
   },
   "plays": { "title": "Games in the wings" },
+  "commentary": {
+    "button": "Commentary",
+    "title": "Director's commentary",
+    "strip": "The strip up top is plain HTML: the answer for screen readers and for browsers without JavaScript.",
+    "costume": "The costume is cut from the words of your address: the same address always gets the same one.",
+    "ghost": "After the show the ghost light spells the way out in Morse, and the tape prints each letter.",
+    "moon": "The cardboard moon is cut to tonight's real phase of the moon.",
+    "lights": "The lighting desk in the prompt book works these lights, and the ghost light always comes back on.",
+    "house": "The house count in the prompt book is real: shows started here today, one number, nothing about you."
+  },
   "hunt": {
     "intro": "When the house lights go down between scenes, understudies hide. That's what they do.",
     "start": "Find the understudy",

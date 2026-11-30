@@ -4,7 +4,7 @@
 const NIGHT_MS = 6 * 60 * 60 * 1000; // a gap longer than this starts a new night
 
 function blank() {
-  return { v: 1, visits: 0, last: 0, lost: [], seen: [], sound: false, lang: null, still: false, door: null };
+  return { v: 1, visits: 0, last: 0, lost: [], seen: [], sound: false, lang: null, still: false, commentary: false, door: null };
 }
 
 export function createMemory(key, max = 10, storage = globalThis.localStorage) {
@@ -23,6 +23,7 @@ export function createMemory(key, max = 10, storage = globalThis.localStorage) {
         sound: data.sound === true,
         lang: typeof data.lang === 'string' ? data.lang : null,
         still: data.still === true, // "Pause motion", chosen on the page
+        commentary: data.commentary === true, // the director's commentary, switched on in the strip
         // Left the 404 by a link: which address, and when (the next real page says you came through the stage door).
         door: data.door && typeof data.door.path === 'string' && Number.isFinite(data.door.at) ? { path: data.door.path.slice(0, 60), at: data.door.at } : null,
       };
