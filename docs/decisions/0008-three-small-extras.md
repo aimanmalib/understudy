@@ -54,5 +54,4 @@ house count (shows started today, one number, nothing about the visitor).
 - Rolling back haptics is removing `wireHaptics` from `src/plays.js`; the commentary, removing `wireCommentary` there
   and its button in `pages/404.html`.
 - The page budget went from 64 KB to 66 KB (`scripts/size.mjs` says why): 63.1 KB before the three, 64.8 KB after.
-- The repertoire is 36 roles, 19 of them secret; the README counts follow. `docs/submission.md` (the text sent with
-  the entry) still says 35 and 18.
+- The repertoire is 36 roles, 19 of them secret; the README counts follow (final counts in decision 0009).
