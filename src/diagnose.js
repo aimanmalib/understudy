@@ -22,7 +22,7 @@ const EXTENSIONS = {
   shtml: 'server-side includes', cfm: 'ColdFusion', json: 'JSON files', xml: 'XML files', txt: 'text files', md: 'Markdown files',
 };
 // Status codes people type to test a 404 page. The name stays in English: it is the code's name, not prose.
-const STATUS_CODES = {
+export const STATUS_CODES = {
   200: 'OK', 201: 'Created', 204: 'No Content', 301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified',
   400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 405: 'Method Not Allowed', 408: 'Request Timeout', 410: 'Gone',
   418: "I'm a teapot", 429: 'Too Many Requests', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error',

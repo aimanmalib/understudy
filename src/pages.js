@@ -1,7 +1,7 @@
 // The real pages of the theatre: "Get lost", the try-an-address box, and search.
 
 import { seeded } from './hash.js';
-import { ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
+import { ORDINARY_ROLES, SECRET_ROLE_TYPES, STATUS_ROLE_TYPES } from './costume/index.js';
 import { noteItems, fetchNotes } from './callboard.js';
 import { prepare } from './diagnose.js';
 import { within } from './match.js';
@@ -77,12 +77,17 @@ function markProgramme(i18n, memory, site) {
     li.querySelector('.pair__a').append(' ', badge);
   });
   const found = SECRET_ROLE_TYPES.filter((r) => seen.includes(r));
-  // The ones not found yet each get a hint: enough to find them, not enough to spoil them.
+  // The ones not found yet each get a hint: enough to find them, not enough to spoil them. The status codes' riddles
+  // come in a list of their own, in number order.
   const missing = SECRET_ROLE_TYPES.filter((r) => !seen.includes(r));
-  const hintsTitle = document.getElementById('secret-hints-title');
-  hintsTitle.textContent = i18n.t('stage.secretHintsTitle');
-  hintsTitle.hidden = !missing.length;
-  document.getElementById('secret-hints').replaceChildren(...missing.map((r) => Object.assign(document.createElement('li'), { textContent: i18n.t(`secretHints.${r}`) })));
+  const groups = [['secret-hints', 'stage.secretHintsTitle', (r) => !STATUS_ROLE_TYPES.includes(r)], ['status-hints', 'stage.statusHintsTitle', (r) => STATUS_ROLE_TYPES.includes(r)]];
+  for (const [id, key, keep] of groups) {
+    const roles = missing.filter(keep);
+    const title = document.getElementById(`${id}-title`);
+    title.textContent = i18n.t(key);
+    title.hidden = !roles.length;
+    document.getElementById(id).replaceChildren(...roles.map((r) => Object.assign(document.createElement('li'), { textContent: i18n.t(`secretHints.${r}`) })));
+  }
   document.getElementById('secret-count').textContent = i18n.t('stage.secretCount', { s: found.length, secret: SECRET_ROLE_TYPES.length });
   const list = document.getElementById('secret-list');
   list.replaceChildren(...found.map((r) => {

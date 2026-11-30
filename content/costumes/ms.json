@@ -120,7 +120,7 @@
       "Lima ratus. Ralat dalaman pelayan. (Pelakon ganti pengsan. Jeda yang panjang. Pelakon ganti bangun semula.) Maaf. Ada yang tak kena di belakang pentas. Persembahan diteruskan."
     ],
     "gone": [
-      "Empat-satu-kosong: sudah pergi. Bukan hilang. Pergi. Ia kemas beg dan tak tinggalkan alamat baharu. Penghantaran lewat pun dapat yang ini."
+      "Empat-satu-kosong: sudah tiada. Persembahan ini ditutup buat selamanya dan setnya sudah dibongkar: bukan hilang, tetapi pergi, tanpa alamat baharu. Penghantaran lewat pun dapat yang ini."
     ],
     "fine": [
       "Dua ratus: OK! Semuanya OK! Halaman ini memang wujud dan saya memang halaman itu. (Alat pelayar awak kata 404. Alat pelayar awak betul.)"
@@ -141,6 +141,45 @@
     ],
     "judge": [
       "Malam ini saya melakonkan hakim. Papan klip, pensel, muka sangat serius. Cara awak sesat dapat sepuluh daripada sepuluh, dan satu lagi untuk rasa ingin tahu. Jangan risau: saya kadbod, markah saya tak dikira."
+    ],
+    "transfer": [
+      "Tiga-kosong-satu: berpindah buat selamanya. Persembahan ini sudah berpindah ke West End. Saya cuma poster yang tertinggal di pintu lama."
+    ],
+    "touring": [
+      "Tiga-kosong-dua: dijumpai, di tempat lain. Rombongan sedang menjelajah minggu ini, tetapi di sinilah masih rumahnya, jadi simpan alamat ini."
+    ],
+    "longrun": [
+      "Tiga-kosong-empat: tidak diubah. Persembahan sama seperti semalam, tiada satu perkataan pun berubah. 304 yang sebenar tidak membawa halaman langsung, jadi saya lakonkan secara mim."
+    ],
+    "garbled": [
+      "Empat ratus: permintaan tidak sah. Isyarat sampai melalui fon kepala sebagai “Lampu, sedia, dua belas, mula, ke?” Tiada siapa boleh bertindak atas isyarat begitu."
+    ],
+    "stagedoor": [
+      "Empat-kosong-satu: pintu pentas, untuk ahli rombongan sahaja. Penjaga pintu pentas belum kenal anda: daftar masuk dahulu, kemudian ketuk semula."
+    ],
+    "castonly": [
+      "Empat-kosong-tiga: belakang pentas, pelakon sahaja. Penjaga pintu pentas tahu betul siapa anda, dan jawapannya tetap tidak."
+    ],
+    "houserules": [
+      "Empat-kosong-lima: kaedah tidak dibenarkan. Panggung betul, jalan masuk salah: menonton dialu-alukan, memanjat ke atas pentas tidak."
+    ],
+    "cue": [
+      "Empat-kosong-lapan: permintaan tamat masa. Saya menunggu isyarat anda di sayap pentas. Ia tak kunjung tiba, jadi saya kembali ke bilik persalinan."
+    ],
+    "bows": [
+      "Empat-dua-sembilan: terlalu banyak panggilan tirai! Saya sudah tunduk hormat dua puluh kali. Tunggu seminit sebelum memanggil saya keluar lagi."
+    ],
+    "censor": [
+      "Empat-lima-satu: Lord Chamberlain menolak lesen untuk halaman ini. Dari 1737 hingga 1968, setiap drama baharu di Britain memerlukan lesennya, dan pensel birunya memotong apa sahaja yang tidak disukainya."
+    ],
+    "prompt": [
+      "Lima-kosong-dua: get laluan rosak. Pembisik skrip menyampaikan baris saya, tetapi buku itu sudah memberinya baris yang karut: “To bee oar knot two bee?”"
+    ],
+    "dark": [
+      "Lima-kosong-tiga: panggung gelap malam ini, begitulah orang teater menyebut malam tanpa persembahan. Datang lagi nanti; lampu hantu tetap menyala."
+    ],
+    "bus": [
+      "Lima-kosong-empat: get laluan tamat masa. Saya menunggu pelakon utama di perhentian, tetapi basnya tak kunjung tiba. Cuba lagi sebentar nanti: bas memang akan sampai."
     ]
   }
 }

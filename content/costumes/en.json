@@ -120,7 +120,7 @@
       "Five hundred. Internal server error. (The understudy faints. A long pause. The understudy gets up.) Sorry. Something went wrong backstage. The show goes on."
     ],
     "gone": [
-      "Four-ten: gone. Not missing. Gone. It packed its bags and left no forwarding address. Late submissions get this one too."
+      "Four-ten: gone. The show closed for good and the set has been struck: not missing, gone, with no forwarding address. Late submissions get this one too."
     ],
     "fine": [
       "Two hundred: OK! Everything is OK! This page definitely exists and I am definitely it. (Your browser's tools say 404. Your browser's tools are right.)"
@@ -141,6 +141,45 @@
     ],
     "judge": [
       "Tonight I play a judge. Clipboard, pencil, very serious face. Your getting lost scores ten out of ten, and one more for curiosity. Relax: I'm cardboard, and my marks don't count."
+    ],
+    "transfer": [
+      "Three-oh-one: moved permanently. The show has transferred to the West End, for good. I'm the poster left on the old door."
+    ],
+    "touring": [
+      "Three-oh-two: found, elsewhere. The company is on tour this week, but this is still its home, so keep the address."
+    ],
+    "longrun": [
+      "Three-oh-four: not modified. Same show as last night, not a word changed. A real 304 carries no page at all, so I'll mime it."
+    ],
+    "garbled": [
+      "Four hundred: bad request. The cue came over the headset as “Lights, stand, twelve, go, by?” Nobody can act on that."
+    ],
+    "stagedoor": [
+      "Four-oh-one: the stage door, company only. The stage door keeper doesn't know you yet: sign in first, then knock again."
+    ],
+    "castonly": [
+      "Four-oh-three: backstage, cast only. The stage door keeper knows exactly who you are, and it's still no."
+    ],
+    "houserules": [
+      "Four-oh-five: method not allowed. Right theatre, wrong way in: watching is welcome, climbing onto the stage is not."
+    ],
+    "cue": [
+      "Four-oh-eight: request timeout. I waited in the wings for your cue. It never came, so I went back to my dressing room."
+    ],
+    "bows": [
+      "Four-two-nine: too many curtain calls! I've bowed twenty times. Please wait a minute before you call me out again."
+    ],
+    "censor": [
+      "Four-five-one: the Lord Chamberlain has refused this page a licence. From 1737 until 1968 every new play in Britain needed one, and his blue pencil cut whatever he disliked."
+    ],
+    "prompt": [
+      "Five-oh-two: bad gateway. The prompter passed on my line, but the book had sent him nonsense: “To bee oar knot two bee?”"
+    ],
+    "dark": [
+      "Five-oh-three: the theatre is dark tonight, as theatres say of a night with no show. Come back later; the ghost light stays on."
+    ],
+    "bus": [
+      "Five-oh-four: gateway timeout. I waited at the stop for the lead, but their bus never came. Try again soon: buses do turn up."
     ]
   }
 }

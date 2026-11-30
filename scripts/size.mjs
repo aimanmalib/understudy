@@ -32,7 +32,11 @@ const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // and the telegraph key, a secret role for the judges, and the director's commentary (labels on the stage and the
 // same sentences as a list for screen readers). The page was 63.1 KB before them and 64.8 KB after, about 1.7 KB for
 // all three; nothing of it runs before the ways out, which are still plain HTML.
-const budget = { page: 66 * 1024, fonts: 60 * 1024 };
+// Raised to 70 KB on 30 Nov 2026, 08:20 UTC, for the status-code company: 13 more codes (301 to 504) each play a role
+// of their own, a costume and a line from a real theatre, and the strip says in plain words what each of the 19 codes
+// it knows means. The page was 65.0 KB before and 68.6 KB after: about 1.9 KB of drawings and 1.7 KB of English text
+// (Malay and Hindi load only when chosen). The ways out are still plain HTML that work before any script.
+const budget = { page: 70 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
 if (page > budget.page || fontTotal > budget.fonts) {

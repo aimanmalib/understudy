@@ -124,8 +124,9 @@ test('the programme links an address for every role, and leaving the 404 by a li
   await page.goto('/shows');
   await expect(page.locator('.roles .role-try a')).toHaveCount(17);
   await expect(page.locator('.roles .role-try a').first()).toHaveAttribute('href', '/our-pricing-plans');
-  await expect(page.locator('#secret-hints li')).toHaveCount(19); // a hint for every secret role not found yet
-  await expect(page.locator('#secret-hints')).toContainText('Short and stout: a status code.');
+  await expect(page.locator('#secret-hints li')).toHaveCount(15); // a hint for every secret role not found yet
+  await expect(page.locator('#status-hints li')).toHaveCount(17); // and a riddle for every status code
+  await expect(page.locator('#status-hints')).toContainText('Short and stout: a status code.');
   await page.goto('/tickts');
   await page.getByRole('link', { name: 'Go to Tickets' }).click();
   await expect(page).toHaveURL(/\/tickets$/);

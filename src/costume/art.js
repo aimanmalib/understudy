@@ -1,15 +1,16 @@
 // The drawing on the cardboard: a list of SVG shapes for each costume, in marker. Pure data (no DOM), so it can be
 // tested in Node; stage.js turns the list into elements. Text from the address only ever lands in a text node.
-// The drawings themselves live in draw-ordinary.js and draw-secret.js; the marker kit in shapes.js.
+// The drawings themselves live in draw-ordinary.js, draw-secret.js and draw-status.js; the marker kit in shapes.js.
 
 import { seeded } from '../hash.js';
 import { W, H, FADED, BOX_PRINT, textShape, tape } from './shapes.js';
 import { ORDINARY_DRAW } from './draw-ordinary.js';
 import { SECRET_DRAW } from './draw-secret.js';
+import { STATUS_DRAW } from './draw-status.js';
 
 export { W, H, fitTitle } from './shapes.js';
 
-const DRAW = { ...ORDINARY_DRAW, ...SECRET_DRAW };
+const DRAW = { ...ORDINARY_DRAW, ...SECRET_DRAW, ...STATUS_DRAW };
 
 /** Every shape for one costume, decorations included. */
 export function costumeArt(costume) {

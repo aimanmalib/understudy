@@ -19,11 +19,13 @@ export const SECRET_ROLES = {
   'green-room': 'greenroom', greenroom: 'greenroom', backstage: 'greenroom', 'dressing-room': 'greenroom',
   // What developers type first on a 404 page: status codes and the values code writes when something is missing.
   418: 'teapot', teapot: 'teapot', 'im-a-teapot': 'teapot', coffee: 'teapot',
-  500: 'faint', 502: 'faint', 'internal-server-error': 'faint', 'server-error': 'faint', crash: 'faint',
+  500: 'faint', 'internal-server-error': 'faint', 'server-error': 'faint', crash: 'faint',
   410: 'gone',
   200: 'fine', '200-ok': 'fine',
   null: 'void', undefined: 'void', nan: 'void', nil: 'void',
-  503: 'interval',
+  // Every common status code has a role of its own, a scene from a real theatre (drawn in draw-status.js).
+  301: 'transfer', 302: 'touring', 304: 'longrun', 400: 'garbled', 401: 'stagedoor', 403: 'castonly', 405: 'houserules',
+  408: 'cue', 429: 'bows', 451: 'censor', 502: 'prompt', 503: 'dark', 504: 'bus',
   // The brief's own world: The Last Transmission.
   radio: 'radio', transmission: 'radio', 'the-last-transmission': 'radio', 'last-transmission': 'radio', signal: 'radio',
   frequency: 'radio', broadcast: 'radio', 'on-air': 'radio',
@@ -34,8 +36,10 @@ const CODE_VALUES = { null: 'null', undefined: 'undefined', nan: 'NaN', nil: 'ni
 
 /** Every role, for the repertoire count: ordinary costumes first, then the secret ones. */
 export const ORDINARY_ROLES = ['pricing', 'article', 'login', 'shop', 'about', 'contact', 'docs', 'careers', 'events', 'generic', 'numbers', 'vault', 'keyboard', 'testcard', 'self404', 'literal', 'breadcrumb'];
+// The status-code company: every role a number plays, in number order (listed after the others on the programme).
+export const STATUS_ROLE_TYPES = [...new Set(Object.keys(SECRET_ROLES).filter((k) => /^\d+$/.test(k)).map((k) => SECRET_ROLES[k]))];
 // The emoji role has no word: any address with an emoji in it gets it (see pickCostume).
-export const SECRET_ROLE_TYPES = [...new Set([...Object.values(SECRET_ROLES), 'emoji'])];
+export const SECRET_ROLE_TYPES = [...new Set([...Object.values(SECRET_ROLES).filter((r) => !STATUS_ROLE_TYPES.includes(r)), 'emoji', ...STATUS_ROLE_TYPES])];
 
 /** Words that pick a costume, checked in this order (the first type with a matching word wins). */
 export const COSTUME_WORDS = [
@@ -71,7 +75,7 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'self404') return make('self404');
   if (verdict.kind === 'literal') return make('literal');
   const hit = segs.find((s) => Object.prototype.hasOwnProperty.call(SECRET_ROLES, s));
-  if (hit) return make(SECRET_ROLES[hit], { secret: true, ...(CODE_VALUES[hit] ? { title: CODE_VALUES[hit] } : {}) });
+  if (hit) return make(SECRET_ROLES[hit], { secret: true, ...(CODE_VALUES[hit] || /^\d+$/.test(hit) ? { title: CODE_VALUES[hit] || hit } : {}) });
   if (verdict.kind === 'emoji') {
     const faces = Array.from(verdict.path || '').filter((ch) => /\p{Extended_Pictographic}/u.test(ch)).slice(0, 3).join('');
     return make('emoji', { secret: true, title: faces || '?' });

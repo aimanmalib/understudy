@@ -24,7 +24,7 @@ test('secret roles are found, and are not on the programme', () => {
   const secrets = {
     '/hamlet': 'skull', '/exit-pursued-by-a-bear': 'bear', '/macbeth': 'scottish', '/break-a-leg': 'leg', '/ghost': 'ghost',
     '/understudy': 'mirror', '/romeo': 'balcony', '/phantom': 'chandelier', '/encore': 'roses', '/intermission': 'interval', '/backstage': 'greenroom',
-    '/418': 'teapot', '/500': 'faint', '/410': 'gone', '/200': 'fine', '/null': 'void', '/undefined': 'void', '/503': 'interval',
+    '/418': 'teapot', '/500': 'faint', '/410': 'gone', '/200': 'fine', '/null': 'void', '/undefined': 'void', '/503': 'dark',
     '/judge': 'judge', '/judges': 'judge', '/Judge': 'judge',
   };
   for (const [p, type] of Object.entries(secrets)) {
@@ -34,11 +34,33 @@ test('secret roles are found, and are not on the programme', () => {
   }
   const programme = JSON.stringify(readJson('content/i18n/en.json').showsPage.roles).toLowerCase();
   for (const word of ['hamlet', 'macbeth', 'bear', 'yorick', 'romeo', 'phantom', 'encore', 'interval', 'green room', 'judge']) assert.ok(!programme.includes(word), word);
-  assert.equal(SECRET_ROLE_TYPES.length, 19);
+  assert.equal(SECRET_ROLE_TYPES.length, 32);
   assert.deepEqual([dress('/radio').type, dress('/deep/lost/page').type, dress('/deep/lost/page').lost, dress('/weather/moon').crumbs], ['radio', 'breadcrumb', 1, ['weather', 'moon']]);
   assert.deepEqual([dress('/🦄').type, dress('/🦄').title, dress('/blog/🎭-night').title], ['emoji', '🦄', '🎭']);
   assert.equal(dress('/NaN').title, 'NaN');
   assert.equal(new Set([...ORDINARY_ROLES, ...SECRET_ROLE_TYPES]).size, ORDINARY_ROLES.length + SECRET_ROLE_TYPES.length);
+});
+
+test('every common status code plays a role of its own, and the strip says what the code means', () => {
+  const codes = ['200', '301', '302', '304', '400', '401', '403', '405', '408', '410', '418', '429', '451', '500', '502', '503', '504'];
+  const i18n = Object.fromEntries(['en', 'ms', 'hi'].map((l) => [l, readJson(`content/i18n/${l}.json`)]));
+  const types = new Set();
+  for (const code of codes) {
+    const c = dress(`/${code}`);
+    assert.equal(c.secret, true, code);
+    types.add(c.type);
+    assert.ok(lines(c.type)?.length, `${code}: a line`);
+    assert.ok(i18n.en.costumes[c.type] && i18n.en.secretHints[c.type], `${code}: a name and a hint`);
+    const words = costumeArt(c).filter((s) => s.tag === 'text').map((s) => s.text);
+    assert.ok(words.some((w) => w.includes(code)), `${code}: the number is on the cardboard`);
+  }
+  assert.equal(types.size, codes.length);
+  // Every number the diagnosis reads as a status code has a plain meaning, in every language.
+  for (let n = 100; n < 600; n += 1) {
+    if (diagnose(`/${n}`, ctx).kind !== 'statusCode') continue;
+    for (const [lang, ui] of Object.entries(i18n)) assert.ok(ui.why.codes[n]?.length > 20, `${lang} why.codes.${n}`);
+  }
+  assert.match(i18n.en.why.statusCode, /\{meaning\}/);
 });
 
 test('same address, same costume and line; different address, usually different', () => {
