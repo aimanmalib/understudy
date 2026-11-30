@@ -32,7 +32,7 @@
 ## For judges and their agents
 
 - [Every criterion mapped to its proof](https://github.com/aimanmalib/understudy#for-the-judges-every-check-and-where-it-is-proven)
-- [A picture of each check](https://github.com/aimanmalib/understudy/blob/main/docs/JUDGE-PACK.md)
+- [A picture of each check](https://github.com/aimanmalib/understudy/blob/main/docs/JUDGE-PACK.md) (also as a PDF: https://github.com/aimanmalib/understudy/blob/main/docs/judge-pack.pdf)
 - [Measurements, with the commands](https://github.com/aimanmalib/understudy/blob/main/docs/MEASURED.md)
 - [Decisions](https://github.com/aimanmalib/understudy/tree/main/docs/decisions)
 - In the browser console on any missing page: `understudy.help()`.

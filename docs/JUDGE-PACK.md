@@ -2,6 +2,7 @@
 
 One picture for each thing the brief asks about, taken from the live site by `node scripts/judge-pack.mjs` (Chromium
 at 1366 × 768, and WebKit as an iPhone 13). Every picture has the address that makes it, so you can open the real thing.
+The same pack as a PDF to print or skim: [`judge-pack.pdf`](judge-pack.pdf).
 The browser tests that check each behaviour are listed in the [README's judge table](../README.md#for-the-judges-every-check-and-where-it-is-proven).
 
 ## Helpful while lost (20)

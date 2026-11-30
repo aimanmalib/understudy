@@ -30,7 +30,7 @@ World: **Haunted, "The Last Transmission"**.
   on Slow 3G.
 - **Craft:** plain HTML, CSS and SVG with small ES modules and no runtime dependencies; 59 unit tests and 99 browser
   tests (Chromium and iPhone WebKit) that also run against the live site; nine decision records; and
-  [a picture of every check](docs/JUDGE-PACK.md).
+  [a picture of every check](docs/JUDGE-PACK.md) (also [as a 9-page PDF](docs/judge-pack.pdf)).
 
 ![Eleven seconds of the live site at /tickts: a slip of paper whispers through the closed red curtain, "Knock three times" is pressed, the curtain rises, the ON AIR lamp comes on, the ghost holds up a cardboard pricing page called Tickts, the prompt book fills with the script, and the ghost light starts printing T-I-C-K-E-T-S on a strip of telegraph tape.](docs/media/show.gif)
 
