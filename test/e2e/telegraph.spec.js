@@ -183,6 +183,22 @@ test('Pause motion pressed while the light is answering: it stops flickering at 
   expect(problems).toEqual([]);
 });
 
+test('Escape in a play\'s text box leaves the show on; Escape anywhere else still pulls the costume off', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await knockThrice(page);
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
+  const way = page.getByLabel('The address of the way out');
+  await way.fill('tick');
+  await way.press('Escape');
+  await page.getByLabel('Or type the letters').press('Escape');
+  await expect(page.locator('#stage')).not.toHaveClass(/is-pulled/);
+  await page.locator('#tg-key').focus(); // a button, not a text box
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
+  expect(problems).toEqual([]);
+});
+
 test('both plays pass axe, opened and answered', async ({ page }) => {
   const problems = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });

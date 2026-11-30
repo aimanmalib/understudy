@@ -368,7 +368,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
   $('pull').addEventListener('click', togglePull);
   $('back').addEventListener('click', () => history.back());
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.open && !state.pulled) togglePull();
+    // Escape in a text box clears or leaves the box; it doesn't end the show.
+    if (e.key === 'Escape' && state.open && !state.pulled && !/^(input|textarea|select)$/i.test(e.target?.tagName || '')) togglePull();
   });
   // Pointer shortcuts on the picture; every one of them also has a real button in the prompt book.
   $('ghostlight').addEventListener('click', lightsOut);
