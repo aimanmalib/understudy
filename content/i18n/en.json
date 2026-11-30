@@ -540,6 +540,7 @@
     "intro": "Everything here works from the keyboard. The letter keys work anywhere on this page, except while you type in a box.",
     "list": "This list of keys",
     "knock": "Knock three times: the show begins",
+    "knockDone": "Knock three times: already done, the show is on",
     "go": "Take the way out: the page you meant, or Home",
     "motion": "Pause motion, or let it move again",
     "commentary": "The director's commentary, on or off",

@@ -2,7 +2,9 @@
 // the page's own buttons: K knocks, G takes the way out, P pauses motion, C turns the director's commentary on. One-key
 // shortcuts get in the way of speech input and of anyone who types by accident, so the list has a switch that turns
 // them off, remembered (WCAG 2.1.4). Letters never fire in a text box, while an input method composes a character,
-// with a modifier held, or on a key held down. Escape belongs to the list while it is open, not to the show.
+// with a modifier held, or on a key held down; a fader or a check box takes arrows and Space, so letters still work
+// there. Escape belongs to the list while it is open, not to the show. K knocks only before the show, and the list
+// says so once the curtain is up.
 
 // [the key, what it does (copy key)]. The keys' names are the ones printed on keyboards, in every language.
 const ROWS = [
@@ -17,12 +19,18 @@ const ROWS = [
   ['Space', 'keys.space'],
 ];
 
-const typing = (el) => Boolean(el?.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="application"]'));
+// Inputs that take no typed text: letters pressed on them are the page's, not the field's.
+const NO_TEXT = new Set(['range', 'checkbox', 'radio', 'button', 'submit', 'reset', 'color', 'file', 'image']);
+const typing = (el) => {
+  if (el?.closest?.('textarea, select, [contenteditable]:not([contenteditable="false"]), [role="application"]')) return true;
+  const input = el?.closest?.('input');
+  return Boolean(input && !NO_TEXT.has(input.type));
+};
 const usable = (el) => Boolean(el && !el.hidden && el.getClientRects().length);
 
 export function wireKeys({ t, memory, state, $ }) {
   const off = () => memory.load().keysOff === true;
-  const wayOut = () => (usable($('exit-best')) ? $('exit-best') : document.querySelector('#exits a[href="/"]'));
+  const wayOut = () => (usable($('exit-best')) ? $('exit-best') : document.querySelector('#exits .exit--home'));
   const LETTERS = { k: () => (state.open ? null : $('knock')), g: wayOut, p: () => $('motion'), c: () => $('commentary') };
 
   // An element; with a copy key, its words now and after every change of language (data-i18n, src/i18n.js).
@@ -37,13 +45,19 @@ export function wireKeys({ t, memory, state, $ }) {
   dialog.setAttribute('aria-labelledby', 'keys-title');
   const card = el('div', { className: 'keys__card' });
   const list = el('dl', { className: 'keys__list' });
+  let knockLine = null;
   for (const [cap, key] of ROWS) {
     const dt = el('dt');
     cap.split(' ').forEach((part, i) => dt.append(...(i ? [' ', kbd(part)] : [kbd(part)])));
     const row = el('div', { className: 'keys__row' });
-    row.append(dt, el('dd', {}, key));
+    const dd = el('dd', {}, key);
+    if (key === 'keys.knock') knockLine = dd;
+    row.append(dt, dd);
     list.append(row);
   }
+  // After the curtain is up, K has nothing left to knock: the line says the show is on, in the language of the moment.
+  const sayKnock = () => { knockLine.textContent = t((knockLine.dataset.i18n = state.open ? 'keys.knockDone' : 'keys.knock')); };
+  $('stage')?.addEventListener('show:open', sayKnock);
   const box = el('input', { type: 'checkbox', id: 'keys-letters', className: 'keys__box' });
   const toggle = el('label', { className: 'keys__toggle' });
   toggle.append(box, el('span', {}, 'keys.letters'));
@@ -77,6 +91,7 @@ export function wireKeys({ t, memory, state, $ }) {
   const open = (from = document.activeElement) => {
     if (dialog.open) return;
     before = from;
+    sayKnock();
     dialog.showModal();
   };
   opener.addEventListener('click', () => open(opener));
