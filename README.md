@@ -261,6 +261,11 @@ GET /tickts
   ├─ src/signal.js         after the show, the ghost light's Morse and its tape (timing from src/morse.js)
   ├─ src/stage-tools.js    Pause motion, sharing, the ticket stub (src/ticket.js), the tab while away, console cues
   ├─ src/moon.js           tonight's phase of the moon, for the cardboard one backstage
+  ├─ src/plays.js          the games in the wings once the show is over: src/hunt.js (find the understudy),
+  │                        src/telegraph.js (the telegraph key), src/prompter.js (Line!), src/house.js (today's
+  │                        house, from /api/house), src/invite.js (the slip on the stage that leads to them)
+  ├─ src/curtain-exit.js   the curtain at the stage door; it rises on the next page (a cross-document view transition)
+  ├─ src/commentary.js     the director's commentary; src/haptics.js, the knock and the key felt on a phone
   └─ src/callboard.js      the call board; notes come from /api/notes (api/server.mjs, behind the same nginx)
 ```
 
@@ -272,9 +277,9 @@ every costume's lines. `site.json` holds the address, repository and the "Get lo
 content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
 pages/        page templates; the build fills in the copy
 src/          ES modules, none over 400 lines (diagnosis, matching, costumes, stage, prompt book, sound, languages,
-              memory, call board, service worker); styles/ is one stylesheet in twelve ordered parts
-api/          the call board's store and its tiny server (no dependencies)
-scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage)
+              memory, call board, games, service worker); styles/ is one stylesheet in twelve ordered parts
+api/          the call board's store, the house count and their tiny server (no dependencies)
+scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage), judge-pack.mjs
 deploy/       nginx.conf, headers.inc, Dockerfile
 test/unit/    node:test; test/e2e/: Playwright
 docs/         decisions/, MEASURED.md, media/
