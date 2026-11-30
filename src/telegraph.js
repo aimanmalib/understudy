@@ -170,9 +170,15 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
     timer = setTimeout(sendWord, WORD_MS - LETTER_MS);
     return undefined;
   }
-  function down() {
+  // When the hand moved, not when the page got round to it: on a busy phone a handler can run late, and a dot timed
+  // by the handler would read as a dash. (Falls back to now if a browser's event clock isn't the page's clock.)
+  const when = (e) => {
+    const now = performance.now();
+    return e?.timeStamp > 0 && e.timeStamp <= now + 50 ? e.timeStamp : now;
+  };
+  function down(e) {
     if (downAt) return;
-    downAt = performance.now();
+    downAt = when(e);
     pin = key.getBoundingClientRect().top;
     clearTimeout(timer);
     key.classList.add('is-down');
@@ -180,9 +186,9 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
     sound.play('beep', 0.12);
     hum = setInterval(() => sound.play('beep', 0.12), 100);
   }
-  function up() {
+  function up(e) {
     if (!downAt) return;
-    const sym = performance.now() - downAt >= DASH_MS ? '-' : '.';
+    const sym = when(e) - downAt >= DASH_MS ? '-' : '.';
     downAt = 0;
     clearInterval(hum);
     key.classList.remove('is-down');
@@ -200,19 +206,19 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
   key.addEventListener('pointerdown', (e) => {
     if (e.button) return;
     key.setPointerCapture?.(e.pointerId);
-    down();
+    down(e);
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) key.addEventListener(type, up);
   key.addEventListener('contextmenu', (e) => e.preventDefault());
   key.addEventListener('keydown', (e) => {
     if (!isKey(e)) return;
     e.preventDefault();
-    if (!e.repeat) down();
+    if (!e.repeat) down(e);
   });
   key.addEventListener('keyup', (e) => {
     if (!isKey(e)) return;
     e.preventDefault();
-    up();
+    up(e);
   });
 
   // ---- Or type the letters: the same word, printed on the tape in Morse, the same answer.
