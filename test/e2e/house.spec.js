@@ -1,6 +1,7 @@
 // The house count: when the curtain goes up the page counts the show in (POST /api/house), and the prompt book says
 // how many people got lost here today, counting you, in the reader's language. The API answers JSON and takes only
 // JSON; when it can't be reached, the page says nothing at all.
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { watch, knockThrice } from './helpers.js';
 
@@ -23,6 +24,18 @@ test('after the knock the prompt book counts the house, in English and then in M
   await page.locator('.lang[data-lang="ms"]').click();
   await expect(line).toHaveText(/^Penonton hari ini: \d[\d,]* pelawat sesat, /);
   await expect(page.locator('#script')).toContainText(/tanda KELUAR: \d[\d,]* hari ini, termasuk anda/);
+  expect(problems).toEqual([]);
+});
+
+test('the ticket stub carries this show\'s number once the house is counted', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await knockThrice(page);
+  await expect(page.locator('#play-house .house')).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Keep your ticket stub' }).click()]);
+  const svg = readFileSync(await download.path(), 'utf8');
+  const shown = (await page.locator('#play-house .house').textContent()).match(/\d[\d,]*/)[0];
+  expect(svg).toContain(`PERFORMANCE No. ${shown}`);
   expect(problems).toEqual([]);
 });
 
