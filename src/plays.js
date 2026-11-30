@@ -20,6 +20,10 @@ export function showPlays(section) {
   new MutationObserver(fit).observe(section, { childList: true, subtree: true });
 }
 
+// At once: what works before the show (the stage door, the knock felt, the commentary switch in the strip) and what
+// only waits for it (the house count, the invitation). The three games build their boxes when the curtain goes up:
+// nobody sees them before the show, and the script before the first paint on a phone stays short (docs/MEASURED.md).
 export function wirePlays(ctx) {
-  for (const wire of [wireHunt, wireTelegraph, wirePrompter, wireCurtainExit, wireHouse, wireInvite, wireHaptics, wireCommentary]) wire(ctx);
+  ctx.stage.addEventListener('show:open', () => { for (const wire of [wireHunt, wireTelegraph, wirePrompter]) wire(ctx); }, { once: true });
+  for (const wire of [wireCurtainExit, wireHouse, wireInvite, wireHaptics, wireCommentary]) wire(ctx);
 }
