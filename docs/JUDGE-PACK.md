@@ -20,7 +20,7 @@ The browser tests that check each behaviour are listed in the [README's judge ta
 |---|---|
 | <img src="media/judge/03-the-show.jpg" width="420" alt="The understudy in a cardboard costume made from the address /our-pricing-plans."> | **Knock three times and the show starts.** [`/our-pricing-plans`](https://understudy.sasateguh.com/our-pricing-plans): the costume is cut from the words of your address. |
 | <img src="media/judge/04-morse.jpg" width="420" alt="The ghost light has spelled TICKETS in Morse, decoded on a tape."> | **The ghost light spells the way out in Morse**, and a paper tape decodes it as it goes. |
-| <img src="media/judge/05-teapot.jpg" width="420" alt="At /418 the understudy plays a teapot."> | **Secret roles.** [`/418`](https://understudy.sasateguh.com/418) is one of nineteen; [`/judge`](https://understudy.sasateguh.com/judge) is another. |
+| <img src="media/judge/05-teapot.jpg" width="420" alt="At /418 the understudy plays a teapot."> | **Secret roles.** [`/418`](https://understudy.sasateguh.com/418) is one of thirty-two; every common status code has its own, like [`/451`](https://understudy.sasateguh.com/451), and [`/judge`](https://understudy.sasateguh.com/judge) is another. |
 | <img src="media/judge/21-judge.jpg" width="420" alt="At /judge the understudy plays a judge holding a scorecard on a clipboard."> | **A role for whoever is judging.** [`/judge`](https://understudy.sasateguh.com/judge): a scorecard on a clipboard, scoring the visitor. |
 | <img src="media/judge/08-curtain-call.jpg" width="420" alt="The curtain call after the fifth lost address in one visit."> | **The curtain call** after the fifth lost address in one visit ([`/the-final-act`](https://understudy.sasateguh.com/the-final-act)). |
 
