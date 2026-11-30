@@ -241,7 +241,7 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 74.2 KB compressed (budget 75 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 74.3 KB compressed (budget 75 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 121 of 121 locally; 118 of 118 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 114 of 114 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
