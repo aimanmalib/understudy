@@ -472,6 +472,16 @@
     "judge": "Seseorang di barisan depan, dengan papan klip dan pensel."
   },
   "plays": { "title": "Permainan di sayap pentas" },
+  "commentary": {
+    "button": "Ulasan",
+    "title": "Ulasan pengarah",
+    "strip": "Jalur di atas ialah HTML biasa: jawapan untuk pembaca skrin dan pelayar tanpa JavaScript.",
+    "costume": "Kostum ini dipotong daripada perkataan dalam alamat anda: alamat yang sama sentiasa dapat kostum yang sama.",
+    "ghost": "Selepas persembahan, lampu hantu mengeja jalan keluar dalam kod Morse, dan pita mencetak setiap huruf.",
+    "moon": "Bulan kadbod ini dipotong mengikut fasa sebenar bulan malam ini.",
+    "lights": "Meja lampu dalam buku skrip mengawal lampu ini, dan lampu hantu sentiasa menyala semula.",
+    "house": "Kiraan penonton dalam buku skrip itu benar: persembahan yang bermula di sini hari ini, satu nombor, tiada apa-apa tentang anda."
+  },
   "hunt": {
     "intro": "Bila lampu panggung dimalapkan antara babak, pelakon ganti akan menyorok. Memang itu kerja mereka.",
     "start": "Cari pelakon ganti",

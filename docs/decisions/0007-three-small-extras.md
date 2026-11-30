@@ -30,8 +30,29 @@ as an unknown word with no close page (no typo of a real page), so nothing helpf
 roles: a word in `SECRET_ROLES`, a drawing in `draw-secret.js`, a line in each language, a name and a programme hint.
 Secret-role addresses are not in the diagnosis fixture (it labels mistakes, not roles), so it isn't either.
 
+**The director's commentary** (`src/commentary.js`, `src/styles/parts/commentary.css`). A switch in the strip,
+next to Pause motion, called Commentary (not "notes": `/notes` is a real page). On, numbered labels in glow tape (the
+way a dark stage marks its spots) sit by six parts of the stage, each with one sentence on how it works, checked
+against the code: the strip (plain HTML, the answer without JavaScript and for screen readers), the costume (the words
+of the address; same address, same costume), the ghost light (the way out in Morse after the show, printed on the
+tape), the moon (tonight's real phase), the lights (the lighting desk; the ghost light always comes back on) and the
+house count (shows started today, one number, nothing about the visitor).
+
+- Real text, never decoration only: the stage is hidden from screen readers, so the same sentences are an `<ol>`
+  after it, named "Director's commentary". On a stage under 640 px wide (a phone, a window with the browser tools
+  docked to the side) the labels keep only their numbers and that list is shown under the stage; wider, the
+  sentences are on the stage and the list is for screen readers only. Container queries decide both, so they agree.
+- Places are classes with `cqi` positions (the picture's own coordinates divided by 9.6); `pointer-events: none` on
+  the whole overlay, so every click lands on the stage. No inline styles (CSP).
+- While it is on, a phone's pinned stage is not pinned: with the list under it, it would cover the prompt book.
+  During the hunt the labels step aside (the house is dark for that game).
+- Remembered in `src/memory.js` like Pause motion (`commentary` in `blank()` and `load()`); off removes both the labels
+  and the list, so nothing is left behind.
+
 ## Consequences
 
-- Rolling back haptics is removing `wireHaptics` from `src/plays.js`.
+- Rolling back haptics is removing `wireHaptics` from `src/plays.js`; the commentary, removing `wireCommentary` there
+  and its button in `pages/404.html`.
+- The page budget went from 64 KB to 66 KB (`scripts/size.mjs` says why): 63.1 KB before the three, 64.8 KB after.
 - The repertoire is 36 roles, 19 of them secret; the README counts follow. `docs/submission.md` (the text sent with
   the entry) still says 35 and 18.

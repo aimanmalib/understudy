@@ -99,6 +99,8 @@ way home. The original place invented inside it:
 8. **Keep your ticket stub** (an SVG ticket for tonight's show at your address, with its seat and the way out in
    Morse) or **Share tonight's show**. Then leave by any link: the real page says you came through the stage door.
 9. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
+10. Press **Commentary** in the strip: numbered glow-tape labels on the stage say how each part works (the strip, the
+    costume, the ghost light, the moon, the lights, the house count), and a screen reader gets the same notes as a list.
 
 ## How it answers the score sheet
 
