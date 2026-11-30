@@ -72,8 +72,26 @@ export function createSignal({ stage, best, sound }) {
     letters.forEach((el) => el.classList.remove('now'));
   }
 
+  function settle() {
+    if (!started) return;
+    stop();
+    for (const el of [...marks, ...letters]) el.classList.add('on');
+  }
+
   return {
     get started() { return started; },
+    settle,
+    /** One more pass of the word (a cue from the console, or an SOS); starts the signal if it hasn't begun. */
+    again() {
+      if (!started) return this.start();
+      if (prefersReducedMotion()) return settle();
+      clearTimeout(timer);
+      passes = PASSES - 1;
+      stage.classList.add('is-signalling');
+      light.classList.add('is-signal-off');
+      timer = setTimeout(() => send(0), UNIT_MS * 3);
+      return undefined;
+    },
     start() {
       if (started || !steps.length) return;
       started = true;

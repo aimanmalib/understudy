@@ -20,6 +20,8 @@ const memory = createMemory(site.storageKey, site.maxRemembered);
 const sound = createSound();
 
 document.documentElement.classList.add('js');
+// "Pause motion", chosen on an earlier visit, holds on every page.
+if (memory.load().still) document.documentElement.classList.add('is-still');
 
 function wireCommon() {
   for (const btn of document.querySelectorAll('.lang[data-lang]')) {

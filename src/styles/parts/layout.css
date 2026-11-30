@@ -58,7 +58,7 @@
   .exit:not(.exit--best) .exit__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .exit--best[hidden] + .exit { width: auto; padding: 9px 14px; flex: 1 1 auto; }
   .exit--best[hidden] + .exit .exit__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .tool #sound-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tool #sound-label, .tool #motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tool { padding: 8px 13px; }
   .theatre { padding-top: 14px; gap: 16px; }
   .exit-sign { top: 8px; right: 8px; min-width: 56px; padding: 5px 9px 6px; }
@@ -100,3 +100,5 @@ body.is-404 { background: radial-gradient(70% 55% at 38% 52%, #1d1013 0%, var(--
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* The page's own "Pause motion" switch does the same for anyone whose system doesn't ask for it. */
+html.is-still *, html.is-still *::before, html.is-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

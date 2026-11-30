@@ -37,6 +37,7 @@
     "search": "Cari",
     "soundOn": "Bunyi: hidup",
     "soundOff": "Bunyi: mati",
+    "motion": "Jeda gerakan",
     "language": "Bahasa",
     "fromLink": "melalui pautan di {host}. Pautan itu yang lapuk, bukan anda."
   },
@@ -379,17 +380,25 @@
     "built": "Dibina semasa 404 Hackathon oleh haX.baby, 29–30 November 2026.",
     "source": "Kod sumber",
     "consoleNote": "Nota pengurus pentas: ada watak yang tiada dalam aturcara. Cuba tragedi terkenal, atau kod status. Bukan yang dari Scotland.",
-    "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status, atau tragedi terkenal. Atau taip boo.)"
+    "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status, atau tragedi terkenal. Atau taip boo.)\n            understudy.help() menyenaraikan isyarat yang pentas terima."
   },
   "a11y": {
     "skipToContent": "Langkau ke kandungan"
+  },
+  "share": {
+    "button": "Kongsi persembahan malam ini",
+    "text": "Saya sesat di {path}, jadi pelakon ganti naik pentas sebagai {costume} kadbod. Kemudian lampu hantu mengeja {word} dalam kod Morse.",
+    "plain": "Saya sesat di sini, dan pelakon ganti tetap naik pentas.",
+    "copied": "Disalin: tampal di mana-mana.",
+    "failed": "Pelayar ini tidak boleh berkongsi dari sini. Pautannya ada di bar alamat."
   },
   "titles": {
     "404": "404 · Halaman ini tiada di sini · The Understudy",
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · 404 teater berhantu",
     "page": "{page} · The Understudy",
-    "onAir": "● Bersiaran · {title}"
+    "onAir": "● Bersiaran · {title}",
+    "away": "● Masih bersiaran… kembalilah"
   },
   "callboard": {
     "title": "Papan notis",

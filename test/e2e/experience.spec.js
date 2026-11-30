@@ -343,3 +343,48 @@ test('browser tools docked below (a short window): the whisper stays on the stag
     await page.close();
   }
 });
+
+test('pause motion from the page: nothing moves, the Morse tape is printed at once, and the choice is remembered', async ({ page }) => {
+  await page.goto('/tickts');
+  const motion = page.getByRole('button', { name: 'Pause motion' });
+  await expect(motion).toHaveAttribute('aria-pressed', 'false');
+  await motion.click();
+  await expect(motion).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveClass(/is-still/);
+  await knockThrice(page);
+  await expect(page.locator('#script')).toContainText('It spells T-I-C-K-E-T-S', { timeout: 10_000 });
+  await expect(page.locator('#morse .morse__letter.on')).toHaveCount(7);
+  const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+  expect(running).toBe(0);
+  await expect(page.locator('#ghostlight')).not.toHaveClass(/is-signal-off/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/is-still/);
+});
+
+test('share tonight\'s show, and cues from the console for whoever opened it', async ({ page, context, browserName }) => {
+  const logs = [];
+  page.on('console', (m) => logs.push(m.text()));
+  await page.goto('/tickts');
+  await page.evaluate(() => globalThis.understudy.help());
+  await page.evaluate(() => globalThis.understudy.knock());
+  await expect(page.locator('#stage')).toHaveClass(/is-open/);
+  await page.evaluate(() => globalThis.understudy.lights(100, 60, 100));
+  await expect(page.locator('#fader-house')).toHaveValue('100');
+  expect(logs.join('\n')).toContain('understudy.knock()');
+  expect(logs.join('\n')).toContain('Places, please');
+  // Away from the tab during the show, the title keeps the broadcast going.
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page).toHaveTitle(/Still on air/);
+  if (browserName !== 'chromium') return; // clipboard permissions are a Chromium feature in Playwright
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }));
+  await page.getByRole('button', { name: "Share tonight's show" }).click();
+  await expect(page.locator('#share-status')).toContainText('Copied');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('went on as a cardboard pricing page');
+  expect(copied).toContain('T-I-C-K-E-T-S');
+  expect(copied).toContain('/tickts');
+});

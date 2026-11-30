@@ -48,6 +48,10 @@
 .tool__icon { width: 16px; height: 16px; background: currentColor; display: inline-block;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tool__icon--motion {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 3h3v10H4zM9 3h3v10H9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 3h3v10H4zM9 3h3v10H9z'/%3E%3C/svg%3E");
+}
 .tool[aria-pressed="true"] { color: var(--ink); background: var(--ghostlight); border-color: var(--ghostlight); }
 .langs { display: inline-flex; border: 1px solid #4a3d33; border-radius: 10px; padding: 2px; gap: 2px; }
 .lang { border: 0; min-height: 44px; padding: 6px 12px; }

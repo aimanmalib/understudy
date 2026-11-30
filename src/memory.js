@@ -4,7 +4,7 @@
 const NIGHT_MS = 6 * 60 * 60 * 1000; // a gap longer than this starts a new night
 
 function blank() {
-  return { v: 1, visits: 0, last: 0, lost: [], seen: [], sound: false, lang: null };
+  return { v: 1, visits: 0, last: 0, lost: [], seen: [], sound: false, lang: null, still: false };
 }
 
 export function createMemory(key, max = 10, storage = globalThis.localStorage) {
@@ -22,6 +22,7 @@ export function createMemory(key, max = 10, storage = globalThis.localStorage) {
         seen: Array.isArray(data.seen) ? data.seen.filter((x) => typeof x === 'string').slice(0, 64) : [],
         sound: data.sound === true,
         lang: typeof data.lang === 'string' ? data.lang : null,
+        still: data.still === true, // "Pause motion", chosen on the page
       };
     } catch {
       return blank();

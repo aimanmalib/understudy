@@ -10,6 +10,7 @@ import { clip, slugWords } from './text.js';
 import { createCallboard } from './callboard.js';
 import { createPromptBook } from './prompt-book.js';
 import { createSignal } from './signal.js';
+import { wireTools, canShare } from './stage-tools.js';
 import { wireExtras } from './stage-extras.js';
 import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
@@ -89,7 +90,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('exit-search').href = words && !verdict.blocked && verdict.kind !== 'bot' ? `/search?q=${encodeURIComponent(words)}` : '/search';
     const title = t('titles.404path', { path: clip(shown, 40) });
     const live = state.open && !state.pulled;
-    document.title = live ? t('titles.onAir', { title }) : title;
+    document.title = live ? (document.hidden ? t('titles.away') : t('titles.onAir', { title })) : title;
     onAirIcon(live);
     $('exit-sign').href = best;
     $('exit-sign-to').textContent = `→ ${pageName(best)}`;
@@ -167,6 +168,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('tonight').hidden = true;
     $('pull').hidden = costume.blocked;
     $('desk').hidden = false;
+    $('share-wrap').hidden = !canShare();
     stage.parentElement.classList.add('is-live');
     board.show();
     setTimeout(bookCue, 300);
@@ -320,6 +322,11 @@ export function startStage({ i18n, memory, sound, data, site }) {
   else dressSoon();
   liven();
   const extras = wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock });
+  const setLights = (...levels) => {
+    ['fader-house', 'fader-spot', 'fader-ghost'].forEach((id, i) => { $(id).value = String(Math.max(0, Math.min(100, Math.round((Number(levels[i]) || 0) / 5) * 5))); });
+    applyLights();
+  };
+  wireTools({ i18n, memory, state, verdict, costume, best, signal, knock, togglePull, setLights, renderStrip });
   renderStrip();
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');

@@ -3,7 +3,9 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 export const $ = (id) => document.getElementById(id);
-export const prefersReducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+// Reduced motion: the system setting, or the page's own "Pause motion" switch (a class on <html>, remembered).
+export const prefersReducedMotion = () => Boolean(globalThis.document?.documentElement.classList.contains('is-still'))
+  || (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 export const wide = () => globalThis.matchMedia?.('(min-width: 901px)').matches ?? true;
 export const touch = () => globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
 export const LINE_GAP_MS = 750;

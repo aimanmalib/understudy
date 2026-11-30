@@ -16,6 +16,7 @@
       <a class="exit" id="exit-search" href="/search"><svg class="exit__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.4"/><path d="m10.3 10.3 3.2 3.2"/></svg><span class="exit__label" data-i18n="strip.search">{{t:strip.search}}</span></a>
     </nav>
     <div class="tools needs-js" id="tools">
+      <button type="button" class="tool" id="motion" aria-pressed="false"><span class="tool__icon tool__icon--motion" aria-hidden="true"></span><span id="motion-label" data-i18n="strip.motion">{{t:strip.motion}}</span></button>
       <button type="button" class="tool" id="sound" aria-pressed="false"><span class="tool__icon" aria-hidden="true"></span><span id="sound-label">{{t:strip.soundOff}}</span></button>
       <div class="langs" role="group" aria-label="{{t:strip.language}}" data-i18n-label="strip.language">
         <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
@@ -236,6 +237,7 @@
         <label class="fader"><span class="fader__name" data-i18n="stage.faderGhost">{{t:stage.faderGhost}}</span><input type="range" id="fader-ghost" min="0" max="100" step="5" value="100"></label>
       </fieldset>
       <p class="repertoire" id="repertoire" hidden><span id="repertoire-text"></span> <a href="/shows" id="repertoire-link">{{t:stage.repertoireLink}}</a> · <a href="/the-velvet-ledger" id="lost-again">{{t:stage.lostAgain}}</a></p>
+      <p class="share" id="share-wrap" hidden><button type="button" class="btn btn--quiet" id="share" data-i18n="share.button">{{t:share.button}}</button> <span class="share__status" id="share-status" role="status"></span></p>
       <section class="callboard" id="callboard" aria-labelledby="callboard-title" hidden>
         <h3 class="callboard__title" id="callboard-title" data-i18n="callboard.title">{{t:callboard.title}}</h3>
         <p class="callboard__intro" data-i18n="callboard.intro">{{t:callboard.intro}}</p>

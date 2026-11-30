@@ -1,0 +1,12 @@
+{
+  "_note": "What the stage answers to cues typed in the browser console (understudy.help()), read by src/stage-tools.js. English only on purpose: it is for whoever opens the browser tools to check the status code.",
+  "help": "The stage takes cues from the console:\n  understudy.knock()                      three knocks, and the curtain goes up\n  understudy.pull()                       the costume comes off (again: back on)\n  understudy.lights(house, spot, ghost)   0 to 100, like the faders\n  understudy.signal()                     the ghost light sends the way out again, in Morse\n  understudy.exit()                       the stage door",
+  "knock": "Three knocks. Places, please.",
+  "alreadyOn": "The show is already on. Look up from the console.",
+  "notYet": "The curtain is still down. Try understudy.knock() first.",
+  "pulled": "The costume is off. There was never a page behind it.",
+  "restored": "Back in costume. The show goes on.",
+  "lights": "Lights set. (The ghost light never stays out for long.)",
+  "signal": "The ghost light is sending again. Watch the tape.",
+  "exit": "Exit, pursued by a bear. This way to the stage door."
+}

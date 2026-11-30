@@ -37,6 +37,7 @@
     "search": "Search",
     "soundOn": "Sound: on",
     "soundOff": "Sound: off",
+    "motion": "Pause motion",
     "language": "Language",
     "fromLink": "via a link on {host}. That link is out of date, not you."
   },
@@ -379,17 +380,25 @@
     "built": "Built during the 404 Hackathon by haX.baby, 29–30 November 2026.",
     "source": "Source code",
     "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy, or a status code. Not the Scottish one.",
-    "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code, or a famous tragedy. Or type boo.)"
+    "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code, or a famous tragedy. Or type boo.)\n            understudy.help() lists the cues the stage takes."
   },
   "a11y": {
     "skipToContent": "Skip to content"
+  },
+  "share": {
+    "button": "Share tonight's show",
+    "text": "I got lost at {path}, so the understudy went on as a cardboard {costume}. Then the ghost light spelled {word} in Morse.",
+    "plain": "I got lost here, and the understudy went on anyway.",
+    "copied": "Copied: paste it anywhere.",
+    "failed": "This browser can't share from here. The address bar has the link."
   },
   "titles": {
     "404": "404 · This page isn't here · The Understudy",
     "404path": "404: {path} · The Understudy",
     "/": "The Understudy · a haunted-theatre 404",
     "page": "{page} · The Understudy",
-    "onAir": "● On air · {title}"
+    "onAir": "● On air · {title}",
+    "away": "● Still on air… come back"
   },
   "callboard": {
     "title": "The call board",

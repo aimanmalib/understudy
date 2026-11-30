@@ -77,7 +77,7 @@ function markProgramme(i18n, memory) {
 function liveHero() {
   const hero = document.querySelector('.hero-stage');
   const eyes = document.getElementById('hero-eyes');
-  if (!hero || !eyes || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!hero || !eyes || document.documentElement.classList.contains('is-still') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const svg = hero.querySelector('svg');
   const lids = [...eyes.querySelectorAll('ellipse')].map((el) => ({ el, ry: el.getAttribute('ry') }));
   const blink = () => {
