@@ -1,7 +1,7 @@
 # Measured
 
-Every number in the README comes from here. Measured on 29 November 2026 (UTC) on the build at the commit named in
-each section; run the command to measure again.
+Every number in the README comes from here. Measured on 29 and 30 November 2026 (UTC) on the build at the commit named
+in each section; run the command to measure again.
 
 ## Status codes
 
