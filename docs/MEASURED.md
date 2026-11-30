@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-58 tests. 114 of 114 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+59 tests. 114 of 114 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -33,7 +33,7 @@ below 90%).
 npx playwright test
 ```
 
-94 tests, each run in Chromium (1366×900) and iPhone 13 WebKit, 188 runs. Against the live site after the last
+99 tests, each run in Chromium (1366×900) and iPhone 13 WebKit, 198 runs. Against the live site after the last
 afternoon's merge (commit `6e8cf70`, 08:53–09:15 UTC, load average 38–108 on the shared build host): 171 runs passed,
 15 were skipped (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test or fire offline events; pinning a note on the live call board never runs), and 2 failed,
@@ -146,7 +146,7 @@ show, the power cut, the stage door and the ticket stub 3.9 KB (52.9 KB at 04:12
 invitation, the curtain at the stage door and the reasons beside "Also close" about 10.3 KB; haptics, the /judge role and
 the director's commentary 1.7 KB (65.0 KB at 07:05 UTC). On the last afternoon the status-code roles, the deeper hunt,
 the keys, the addresses in Malay and Hindi and the reading of accents took it to 73.7 KB (HTML 7.1 KB, CSS 11.2 KB, JS
-55.3 KB). Each raise of the budget is written down, with its reason, in
+55.3 KB). The red team's last fixes (commit `fb36f34`, 10:33 UTC) took it to 74.2 KB (JS 55.9 KB). Each raise of the budget is written down, with its reason, in
 `scripts/size.mjs`. The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

@@ -39,8 +39,8 @@ secret, every common status code among them), a lighting desk, and four games in
 dark with a follow-spot, tap a page on a telegraph key, prompt its forgotten line, see today's house. Leave and a
 curtain falls. Three languages.
 
-Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 58 unit tests
-and 94 browser tests in two engines, zero axe violations.
+Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 59 unit tests
+and 99 browser tests in two engines, zero axe violations.
 
 ### Full (about 525 words)
 
@@ -70,8 +70,8 @@ understudy forgets its way out and you prompt it; and the house manager counts t
 printed on your ticket. Leave by any way out and a red curtain falls, then rises on the page you arrive at.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
-every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 58 unit tests,
-94 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 87–100 for performance and 100 for
+every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 59 unit tests,
+99 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 87–100 for performance and 100 for
 accessibility on the live 404 itself, about 74 KB for the 404.
 
 ## AI tools used, and what each helped with

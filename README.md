@@ -28,7 +28,7 @@ World: **Haunted, "The Last Transmission"**.
 - **Accessible and fast:** keyboard and screen reader first, reduced motion plus a Pause motion switch, three languages,
   0 axe violations, Lighthouse 100 on desktop and 87–99 on mobile, layout shift 0.001, the ways out on screen in 2 s
   on Slow 3G.
-- **Craft:** plain HTML, CSS and SVG with small ES modules and no runtime dependencies; 58 unit tests and 94 browser
+- **Craft:** plain HTML, CSS and SVG with small ES modules and no runtime dependencies; 59 unit tests and 99 browser
   tests (Chromium and iPhone WebKit) that also run against the live site; nine decision records; and
   [a picture of every check](docs/JUDGE-PACK.md).
 
@@ -98,7 +98,8 @@ way home. The original place invented inside it:
 ## The judge's visit, in about a minute
 
 1. Open `/tickts`. Before anything moves, the first screen says what went wrong in plain words and offers four ways
-   out: **Go to Tickets**, **Home**, **Back** (when there is history) and **Search**. The Network panel shows the
+   out: **Go to Tickets**, **Home**, **Back** (when there is history) and **Search** (a phone draws Home first, and Tab
+   follows the drawing). The Network panel shows the
    document request as **404**, with an `X-Understudy` header, and the console has a ghost in it. A moment later a
    slip of paper comes through the curtain seam: "Psst. /tickts? I know that one. Knock three times and I'll do it
    for you." 
@@ -156,7 +157,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 58 unit tests (114 labelled addresses, all classified correctly) and 94 browser tests run in
+`docs/decisions/`. 59 unit tests (114 labelled addresses, all classified correctly) and 99 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -237,13 +238,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 73.7 KB compressed (budget 75 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 74.2 KB compressed (budget 75 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 121 of 121 locally; 118 of 118 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 114 of 114 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 94–100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 87–99 · Accessibility 100 · Best practices 96 · layout shift 0.001. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
-| First load of the 404, compressed | about 74 KB (HTML 7.1 KB, CSS 11.2 KB, JS 55.3 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 74 KB (HTML 7.1 KB, CSS 11.2 KB, JS 55.9 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 2.0 s, diagnosis at 3.2–3.3 s, 135 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
