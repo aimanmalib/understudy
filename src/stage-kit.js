@@ -9,6 +9,7 @@ export const touch = () => globalThis.matchMedia?.('(pointer: coarse)').matches 
 export const LINE_GAP_MS = 750;
 export const KNOCK_GAP_MS = 520;
 export const RELIGHT_MS = 2400; // the ghost light never stays off for long: someone always switches it back on
+export const SIGNAL_AFTER_MS = 2500; // after the last line of the show, the ghost light starts its Morse
 
 /** Which performance it is, by the visitor's own clock. */
 export function showTime(hour = new Date().getHours()) {

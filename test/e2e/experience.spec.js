@@ -293,3 +293,29 @@ test('offline after one visit: a missing page still gets the theatre', async ({ 
   expect(real.status()).toBe(200);
   await context.setOffline(false);
 });
+
+test('after the show, the ghost light spells the way out in Morse', async ({ page }) => {
+  test.setTimeout(60_000);
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await knockThrice(page);
+  await expect(page.locator('#script')).toContainText('It spells T-I-C-K-E-T-S', { timeout: 20_000 });
+  await expect(page.locator('#morse')).toBeVisible();
+  await expect(page.locator('#morse .morse__ch')).toHaveCount(7);
+  // The light flickers the dots and dashes, and the letters come up as they are complete.
+  await expect(page.locator('#ghostlight')).toHaveClass(/is-signal-off/);
+  await expect(page.locator('#morse .morse__letter.on').first()).toHaveText('T', { timeout: 5_000 });
+  expect(problems).toEqual([]);
+});
+
+test('reduced motion: the Morse tape is printed at once and the ghost light does not flicker', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/our-pricing-plans');
+  await knockThrice(page);
+  await expect(page.locator('#script')).toContainText('It spells T-I-C-K-E-T-S', { timeout: 10_000 });
+  await expect(page.locator('#morse .morse__letter.on')).toHaveCount(7);
+  await page.waitForTimeout(1200);
+  await expect(page.locator('#ghostlight')).not.toHaveClass(/is-signal-off/);
+  const result = await new AxeBuilder({ page }).analyze();
+  expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});

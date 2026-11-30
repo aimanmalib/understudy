@@ -169,7 +169,9 @@
     "moonDir": "(Bulan terjatuh dari dawainya dan bergolek ke tepi pentas. Ia pun kadbod.)",
     "moonLine": "Tiada siapa nampak itu.",
     "idleDir": "(Pelakon ganti melihat jam poket yang dia tak ada.)",
-    "idleLine": "Masih di sini? Pintu keluar ada di situ, bercahaya. Tak perlu tergesa-gesa."
+    "idleLine": "Masih di sini? Pintu keluar ada di situ, bercahaya. Tak perlu tergesa-gesa.",
+    "signalDir": "(Lampu hantu mula berkelip, dan bukan sesuka hati: titik dan sengkang, cara stesen itu menamatkan siarannya. Ia mengeja {code}.)",
+    "signalLine": "Ia menghantar itu setiap malam sejak siaran terakhir. Hanya satu perkara: jalan keluar."
   },
   "costumes": {
     "pricing": "halaman harga",

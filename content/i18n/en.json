@@ -169,7 +169,9 @@
     "moonDir": "(The moon falls off its wire and rolls into the wings. It was cardboard too.)",
     "moonLine": "Nobody saw that.",
     "idleDir": "(The understudy checks a pocket watch it doesn't have.)",
-    "idleLine": "Still here? The exit is just there, glowing. No rush."
+    "idleLine": "Still here? The exit is just there, glowing. No rush.",
+    "signalDir": "(The ghost light starts to flicker, and not at random: dots and dashes, the way the station signed off. It spells {code}.)",
+    "signalLine": "It's sent that every night since the last transmission. Only ever one thing: the way out."
   },
   "costumes": {
     "pricing": "pricing page",

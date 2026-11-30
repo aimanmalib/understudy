@@ -9,8 +9,9 @@ import { costumeArt, boardPath } from './costume/art.js';
 import { clip, slugWords } from './text.js';
 import { createCallboard } from './callboard.js';
 import { createPromptBook } from './prompt-book.js';
+import { createSignal } from './signal.js';
 import { wireExtras } from './stage-extras.js';
-import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
+import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
 export function startStage({ i18n, memory, sound, data, site }) {
   const ctx = prepare(data);
@@ -43,6 +44,18 @@ export function startStage({ i18n, memory, sound, data, site }) {
 
   const book = createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound });
   const { model, renderScript, revealAll, bookCue } = book;
+  const signal = createSignal({ stage, best, sound });
+
+  // A moment after the last line of the show, the ghost light starts sending the way out in Morse, and the script
+  // says so. `step` is the gap between lines while the rest of the show is still being revealed.
+  function signalAfterShow(step) {
+    const left = Math.max(0, model().length - state.revealed);
+    setTimeout(() => {
+      if (!state.open) return;
+      remember('signal');
+      signal.start();
+    }, (prefersReducedMotion() ? 0 : left * step) + SIGNAL_AFTER_MS);
+  }
 
   // ---- The honest strip: works on its own, first thing in the page.
   function renderStrip() {
@@ -176,6 +189,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     if (hadFocus) ($('pull').hidden ? $('fader-house') : $('pull')).focus({ preventScroll: true });
     const r = stage.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    signalAfterShow(LINE_GAP_MS);
     revealAll();
     setTimeout(renderStrip, prefersReducedMotion() ? 0 : 1100);
   }
@@ -313,6 +327,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     showRepertoire();
     state.revealed = 2;
     renderScript({ announce: false });
+    signalAfterShow(450);
     revealAll(prefersReducedMotion() ? 0 : 450);
   } else {
     state.revealed = model().length;

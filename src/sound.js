@@ -1,5 +1,5 @@
 // Theatre sounds, synthesised with Web Audio: no audio files. Off until the visitor turns it on.
-// Knock (a thump on the stage floor), the ghost light's hum, the curtain, cardboard falling, applause.
+// Knock (a thump on the stage floor), the ghost light's hum, the curtain, cardboard falling, applause, the Morse key.
 
 export function createSound() {
   let ctx = null;
@@ -59,6 +59,21 @@ export function createSound() {
     osc.stop(t0 + seconds + 0.05);
   }
 
+  // A radio operator's key: a steady tone for as long as the key is down.
+  function beep(seconds) {
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.frequency.value = 640;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.012);
+    g.gain.setValueAtTime(0.07, t0 + Math.max(0.02, seconds - 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + seconds);
+    osc.connect(g).connect(master);
+    osc.start(t0);
+    osc.stop(t0 + seconds + 0.05);
+  }
+
   function startHum() {
     if (!ctx || hum) return;
     const a = ctx.createOscillator();
@@ -111,6 +126,7 @@ export function createSound() {
     applause() {
       for (let i = 0; i < 70; i += 1) noise({ at: Math.random() * 2.2, seconds: 0.05, type: 'bandpass', freq: 1200 + Math.random() * 1600, q: 0.9, gain: 0.05 + Math.random() * 0.05 });
     },
+    beep,
     // The bed of an old broadcast under the understudy's voice: band-limited hiss and the odd crackle.
     static(seconds = 3) {
       noise({ seconds, type: 'bandpass', freq: 2600, q: 0.45, gain: 0.03, attack: 0.25 });
@@ -172,10 +188,10 @@ export function createSound() {
     quiet() {
       synth()?.cancel();
     },
-    play(name) {
+    play(name, ...args) {
       if (!on || !ctx || !effects[name]) return;
       try {
-        effects[name]();
+        effects[name](...args);
       } catch {
         /* sound is decoration; never let it break the page */
       }

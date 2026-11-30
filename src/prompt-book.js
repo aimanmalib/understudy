@@ -4,6 +4,7 @@
 
 import { costumeLine } from './costume/index.js';
 import { $, wide, prefersReducedMotion, LINE_GAP_MS } from './stage-kit.js';
+import { signalWord } from './morse.js';
 
 export function createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound }) {
   const t = i18n.t;
@@ -38,10 +39,12 @@ export function createPromptBook({ i18n, state, costume, visit, offline, best, p
       boo: ['script.booDir', 'script.booLine'],
       moon: ['script.moonDir', 'script.moonLine'],
       idle: ['script.idleDir', 'script.idleLine'],
+      signal: ['script.signalDir', 'script.signalLine'],
     };
+    const code = [...signalWord(best)].join('-');
     for (const e of state.events) {
       const [dir, say] = beats[e] || [];
-      if (dir) lines.push(['dir', t(dir)]);
+      if (dir) lines.push(['dir', t(dir, { code })]);
       if (say) lines.push(['say', who, t(say)]);
     }
     return lines;

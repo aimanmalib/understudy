@@ -109,6 +109,12 @@
 /* Only the lamp itself switches off: its glow is light, not a button (it reaches over the moon and the curtain). */
 .glows, .motes { pointer-events: none; }
 .glow, .bulb { transition: opacity .25s; }
+/* The ghost light's Morse (signal.js): between dots and dashes the light drops low. Before the dark rule, so a
+   switched-off ghost light stays off. */
+.is-signalling .glow { animation: none; }
+.is-signalling .glows, .is-signalling .bulb { transition-duration: .05s; }
+.is-signal-off .glows { opacity: calc((.15 + .85 * var(--ghost, 1)) * .3); }
+.is-signal-off .bulb { opacity: .4; }
 .is-dark .glow, .is-dark .bulb { opacity: .04; animation: none; }
 .glows { opacity: calc(.15 + .85 * var(--ghost, 1)); transition: opacity .2s; }
 .spot { opacity: 0; transition: opacity .3s; }
@@ -137,3 +143,20 @@
 @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(8px, -22px); } }
 @keyframes thud { 0% { transform: translateY(0); } 30% { transform: translateY(3px); } 60% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* The tape the signal prints on: red recording ink on paper, a dot or dash for each flicker, and the letter pencilled
+   underneath in the understudy's hand once it is complete. */
+/* Sized by the stage, not the window: on a small stage (a phone on its side) the tape stays clear of the bulb. */
+.stage { position: relative; container-type: inline-size; }
+.morse {
+  position: absolute; left: 2.5%; top: 45%; margin: 0; display: flex; gap: .4em; padding: .38em .55em .3em;
+  background: var(--paper); border-radius: 2px; box-shadow: 0 8px 16px -8px #000; transform: rotate(-1.5deg);
+  font: 400 .6rem/1 var(--marker-font); font-size: clamp(.45rem, 2.8cqi, 1rem); color: var(--ink); pointer-events: none;
+}
+.morse[hidden] { display: none; }
+.morse__ch { display: flex; flex-direction: column; align-items: center; gap: .3em; }
+.morse__code { display: flex; gap: .15em; align-items: center; height: .5em; }
+.morse i { width: .32em; height: .32em; border-radius: 50%; background: var(--recording); opacity: .16; }
+.morse i.dash { width: .78em; border-radius: .16em; }
+.morse i.on, .morse__letter.on { opacity: 1; }
+.morse__letter { opacity: 0; }
+.morse__letter.now { color: #8a1426; }
