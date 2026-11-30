@@ -171,6 +171,7 @@ test('secrets for the curious: a code (type boo) and a click (the moon)', async 
 });
 
 test('short or sideways screens: the stage never covers the prompt book, and the knock is in reach', async ({ browser }) => {
+  test.setTimeout(90_000); // two whole shows; WebKit on a busy build server takes 20-30 s for them
   for (const viewport of [{ width: 860, height: 650 }, { width: 750, height: 342 }]) {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
