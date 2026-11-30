@@ -436,7 +436,12 @@
     "copied": "Copied: paste it anywhere.",
     "failed": "This browser can't share from here. The address bar has the link."
   },
-  "house": {},
+  "house": {
+    "one": "Today's house: {heads} lost visitor, you. The other seats are empty. Probably.",
+    "other": "Today's house: {heads} lost visitors, you included.",
+    "countDir": "(The house manager counts heads by the light of the EXIT sign: {heads} today, counting you.)",
+    "performance": "PERFORMANCE No. {heads}"
+  },
   "titles": {
     "404": "404 · This page isn't here · The Understudy",
     "404path": "404: {path} · The Understudy",

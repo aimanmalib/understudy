@@ -7,6 +7,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCallboard, handleNotes } from './api/callboard.mjs';
+import { createHouse, handleHouse } from './api/house.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -16,6 +17,8 @@ const pageFile = new Map(routes.map((r) => [r.path, r.file]));
 // The call board (notes for the next lost visitor) lives in memory here; in production it is api/server.mjs.
 const phrases = JSON.parse(await readFile(path.join(root, 'content/callboard.json'), 'utf8'));
 const board = createCallboard({ phrases, gapMs: Number(process.env.CALLBOARD_GAP_MS ?? 20_000) });
+// Today's house count, in memory too (production keeps it in a file: api/server.mjs).
+const house = createHouse({ gapMs: Number(process.env.HOUSE_GAP_MS ?? 10_000) });
 const STATIC = new Set(['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/llms.txt', '/sitemap.xml', '/og.jpg', '/sw.js']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -68,6 +71,7 @@ const server = createServer(async (req, res) => {
   const notFound = () => send(res, method, 404, path.join(dist, '404.html'), rawPath, { 'X-Understudy': 'on stage tonight, playing the page you asked for' });
   try {
     if (rawPath === '/api/notes') return await handleNotes(req, res, board, SECURITY);
+    if (rawPath === '/api/house') return await handleHouse(req, res, house, SECURITY);
     if (method !== 'GET' && method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Length': 0, ...SECURITY });
       return res.end();

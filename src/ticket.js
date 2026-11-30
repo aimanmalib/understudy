@@ -22,7 +22,7 @@ export function seatFor(path) {
 
 /**
  * The stub as SVG text. `lines` holds the words, already in the reader's language:
- * { admit, show, when, path, playedAs, seat, word, site }.
+ * { admit, show, when, path, playedAs, seat, word, site, performance }; performance may be empty.
  */
 export function ticketSvg(lines) {
   const svg = document.createElementNS(NS, 'svg');
@@ -58,6 +58,7 @@ export function ticketSvg(lines) {
   node(svg, 'text', { x: x + 8, y: 302, fill: '#a3201c', 'font-family': mono, 'font-size': 18, 'font-weight': 700 }, lines.word);
   node(svg, 'text', { x: 795, y: 168, fill: '#f2ead9', 'font-family': serif, 'font-size': 76, 'text-anchor': 'middle' }, '404');
   node(svg, 'text', { x: 795, y: 214, fill: '#f2ead9', 'font-family': mono, 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle' }, lines.seat);
+  if (lines.performance) node(svg, 'text', { x: 795, y: 252, fill: '#f2ead9', 'font-family': mono, 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, lines.performance);
   node(svg, 'text', { x: 795, y: 304, fill: '#f2ead9', 'font-family': sans, 'font-size': 13, 'text-anchor': 'middle', opacity: 0.85 }, lines.site);
   return new XMLSerializer().serializeToString(svg);
 }
