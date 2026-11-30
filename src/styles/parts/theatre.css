@@ -186,6 +186,7 @@
   position: absolute; z-index: 3; right: 25%; bottom: 14%; max-width: min(34%, 220px); margin: 0; padding: .5em .7em .55em;
   background: #fff3c4; color: var(--ink); border-radius: 2px; box-shadow: 0 8px 16px -8px #000; transform: rotate(4deg);
   font: 400 clamp(.55rem, 2.2cqi, .9rem)/1.3 var(--marker-font); animation: note-drift 2.4s cubic-bezier(.3, .6, .4, 1) both;
+  pointer-events: none; /* decoration: clicks go through to the costume and the stage */
 }
 .stage-note::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #a3201c; }
 @keyframes note-drift { from { opacity: 0; transform: translate(-30px, -160px) rotate(-14deg); } 60% { transform: translate(12px, -20px) rotate(9deg); } to { opacity: 1; transform: rotate(4deg); } }
