@@ -20,6 +20,8 @@ async function pressKey(page) {
   await page.keyboard.down(' ');
   await expect(key).toHaveClass(/is-down/);
   await page.keyboard.up(' ');
+  // Wait for the key's answer to that press: it scrolls the prompt book, which would move the key from under the pointer.
+  await expect(page.locator('#play-telegraph .tp-said')).not.toBeEmpty({ timeout: 6_000 });
   await key.hover();
   await page.mouse.down();
   await expect(key).toHaveClass(/is-down/);

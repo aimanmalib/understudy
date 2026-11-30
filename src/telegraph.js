@@ -205,7 +205,11 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
   const isKey = (e) => e.key === ' ' || e.key === 'Enter';
   key.addEventListener('pointerdown', (e) => {
     if (e.button) return;
-    key.setPointerCapture?.(e.pointerId);
+    try {
+      key.setPointerCapture(e.pointerId);
+    } catch {
+      // The pointer has already gone (or the browser can't capture it): the press still counts.
+    }
     down(e);
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) key.addEventListener(type, up);
