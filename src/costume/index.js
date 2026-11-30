@@ -66,6 +66,8 @@ function titleOf(segments) {
  */
 export function pickCostume(verdict, { offline = false } = {}) {
   const segs = verdict.segments.map((s) => s.toLowerCase());
+  // A code or a number read through a stray full stop or an ending ("/451.", "/500.html") plays as the number itself.
+  if (verdict.kind === 'statusCode' || verdict.kind === 'numbers') segs[0] = segs[0].match(/^\d+/)?.[0] ?? segs[0];
   const seed = verdict.path || '/';
   const title = titleOf(verdict.segments) || 'Somewhere';
   const make = (type, extra = {}) => ({ type, title, seed, ...extra });
