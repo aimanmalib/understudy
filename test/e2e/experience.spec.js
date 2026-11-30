@@ -319,3 +319,23 @@ test('reduced motion: the Morse tape is printed at once and the ghost light does
   const result = await new AxeBuilder({ page }).analyze();
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });
+
+test('browser tools docked below (a short window): the whisper stays on the stage, or is left out', async ({ browser }) => {
+  for (const [width, height, shown] of [[1366, 400, true], [1280, 330, false]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto('/tickts');
+    await expect(page.locator('#psst')).toBeAttached({ timeout: 6_000 });
+    const box = await page.evaluate(() => {
+      const s = document.getElementById('stage').getBoundingClientRect();
+      const p = document.getElementById('psst').getBoundingClientRect();
+      return { inside: p.left >= s.left && p.right <= s.right && p.top >= s.top && p.bottom <= s.bottom, area: p.width * p.height, stage: s.width * s.height };
+    });
+    if (shown) {
+      expect(box.inside, `${width}x${height}`).toBe(true);
+      expect(box.area / box.stage, `${width}x${height}`).toBeLessThan(0.25);
+    } else {
+      expect(box.area, `${width}x${height}`).toBe(0);
+    }
+    await page.close();
+  }
+});

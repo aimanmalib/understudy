@@ -86,10 +86,16 @@
   .stage-wrap { width: min(100%, calc((100vh - 170px) * 1.5)); margin: 0 auto; }
 }
 /* A whisper through the curtain seam before the show: a slip of paper with the understudy's hand on it. */
+/* It sits on the stage and is sized by it (a laptop with the browser tools docked below has a small stage); on a stage
+   too small to hold it, there is no whisper: the knock in the prompt book says the same. */
 .psst {
-  position: absolute; z-index: 3; top: 15%; right: 51.5%; max-width: min(46%, 300px); margin: 0; padding: 9px 13px 10px;
+  position: absolute; z-index: 3; top: 15%; right: 51.5%; max-width: min(46%, 300px); margin: 0; padding: .56em .8em .62em;
   background: var(--paper); color: var(--ink); border-radius: 12px 12px 3px 12px; box-shadow: 0 10px 24px -10px #000;
-  font: 400 1rem/1.3 var(--marker-font); cursor: pointer; animation: psst-in .5s cubic-bezier(.2, .8, .2, 1) both;
+  font: 400 1rem/1.3 var(--marker-font); font-size: clamp(.62rem, 3cqi, 1rem); cursor: pointer;
+  animation: psst-in .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+@container (max-width: 220px) {
+  .psst, .morse { display: none; }
 }
 .psst::after { content: ""; position: absolute; right: -8px; bottom: 0; border: 8px solid transparent; border-left-color: var(--paper); border-bottom: 0; }
 @keyframes psst-in { from { opacity: 0; transform: translate(10px, 6px) scale(.96); } to { opacity: 1; transform: none; } }

@@ -26,7 +26,7 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
     bubble.textContent = psstText();
     // A tap on the note knocks, like a tap on the curtain (the knock button in the book is the keyboard's way).
     bubble.addEventListener('click', knock);
-    stage.parentElement.append(bubble);
+    stage.append(bubble);
     // Still no knock after a while: the understudy asks once more, and the knock button pulses (not under reduced motion).
     psstTimer = setTimeout(() => {
       if (state.open || state.knocks > 0) return;
