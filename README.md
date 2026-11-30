@@ -1,6 +1,12 @@
-# The Understudy
+<p align="center"><img src="docs/media/logo.svg" alt="" width="88" height="88"></p>
 
-**When a page doesn't show up, its understudy goes on.**
+<h1 align="center">The Understudy</h1>
+
+<p align="center"><strong>When a page doesn't show up, its understudy goes on.</strong></p>
+
+<p align="center"><a href="https://understudy.sasateguh.com/tickts"><img src="https://img.shields.io/badge/live-understudy.sasateguh.com-9dff7a?labelColor=12090c" alt="Live: understudy.sasateguh.com"></a> <a href="https://hax.baby/hack404"><img src="https://img.shields.io/badge/404%20Hackathon-haX.baby-ff5c61?labelColor=12090c" alt="404 Hackathon by haX.baby"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f1e6d6?labelColor=12090c" alt="MIT licence"></a></p>
+
+<p align="center">By Aiman Malib · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
 A haunted-theatre 404 page, built for the [404 Hackathon by haX.baby](https://hax.baby/hack404) (29–30 November 2026).
 World: **Haunted, "The Last Transmission"**.
@@ -172,7 +178,7 @@ curl -sI https://understudy.sasateguh.com/deep/lost/page | head -1              
 | Any other address, including `/404`, `/404.html`, `/Cast`, `/tickets/vip`, `HEAD` requests | 404 with the theatre |
 | A real page with a trailing slash or `.html` (`/cast/`, `/cast.html`, `/index.html`) | 301 to the clean address, once |
 
-## Measured
+## Tests and measurements
 
 From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced each number.
 
@@ -282,6 +288,15 @@ the cardboard lettering in [Permanent Marker](https://github.com/google/fonts/tr
 Font Diner (Apache License 2.0); both subset files and their licences are in `src/fonts/`. The call board's notes made
 only of set phrases are a nod to the message system in FromSoftware's *Dark Souls*. The ghost
 light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre.
+
+## Bahasa Melayu
+
+**The Understudy** ialah halaman 404 bertema teater berhantu, dibina untuk 404 Hackathon oleh haX.baby (dunia Haunted,
+"The Last Transmission"). Bila sesuatu halaman tidak muncul, pelakon gantinya naik pentas: ia membaca alamat yang anda
+taip, menerangkan dalam bahasa mudah apa yang salah, dan meletakkan jalan keluar di skrin pertama. Kemudian ia memakai
+kostum kadbod halaman yang anda cari. Selepas persembahan, lampu hantu mengeja jalan keluar dalam kod Morse. Setiap
+alamat yang hilang memulangkan status 404 sebenar. Laman ini tersedia dalam bahasa Inggeris, Bahasa Melayu dan Hindi:
+tekan **BM** di jalur atas. Cuba alamat yang rosak: https://understudy.sasateguh.com/tickts
 
 ## License
 
