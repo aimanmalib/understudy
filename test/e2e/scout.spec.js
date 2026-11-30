@@ -29,3 +29,18 @@ test('an address in Malay or Hindi: the strip names the language and leads to th
   await expect(page.locator('#exit-best')).toBeHidden();
   expect(problems).toEqual([]);
 });
+
+test('view source: a note from backstage for whoever reads it, and the page stays in standards mode', async ({ page, request }) => {
+  const res = await request.get('/tickts');
+  expect(res.status()).toBe(404);
+  const html = await res.text();
+  expect(html.startsWith('<!doctype html>\n<!--')).toBe(true);
+  const note = html.slice(html.indexOf('<!--') + 4, html.indexOf('-->'));
+  for (const bit of ['( ON AIR )', 'YOUR  PAGE', 'understudy.help()', 'X-Understudy', 'ghost light']) expect(note).toContain(bit);
+  expect(note).not.toContain('--');
+  // A comment after the doctype doesn't tip the page into quirks mode; it is the first node after it (8, a comment).
+  await page.goto('/tickts');
+  expect(await page.evaluate(() => [document.compatMode, document.childNodes[1].nodeType])).toEqual(['CSS1Compat', 8]);
+  // The real pages don't carry it: it is the 404's.
+  expect(await (await request.get('/')).text()).not.toContain('( ON AIR )');
+});

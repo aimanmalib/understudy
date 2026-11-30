@@ -1,0 +1,31 @@
+
+    _____________________________________________________________
+   |#############|           ( ON AIR )            |#############|
+   |#############/                                 \#############|
+   |############/                                   \############|
+   |###########/      .~~~~.                         \###########|
+   |##########|      ( o  o )   ______________        |##########|
+   |##########|      |  ()  |  |              |       |##########|
+   |##########|     /|      |\=|  YOUR  PAGE  |       |##########|
+   |##########|      |      |  | in cardboard |       |##########|
+   |##########|      \/\/\/\/  |______________| .     |##########|
+   |##########|                               ( * )   |##########|
+   |##########|                                 |     |##########|
+   |##########|________________________________/|\____|##########|
+   |=============================================================|
+
+   THE UNDERSTUDY, from backstage. You came in by the stage door:
+   mind the cables.
+
+   Every address that isn't a real page answers with status 404 and
+   this page. The way out comes first in the body: plain HTML that
+   works before, and without, any script. Everything after it is
+   drawn from the address you typed.
+
+   Cues from the console:  understudy.help()
+   A response header:      X-Understudy
+   Every word on stage:    content/ in the repository
+   Source:                 {{repo}}
+
+   The bulb on the stand is the ghost light. Please don't switch it off.
+
