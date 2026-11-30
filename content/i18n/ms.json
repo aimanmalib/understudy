@@ -67,6 +67,7 @@
     "synonymWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” ada di {page} di laman ini.",
     "typoWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” nampak seperti “{target}” yang tersalah taip. Halaman yang anda cari mungkin {page}.",
     "absent": "Laman ini tiada “{seg}”. Ia laman kecil: enam halaman, tiada akaun, tiada pejabat belakang.",
+    "absentApi": "Satu-satunya API di sini melayan halaman itu sendiri (papan notis dan penonton hari ini); tiada “{seg}” awam. Ia laman kecil: enam halaman, tiada akaun, tiada pejabat belakang.",
     "typo": {
       "missing": "Satu huruf hilang: “{seg}” kurang satu “{char}” untuk jadi “{target}”.",
       "extra": "Terlebih satu huruf: “{seg}” ada “{char}” tambahan. Mungkin maksud anda “{target}”.",

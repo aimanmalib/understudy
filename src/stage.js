@@ -42,6 +42,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (info.target && info.target !== slug && verdict.best) text += ` ${t('why.aliasNote', { target: info.target, page: pageRef(verdict.best) })}`;
       return text;
     }
+    // The page's own two endpoints (/api/notes, /api/house) exist, so "/api" gets a truer line than "this site has no api".
+    if (verdict.kind === 'absent' && String(info.seg).toLowerCase() === 'api') return t('why.absentApi', info);
     return t(`why.${verdict.kind}`, info.code ? { ...info, meaning: t(`why.codes.${info.code}`) } : info);
   }
 

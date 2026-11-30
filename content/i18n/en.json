@@ -67,6 +67,7 @@
     "synonymWord": "No page is called “{seg}”, but “{word}” lives at {page} on this site.",
     "typoWord": "No page is called “{seg}”, but “{word}” looks like “{target}” with a typo in it. The page you're after is probably {page}.",
     "absent": "This site has no “{seg}”. It's a small site: six pages, no accounts, no back office.",
+    "absentApi": "The only API here serves the page itself (the call board and today's house); there's no public “{seg}”. It's a small site: six pages, no accounts, no back office.",
     "typo": {
       "missing": "One letter went missing: “{seg}” is one “{char}” short of “{target}”.",
       "extra": "One letter too many: “{seg}” has an extra “{char}”. You probably meant “{target}”.",
