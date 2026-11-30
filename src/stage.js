@@ -170,7 +170,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('tonight').hidden = true;
     $('pull').hidden = costume.blocked;
     $('desk').hidden = false;
-    $('share-wrap').hidden = !canShare();
+    $('share-wrap').hidden = false;
+    $('share').hidden = !canShare();
     stage.parentElement.classList.add('is-live');
     board.show();
     setTimeout(bookCue, 300);

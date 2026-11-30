@@ -394,6 +394,13 @@
   "a11y": {
     "skipToContent": "Langkau ke kandungan"
   },
+  "ticket": {
+    "button": "Simpan keratan tiket",
+    "admit": "MASUK SEORANG",
+    "playedAs": "dilakonkan sebagai {costume} kadbod",
+    "seat": "BARIS {row} · KERUSI {seat}",
+    "saved": "Keratan tiket anda sedang dimuat turun."
+  },
   "share": {
     "button": "Kongsi persembahan malam ini",
     "text": "Saya sesat di {path}, jadi pelakon ganti naik pentas sebagai {costume} kadbod. Kemudian lampu hantu mengeja {word} dalam kod Morse.",

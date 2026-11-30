@@ -3,7 +3,8 @@
 // you're away, and the cues the stage takes from the browser console for whoever opened it to check the status code.
 
 import cues from '../content/console.json';
-import { $ } from './stage-kit.js';
+import { $, showTime } from './stage-kit.js';
+import { ticketSvg, saveTicket, seatFor } from './ticket.js';
 import { clip } from './text.js';
 import { signalWord } from './morse.js';
 
@@ -53,10 +54,31 @@ export function wireTools({ i18n, memory, state, verdict, costume, best, signal,
     }
   });
 
+  // ---- Keep your ticket stub: tonight's show at this address, a file to save (src/ticket.js draws it).
+  $('stub').addEventListener('click', () => {
+    const address = verdict.path || location.pathname;
+    const { row, seat } = seatFor(address);
+    const locale = { en: 'en-GB', ms: 'ms-MY', hi: 'hi-IN' }[i18n.lang] || 'en-GB';
+    const day = new Date().toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+    const svg = ticketSvg({
+      admit: t('ticket.admit'),
+      show: 'THE UNDERSTUDY',
+      when: `${t(`stage.${showTime()}`).toUpperCase()} · ${day}`,
+      path: costume.blocked ? '/ . . .' : clip(address, 26),
+      playedAs: costume.blocked ? '' : t('ticket.playedAs', { costume: t(`costumes.${costume.type}`) }),
+      seat: t('ticket.seat', { row, seat }),
+      word: signalWord(best),
+      site: location.host,
+    });
+    const slug = address.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40) || 'show';
+    saveTicket(svg, `understudy-ticket-${slug}.svg`);
+    $('share-status').textContent = t('ticket.saved');
+  });
+
   // ---- Leaving by any link on the page goes through the stage door: the next real page says so (pages.js).
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
-    if (!a || a.origin !== location.origin) return;
+    if (!a || a.origin !== location.origin || a.hasAttribute('download')) return;
     memory.set('door', { path: clip(verdict.path || location.pathname, 60), at: Date.now() });
   });
 

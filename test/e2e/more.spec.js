@@ -1,6 +1,7 @@
 // The things around the show added on the last morning: the ghost light's Morse, short windows with the browser tools
 // docked below, pausing motion, sharing, cues from the console, the call board inside the show, the network going
 // down, the programme's links, and leaving through the stage door.
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { watch, knockThrice } from './helpers.js';
@@ -129,4 +130,17 @@ test('the programme links an address for every role, and leaving the 404 by a li
   await expect(page.locator('.arrival')).toContainText('You came through the stage door from /tickts');
   const result = await new AxeBuilder({ page }).analyze();
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test('keep your ticket stub: tonight\'s show at this address, saved as a file', async ({ page }) => {
+  await page.goto('/tickts');
+  await knockThrice(page);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Keep your ticket stub' }).click()]);
+  expect(download.suggestedFilename()).toBe('understudy-ticket-tickts.svg');
+  const svg = readFileSync(await download.path(), 'utf8');
+  expect(svg).toContain('ADMIT ONE');
+  expect(svg).toContain('/tickts');
+  expect(svg).toContain('TICKETS');
+  await expect(page.locator('#share-status')).toContainText('ticket stub');
+  await download.saveAs('test-results/ticket-tickts.svg');
 });

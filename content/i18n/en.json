@@ -394,6 +394,13 @@
   "a11y": {
     "skipToContent": "Skip to content"
   },
+  "ticket": {
+    "button": "Keep your ticket stub",
+    "admit": "ADMIT ONE",
+    "playedAs": "played as a cardboard {costume}",
+    "seat": "ROW {row} · SEAT {seat}",
+    "saved": "Your ticket stub is on its way to your downloads."
+  },
   "share": {
     "button": "Share tonight's show",
     "text": "I got lost at {path}, so the understudy went on as a cardboard {costume}. Then the ghost light spelled {word} in Morse.",
