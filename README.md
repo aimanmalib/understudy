@@ -68,7 +68,7 @@ way home. The original place invented inside it:
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors | `npm run check`; every browser test fails on a console error |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk, the call board, the secrets, the voice, the on-air tab | "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…" |
-| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 96–100 on the 404 (mobile); the ways out on screen in 1.8 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
+| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 96–100 on the 404 (mobile); the ways out on screen in 1.7 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
 ## The judge's visit, in about a minute
 
@@ -184,14 +184,14 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 48.7 KB compressed (budget 50 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 49.0 KB compressed (budget 50 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 96–100 · Accessibility 100 · Best practices 100 |
 | First load of the 404, compressed | about 49 KB (HTML 6 KB, CSS 8 KB, JS 34 KB), plus about 50 KB of fonts (two subsets) |
-| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.7–1.8 s, diagnosis at 2.7 s, 83 KB in all |
+| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.6–1.7 s, diagnosis at 2.7 s, 109 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it

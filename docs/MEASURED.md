@@ -81,15 +81,20 @@ shift that remains (0.007) is the EXIT sign's label changing from "Home" to the 
 
 ## On a slow connection
 
-Chromium with the network throttled through DevTools Protocol, cold cache, a phone-sized window, the live 404
-(`/tickts-…`, a fresh address each run), two runs each, 29 November 2026 at 17:47 UTC:
+Chromium with the network throttled through the DevTools Protocol, cold cache, a phone-sized window (390×664), the
+live 404 (`/tickts-…`, a fresh address each run), two runs each, 30 November 2026 at 03:40 UTC (commit `1073c04`).
+Times are page time from the start of navigation (Navigation Timing; the diagnosis is the first frame where the strip
+shows it); bytes are what the document and its files transferred by the load event.
 
-| Network | First paint (the strip and the ways out) | Diagnosis filled in | Load | Transferred |
+| Network | First paint (the strip and the ways out) | Diagnosis on screen | Load | Transferred by load |
 |---|---|---|---|---|
-| Slow 3G (400 ms, 400 kbit/s) | 1.7–1.8 s | 2.7 s | 2.7 s | 83 KB |
-| Fast 3G (150 ms, 1.6 Mbit/s) | 0.7–0.8 s | 0.8 s | 0.8 s | 83 KB |
+| Slow 3G (400 ms, 400 kbit/s) | 1.63–1.65 s | 2.7 s | 3.5 s | 109 KB |
+| Fast 3G (150 ms, 1.6 Mbit/s) | 0.66–0.68 s | 0.8 s | 1.1 s | 109 KB |
 
-The first paint already has a way out: the strip's links are plain HTML and work before any script runs.
+The first paint already has a way out: the strip's links are plain HTML and work before any script runs. The 109 KB
+are the page (49 KB) and both font subsets (51 KB), the cardboard lettering's included, plus headers. On 29 November the
+same measurement (by a different script, without page time) gave 1.7–1.8 s, 2.7 s, 2.7 s and 83 KB, before the
+cardboard font was counted by load.
 
 ## Size
 
@@ -97,9 +102,10 @@ The first paint already has a way out: the strip's links are plain HTML and work
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 30 November, 02:35 UTC, commit `ebbf4e9`): HTML 6.4 KB, CSS 8.0 KB,
-JS 33.2 KB, 47.6 KB together (budget 48 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper,
-the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the deep-address costumes took
-the page from 39.1 to 46.6 KB on the night of 29 November, and "Also close" with typo-reading search added 0.5 KB). The two font subsets
+First load of the 404 with gzip (`npm run check`, 30 November, 03:40 UTC, commit `1073c04`): HTML 6.4 KB, CSS 8.2 KB,
+JS 34.3 KB, 49.0 KB together (budget 50 KB since the ghost light's Morse; it was 40 KB until the status-code and emoji
+roles, the curtain whisper, the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the
+deep-address costumes took the page from 39.1 to 46.6 KB on the night of 29 November; "Also close" with typo-reading
+search added 0.5 KB, the Morse 1.1 KB, typos inside longer addresses 0.2 KB). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.
