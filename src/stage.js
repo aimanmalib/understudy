@@ -41,7 +41,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (info.target && info.target !== slug && verdict.best) text += ` ${t('why.aliasNote', { target: info.target, page: pageRef(verdict.best) })}`;
       return text;
     }
-    return t(`why.${verdict.kind}`, info);
+    return t(`why.${verdict.kind}`, info.code ? { ...info, meaning: t(`why.codes.${info.code}`) } : info);
   }
 
   const book = createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound, noteText: () => board.newestText() });
