@@ -139,6 +139,18 @@ test('holding the light on it finds it too', async ({ page, isMobile }) => {
   expect(problems).toEqual([]);
 });
 
+test('Escape on the follow-spot gives up the round, and the costume stays on', async ({ page }) => {
+  const problems = watch(page);
+  await begin(page, { keyboard: true });
+  await expect(page.getByRole('application', { name: 'Follow-spot' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.hunt__result')).toHaveText(/^It was .+ all along, breathing quietly\.$/);
+  await expect(page.locator('.hunt__result')).toBeFocused();
+  await expect(page.locator('#stage')).not.toHaveClass(/is-pulled/); // the stage's own Escape pulls the costume off
+  await expect(page.locator('#stage')).not.toHaveClass(/is-hunting/);
+  expect(problems).toEqual([]);
+});
+
 test('give up: the hiding place is revealed, and play again hides it somewhere else', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/tickts');

@@ -83,7 +83,7 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
     let i = 0;
     const next = () => {
       signal.settle();
-      if (i >= steps.length) return rest();
+      if (i >= steps.length || prefersReducedMotion()) return rest(); // "Pause motion" mid-word: the light keeps still
       const s = steps[i++];
       stage.classList.add('is-signalling');
       light.classList.remove('is-signal-off');

@@ -237,7 +237,10 @@ export function wireHunt({ i18n, t, sound, state, stage, remember, $ }) {
     const step = STEP * (e.shiftKey ? 3 : 1);
     if (dir) move(x + dir[0] * step, y + dir[1] * step);
     else if (e.key === 'Enter' || e.key === ' ') look();
-    else return;
+    else if (e.key === 'Escape') {
+      e.stopPropagation(); // leaving the game, not pulling the costume off (the stage's own Escape)
+      end(true);
+    } else return;
     e.preventDefault();
   });
   control.addEventListener('click', look);

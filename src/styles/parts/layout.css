@@ -42,6 +42,7 @@
 }
 @media (max-width: 560px) {
   .psst { font-size: .8rem; padding: 7px 10px 8px; top: 9%; max-width: 54%; }
+  .psst--invite { top: auto; } /* it hangs from its foot: a top as well would stretch it over the EXIT sign */
   /* Phone strip: the 404 and the title share a row, the explanation gets the full width, and the ways out fit
      one row: the best page by name, then Home, Back and Search as icons (their names stay for screen readers). */
   .strip__inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }

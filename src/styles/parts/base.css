@@ -58,7 +58,8 @@ body {
 }
 :lang(hi) { line-height: 1.75; }
 :lang(hi) :is(.strip__title, .page__title, .page__h2, .sheet__title, .playbill__lede) { font-family: var(--serif); font-weight: 700; }
-:lang(hi) :is(.book__title, .desk__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who, .ticket__admit, .cast .pair__a),
+:lang(hi) :is(.book__title, .desk__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who, .ticket__admit, .cast .pair__a,
+  .exit--best, .line__exit, .tonight__title, .plays__title, .souvenirs__title, .callboard__title, .tg-key, .door-curtain__words, .book__more),
 :is(.book__title, .desk__title, .exit-sign__word, .hero-exit, .easel__tonight, .line--act, .line__who):lang(hi) { letter-spacing: 0; }
 a { color: var(--ghostlight); text-underline-offset: 0.2em; }
 a:hover { color: #fff1c9; }
