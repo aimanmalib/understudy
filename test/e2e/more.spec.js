@@ -199,6 +199,17 @@ test('after the show the understudy whispers an invitation to the hunt, and a ta
   const invite = page.locator('#invite');
   await expect(invite).toBeVisible({ timeout: 25_000 });
   await expect(invite).toHaveAttribute('aria-hidden', 'true');
+  // The slip is the size of its words (on a phone it once stretched down from the top of the stage), and it never
+  // covers the EXIT sign, the stage's own way out.
+  const fit = await invite.evaluate((slip) => {
+    const words = document.createRange();
+    words.selectNodeContents(slip);
+    const r = slip.getBoundingClientRect();
+    const exit = document.getElementById('exit-sign').getBoundingClientRect();
+    return { spare: r.height - words.getBoundingClientRect().height, overExit: r.left < exit.right && r.right > exit.left && r.top < exit.bottom && r.bottom > exit.top };
+  });
+  expect(fit.spare).toBeLessThan(30);
+  expect(fit.overExit).toBe(false);
   await invite.click();
   await expect(invite).toHaveCount(0);
   await expect(page.locator('#play-hunt button').first()).toBeHidden(); // the round has started: its start button steps aside
