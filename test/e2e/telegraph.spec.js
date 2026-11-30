@@ -157,6 +157,32 @@ test('reduced motion: the light answers in print, without a flicker', async ({ p
   expect(problems).toEqual([]);
 });
 
+test('Pause motion pressed while the light is answering: it stops flickering at once', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await knockThrice(page);
+  const field = page.getByLabel('Or type the letters');
+  await field.fill('tickets'); // a long answer: about twelve seconds of Morse
+  await field.press('Enter');
+  await expect(page.locator('#stage')).toHaveClass(/is-signalling/);
+  await page.waitForTimeout(1200);
+  await page.locator('#motion').click();
+  await expect(page.locator('html')).toHaveClass(/is-still/);
+  await page.waitForTimeout(800); // the step already under way may finish
+  const flickers = await page.locator('#ghostlight').evaluate(async (light) => {
+    let n = 0;
+    const watcher = new MutationObserver(() => { n += 1; });
+    watcher.observe(light, { attributes: true, attributeFilter: ['class'] });
+    await new Promise((done) => { setTimeout(done, 2500); });
+    watcher.disconnect();
+    return n;
+  });
+  expect(flickers).toBe(0);
+  await expect(page.locator('#ghostlight')).not.toHaveClass(/is-signal-off/);
+  await expect(said(page, 'telegraph')).toContainText('TICKETS. The ghost light taps it back');
+  expect(problems).toEqual([]);
+});
+
 test('both plays pass axe, opened and answered', async ({ page }) => {
   const problems = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
