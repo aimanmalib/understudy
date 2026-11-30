@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-35 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+37 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks
@@ -33,14 +33,14 @@ below 90%).
 npx playwright test
 ```
 
-23 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 40 runs pass, 8 are skipped where one engine cannot
+24 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 42 runs pass, 8 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
 requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
 stage coming alive (and staying still under reduced motion), the `X-Understudy` header on the 404, pinning a
-note on the call board, the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
+note on the call board, a typo that could be two pages (both offered, and search finding the page behind a typo), the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
 cover the prompt book.
 
 ## Accessibility
@@ -92,9 +92,9 @@ The first paint already has a way out: the strip's links are plain HTML and work
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 29 November, 18:20 UTC): HTML 6.4 KB, CSS 7.8 KB, JS 32.4 KB, 46.6 KB
-together (budget 48 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper, the spoken lines,
-the console ghost, the call board, the secrets, the on-air tab and the deep-address costumes took the page from 39.1
-to 46.6 KB that night). The two font subsets
+First load of the 404 with gzip (`npm run check`, 30 November, 02:35 UTC, commit `ebbf4e9`): HTML 6.4 KB, CSS 8.0 KB,
+JS 33.2 KB, 47.6 KB together (budget 48 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper,
+the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the deep-address costumes took
+the page from 39.1 to 46.6 KB on the night of 29 November, and "Also close" with typo-reading search added 0.5 KB). The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

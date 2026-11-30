@@ -33,6 +33,7 @@ way home. The original place invented inside it:
 | Address | What the understudy works out |
 |---|---|
 | [`/tickts`](https://understudy.sasateguh.com/tickts) | One letter went missing: one "e" short of "tickets". Way out: Tickets |
+| [`/shoe`](https://understudy.sasateguh.com/shoe) | One letter from "show" and from "shop": the way out is Shows, and the strip adds "Also close: Tickets" |
 | [`/Cast`](https://understudy.sasateguh.com/Cast) | Addresses here are lowercase; "/Cast" and "/cast" are different doors |
 | [`/notes/2019/old-post`](https://understudy.sasateguh.com/notes/2019/old-post) | /notes exists, nothing lives underneath it |
 | [`/deep/lost/page`](https://understudy.sasateguh.com/deep/lost/page) | "lost" says it all. The costume is a cardboard breadcrumb trail, Home › Deep › ~~Lost~~ › Page, three doors deep |
@@ -58,7 +59,7 @@ way home. The original place invented inside it:
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
 | Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the visit arc to a curtain call | `costume.test.js`, "the show…", "secret roles", "returning visitors…" |
-| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 27 kinds of mistake | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…" |
+| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 27 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors | `npm run check`; every browser test fails on a console error |
 | Delight (15) | the knock, the curtain, the costume, the lighting desk, the call board, the secrets, the voice, the on-air tab | "the lighting desk…", "the call board…", "secrets for the curious…" |
 | Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 98–99 on the 404 (mobile); the ways out on screen in 1.8 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
@@ -96,7 +97,9 @@ developers type to test a 404: status codes (`/418` is a teapot), `/null`, keybo
 
 **Helpfulness while lost.** The plain strip is first in the page and needs no interaction and no JavaScript. It
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
-screen. The diagnosis checks the address against 27 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
+screen. When a typo is just as close to two pages ("shoe" is one letter from "show" and from "shop"), the strip
+goes to the first and adds "Also close: Tickets", and the Search way out reads typos too: `/search?q=tickts` lists
+Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 27 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
 copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
 robots probing for WordPress or `.env`; status codes; numbers; keyboard mashes. If you arrived by a link from another
@@ -104,7 +107,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 35 unit tests (100 labelled addresses, all classified correctly) and 23 browser tests run in
+`docs/decisions/`. 37 unit tests (100 labelled addresses, all classified correctly) and 24 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -172,13 +175,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 47 KB compressed (budget 48 KB), font subsets 49 KB (budget 60 KB) |
+| Size budget (`npm run check`) | 404 first visit 47.6 KB compressed (budget 48 KB), font subsets 49 KB (budget 60 KB) |
 | Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, 404 page (served with 200 for the audit) | Desktop: Performance 100 · Accessibility 100 · Best practices 100. Mobile: Performance 98–99 · Accessibility 100 · Best practices 100 |
-| First load of the 404, compressed | about 47 KB (HTML 6 KB, CSS 8 KB, JS 32 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 48 KB (HTML 6 KB, CSS 8 KB, JS 33 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.7–1.8 s, diagnosis at 2.7 s, 83 KB in all |
 | Requests to other sites, cookies | 0, 0 |
 
@@ -212,7 +215,7 @@ GET /tickts
   │
   ├─ src/diagnose.js       27 kinds of mistake, checked in order; data in content/*.json
   │                        "tickts" → typo, missing "e" → best page /tickets
-  ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page
+  ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page, and any just as close
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit
   ├─ src/costume/art.js    the drawing on the cardboard, as a list of SVG shapes (text only ever in text nodes);
   │                        the drawings are in draw-ordinary.js and draw-secret.js, the marker kit in shapes.js

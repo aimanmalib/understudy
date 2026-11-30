@@ -23,7 +23,7 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
 keyboard, reduced motion and offline.
 
-### Full (about 370 words)
+### Full (about 390 words)
 
 World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
 until the night it went dark. Theatres leave one bare bulb burning on the empty stage overnight, the ghost light, so
@@ -32,8 +32,8 @@ missing page is the role nobody rehearsed; the understudy plays it anyway.
 
 The first screen tells you in plain words what went wrong and how to get out: a missing letter, swapped letters, a
 stray bracket from a chat message, wrong capitals, a `.php` ending, a robot looking for WordPress, a status code, a
-path three folders deep. The closest real page waits as a glowing green exit sign, next to Home, Back and Search.
-Nobody has to play along to get home.
+path three folders deep. The closest real page waits as a glowing green exit sign, next to Home, Back and Search;
+if a typo could mean two pages, both are offered. Nobody has to play along to get home.
 
 If you want the show, the understudy has already slipped a note through the curtain ("Psst. /tickts? I know that
 one."). Knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the page you
@@ -46,8 +46,8 @@ their language), lines spoken in your browser's own voice when sound is on, and 
 checks the status code.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
-every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 35 unit tests,
-23 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 47 KB
+every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 37 unit tests,
+24 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 47 KB
 for the 404.
 
 ## AI tools used, and what each helped with
