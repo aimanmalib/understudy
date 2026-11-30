@@ -32,6 +32,8 @@ for (const role of ROLES) {
     const script = page.locator('#script');
     await expect(script).toContainText(role.costume, { timeout: 15_000 });
     await expect(script).toContainText(role.line, { timeout: 15_000 });
+    // A new line fades in: let it finish, or axe measures the contrast of text that is still half transparent.
+    await page.waitForTimeout(1500);
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     expect(problems).toEqual([]);
