@@ -117,3 +117,20 @@ test('keys: G takes the way out, through the stage door', async ({ page }) => {
   await page.keyboard.press('g');
   await page.waitForURL('**/tickets');
 });
+
+test('accents, full-width letters and invisible characters: read through, and named', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tíckets');
+  await expect(page.locator('#why')).toContainText('“tíckets” in plain letters is “tickets”');
+  await expect(page.locator('#exit-best')).toHaveAttribute('href', '/tickets');
+  // A zero-width space copied out of a chat, after a real page's name: still a 404, and the strip says why.
+  const res = await page.goto('/tickets%E2%80%8B');
+  expect(res.status()).toBe(404);
+  await expect(page.locator('#why')).toContainText("There's an invisible character in this address");
+  await expect(page.locator('#exit-best')).toHaveAttribute('href', '/tickets');
+  // A right-to-left override can't make the address on screen, or in the tab, read backwards.
+  await page.goto('/%E2%80%AEstekcit');
+  await expect(page.locator('#asked-path')).toHaveText('/stekcit');
+  expect(await page.title()).not.toContain('‮');
+  expect(problems).toEqual([]);
+});

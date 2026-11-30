@@ -28,6 +28,14 @@ const STATUS_CODES = {
   418: "I'm a teapot", 429: 'Too Many Requests', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error',
   502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout',
 };
+// Characters nobody sees that ride along when a link is copied out of a chat or a document: controls, the soft hyphen,
+// zero-width spaces, direction marks and overrides (which can also make an address read backwards), the byte-order
+// mark. Not the zero-width joiners: Hindi spelling and emoji families need them.
+// eslint-disable-next-line no-control-regex -- control characters are what this takes out
+const INVISIBLE = /[\u0000-\u001f\u007f\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/g;
+// A page found again in plain letters ("tíckets", full-width "ｔｉｃｋｅｔｓ") counts only when the plain address is that
+// page, or one sure step from it.
+const SURE = new Set(['case', 'plural', 'synonym', 'trailingJunk', 'extension', 'typo']);
 const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedc', 'poiuytrewq', 'lkjhgfdsa', 'mnbvcxz'];
 const MAX_SANE_LENGTH = 80;
 
@@ -161,6 +169,14 @@ export function diagnose(rawPath, ctx) {
   } catch {
     return verdict('encoding', {}, null, raw, [], false, ctx);
   }
+  // Invisible characters are taken out before anything else reads or shows the address; if what is left is a real
+  // page, they were the whole problem.
+  const seen = path.replace(INVISIBLE, '');
+  if (seen !== path) {
+    path = seen || '/';
+    const real = ctx.routeBySlug.get(path.replace(/^\/|\/$/g, ''));
+    if (real) return verdict('invisible', {}, real.path, path, path.split('/').filter(Boolean), false, ctx);
+  }
   const lowerFull = path.toLowerCase();
   const rawSegments = path.split('/').filter(Boolean);
   const segments = rawSegments.map((s) => s.toLowerCase());
@@ -185,6 +201,15 @@ export function diagnose(rawPath, ctx) {
   // An address in one of the site's other languages: the whole first part, or else its first word that is one.
   const said = inAnotherLanguage(rawSegments[0] || '', ctx);
   if (said) return done(`${said.lang}Word`, { seg: rawSegments[0] }, said.path, said.also);
+
+  // Accents and full-width letters (an input method left on): read again in plain letters.
+  const plain = path.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  if (plain !== path && !/[^\x20-\x7e]/.test(plain)) {
+    const real = ctx.routeBySlug.get(plain.replace(/^\/|\/$/g, '').toLowerCase());
+    const again = real ? null : diagnose(encodeURI(plain), ctx);
+    const target = real ? real.path : (SURE.has(again.kind) && again.info.edit !== 'near' ? again.best : null);
+    if (target) return done('folded', { seg: rawSegments.join('/'), plain: plain.replace(/^\//, '') }, target);
+  }
 
   if (/[^\x20-\x7e]/.test(path)) {
     const emoji = /\p{Extended_Pictographic}/u.test(path);

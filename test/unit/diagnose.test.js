@@ -154,3 +154,14 @@ test("the site's own Malay and Hindi names for its pages lead to those pages, an
   assert.equal(diagnose('/blog', ctx).kind, 'synonym');
   assert.equal(diagnose('/tickts', ctx).kind, 'typo');
 });
+
+test('invisible characters are taken out before the address is read or shown; joiners that spell Hindi and emoji stay', () => {
+  // Right-to-left override: without the cleaning, "stekcit" would be shown reading backwards.
+  assert.equal(diagnose('/%E2%80%AEstekcit', ctx).path, '/stekcit');
+  assert.deepEqual([diagnose('/tickets%E2%80%8B', ctx).kind, diagnose('/tickets%E2%80%8B', ctx).path], ['invisible', '/tickets']);
+  assert.equal(diagnose('/%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7', ctx).path, '/👨‍👩‍👧');
+  assert.equal(diagnose('/%E0%A4%95%E0%A5%8D%E2%80%8D%E0%A4%B7', ctx).path.length, 5);
+  // Accents and full-width letters are read again in plain letters, but only a sure match counts.
+  assert.deepEqual(diagnose('/t%C3%ADckets', ctx).info, { seg: 'tíckets', plain: 'tickets' });
+  assert.equal(diagnose('/caf%C3%A9', ctx).kind, 'nonAscii');
+});

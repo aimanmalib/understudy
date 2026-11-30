@@ -52,6 +52,8 @@
     "nonAscii": "Nama halaman di sini guna huruf Inggeris biasa, jadi “{seg}” tak sepadan dengan mana-mana.",
     "msWord": "“{seg}” ialah bahasa Melayu, tetapi nama halaman di sini dalam bahasa Inggeris. Halaman yang anda cari ialah {page}.",
     "hiWord": "“{seg}” ialah bahasa Hindi, tetapi nama halaman di sini dalam bahasa Inggeris. Halaman yang anda cari ialah {page}.",
+    "folded": "Nama halaman di sini guna huruf biasa, tanpa aksen atau huruf lebar penuh: “{seg}” dalam huruf biasa ialah “{plain}”. Halaman yang anda cari ialah {page}.",
+    "invisible": "Ada aksara halimunan dalam alamat ini, jenis yang terbawa bila pautan disalin dari sembang. Tanpanya, anda sudah berada di {page}.",
     "tooLong": "Alamat itu panjangnya {n} aksara. Alamat sebenar yang paling panjang di sini cuma {longest}.",
     "trailingJunk": "Ada “{ch}” tersesat yang ikut sekali bila pautan ini disalin. Tanpanya, anda sudah berada di {page}.",
     "extension": "Halaman di sini tidak berakhir dengan “.{ext}”. Halaman yang anda cari ialah {page}.",

@@ -85,8 +85,9 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'literalDeep') return crumbs();
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
-  // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was; so does a page named in Malay or Hindi.
-  if (['typo', 'typoWord', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash', 'msWord', 'hiWord'].includes(verdict.kind)) {
+  // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was, and so does a page named in Malay or
+  // Hindi, typed with accents, or carrying an invisible character.
+  if (['typo', 'typoWord', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash', 'msWord', 'hiWord', 'folded', 'invisible'].includes(verdict.kind)) {
     if (verdict.info.target) words.push(String(verdict.info.target).toLowerCase());
     if (verdict.best) words.push(...slugWords(verdict.best.slice(1)).map((w) => w.toLowerCase()));
   }

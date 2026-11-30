@@ -52,6 +52,8 @@
     "nonAscii": "Page names here use plain English letters, so “{seg}” doesn't match any of them.",
     "msWord": "“{seg}” is Malay, and page names here are in English. The page you're after is {page}.",
     "hiWord": "“{seg}” is Hindi, and page names here are in English. The page you're after is {page}.",
+    "folded": "Page names here use plain letters, without accents or full-width forms: “{seg}” in plain letters is “{plain}”. The page you're after is {page}.",
+    "invisible": "There's an invisible character in this address, the kind that comes along when a link is copied out of a chat. Without it, you'd be on {page}.",
     "tooLong": "That address is {n} characters long. The longest real one here is {longest}.",
     "trailingJunk": "A stray “{ch}” came along when this link was copied. Without it, you'd be on {page}.",
     "extension": "Pages here don't end in “.{ext}”. The page you're after is {page}.",

@@ -39,7 +39,8 @@ const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // Raised to 69 KB at 08:40 UTC for the keys (src/keys.js; 1.6 KB with its copy and styles): "?" lists every key the
 // page answers to, K, G, P and C press the page's own buttons, and a switch turns the letters off (WCAG 2.1.4). Two
 // other entries have one-key shortcuts and one a help overlay; this one has both, in three languages. Nothing of it
-// runs before the ways out.
+// runs before the ways out. Then 0.3 KB more for reading addresses with accents, full-width letters or invisible
+// characters in them (68.6 KB).
 const budget = { page: 69 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
