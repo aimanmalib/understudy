@@ -151,5 +151,145 @@
     "map",
     "directory",
     "index-of"
-  ]
+  ],
+  "_languages": {
+    "_note": "The pages in the site's other languages (Malay; Hindi in Devanagari and Latin letters). The words the Malay and Hindi menus use (i18n \"pages\") must be here: a unit test checks. English wins a shared word.",
+    "ms": {
+      "/": [
+        "utama",
+        "laman-utama",
+        "halaman-utama",
+        "muka-depan",
+        "laman",
+        "beranda"
+      ],
+      "/shows": [
+        "persembahan",
+        "pertunjukan",
+        "pementasan",
+        "acara",
+        "jadual",
+        "teater",
+        "wayang",
+        "lakonan",
+        "rancangan"
+      ],
+      "/tickets": [
+        "tiket",
+        "harga",
+        "beli",
+        "bayar",
+        "bayaran",
+        "tempahan",
+        "tempah",
+        "kerusi",
+        "kedai",
+        "troli"
+      ],
+      "/cast": [
+        "pelakon",
+        "pelakon-krew",
+        "krew",
+        "pasukan",
+        "tentang",
+        "tentang-kami",
+        "kerjaya",
+        "jawatan-kosong",
+        "hantu"
+      ],
+      "/notes": [
+        "nota",
+        "nota-pengarah",
+        "catatan",
+        "berita",
+        "bantuan",
+        "hubungi",
+        "hubungi-kami",
+        "soalan-lazim",
+        "panduan",
+        "privasi"
+      ],
+      "/search": [
+        "cari",
+        "carian",
+        "gelintar",
+        "peta-laman"
+      ]
+    },
+    "hi": {
+      "/": [
+        "होम",
+        "मुखपृष्ठ",
+        "मुख्य-पृष्ठ",
+        "घर",
+        "ghar",
+        "mukhya"
+      ],
+      "/shows": [
+        "शो",
+        "नाटक",
+        "कार्यक्रम",
+        "प्रदर्शन",
+        "मंच",
+        "रंगमंच",
+        "थिएटर",
+        "natak",
+        "karyakram"
+      ],
+      "/tickets": [
+        "टिकट",
+        "टिकटें",
+        "टिकिट",
+        "बुकिंग",
+        "कीमत",
+        "मूल्य",
+        "दाम",
+        "खरीदें",
+        "सीट",
+        "keemat",
+        "kimat",
+        "daam"
+      ],
+      "/cast": [
+        "कलाकार",
+        "कलाकार-और-टीम",
+        "अभिनेता",
+        "टीम",
+        "परिचय",
+        "हमारे-बारे-में",
+        "भूत",
+        "नौकरी",
+        "kalakar",
+        "abhineta"
+      ],
+      "/notes": [
+        "नोट्स",
+        "नोट",
+        "निर्देशक-के-नोट्स",
+        "टिप्पणी",
+        "टिप्पणियाँ",
+        "समाचार",
+        "ब्लॉग",
+        "मदद",
+        "सहायता",
+        "संपर्क",
+        "madad",
+        "sahayata",
+        "sampark",
+        "samachar"
+      ],
+      "/search": [
+        "खोज",
+        "खोजें",
+        "ढूंढें",
+        "ढूँढें",
+        "तलाश",
+        "khoj",
+        "khojen",
+        "dhundo",
+        "dhoondo",
+        "talaash"
+      ]
+    }
+  }
 }

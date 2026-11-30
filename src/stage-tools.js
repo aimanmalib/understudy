@@ -8,6 +8,7 @@ import { ticketSvg, saveTicket, seatFor } from './ticket.js';
 import { clip } from './text.js';
 import { houseToday } from './house.js';
 import { signalWord } from './morse.js';
+import { wireKeys } from './keys.js';
 
 const root = () => document.documentElement;
 const systemStill = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -102,4 +103,7 @@ export function wireTools({ i18n, memory, state, verdict, costume, best, signal,
     signal: () => (state.open ? (signal.again(), say(cues.signal)) : say(cues.notYet)),
     exit: () => (say(cues.exit), setTimeout(() => location.assign(best), 700)),
   });
+
+  // ---- The keys: "?" lists them, and K, G, P and C press the buttons above (src/keys.js).
+  wireKeys({ t, memory, state, $ });
 }

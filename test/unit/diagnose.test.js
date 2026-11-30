@@ -136,3 +136,32 @@ test('every "Also close" page comes with the word it is close to and a reason in
     }
   }
 });
+
+test("the site's own Malay and Hindi names for its pages lead to those pages, and say which language they are", () => {
+  // What the menus say in BM and हिंदी ("Cari", "टिकट", "Pelakon & krew"), typed as an address with dashes for spaces.
+  const slug = (name) => name.normalize('NFC').toLowerCase().replace(/[\s&]+/g, '-').replace(/-+/g, '-');
+  for (const lang of ['ms', 'hi']) {
+    const { pages } = readJson(`content/i18n/${lang}.json`);
+    for (const [path, name] of Object.entries(pages)) {
+      const v = diagnose(`/${encodeURIComponent(slug(name))}`, ctx);
+      assert.equal(v.best, path, `${lang} “${name}” → ${v.kind}/${v.best}`);
+      // A word both languages share ("blog") stays English: the strip doesn't call an English word Malay.
+      if (v.kind.endsWith('Word') && v.kind !== 'synonymWord' && v.kind !== 'typoWord') assert.equal(v.kind, `${lang}Word`, name);
+    }
+  }
+  assert.equal(diagnose('/cari', ctx).best, '/search', '“cari” is Malay for search, not one letter off “cart”');
+  assert.deepEqual(diagnose('/cari-tiket', ctx).also.map((o) => o.path), ['/tickets']);
+  assert.equal(diagnose('/blog', ctx).kind, 'synonym');
+  assert.equal(diagnose('/tickts', ctx).kind, 'typo');
+});
+
+test('invisible characters are taken out before the address is read or shown; joiners that spell Hindi and emoji stay', () => {
+  // Right-to-left override: without the cleaning, "stekcit" would be shown reading backwards.
+  assert.equal(diagnose('/%E2%80%AEstekcit', ctx).path, '/stekcit');
+  assert.deepEqual([diagnose('/tickets%E2%80%8B', ctx).kind, diagnose('/tickets%E2%80%8B', ctx).path], ['invisible', '/tickets']);
+  assert.equal(diagnose('/%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7', ctx).path, '/👨‍👩‍👧');
+  assert.equal(diagnose('/%E0%A4%95%E0%A5%8D%E2%80%8D%E0%A4%B7', ctx).path.length, 5);
+  // Accents and full-width letters are read again in plain letters, but only a sure match counts.
+  assert.deepEqual(diagnose('/t%C3%ADckets', ctx).info, { seg: 'tíckets', plain: 'tickets' });
+  assert.equal(diagnose('/caf%C3%A9', ctx).kind, 'nonAscii');
+});

@@ -88,8 +88,12 @@ async function main() {
     logLevel: 'warning',
   });
 
-  // 5. Pages.
+  // 5. Pages. The 404 opens with a note for whoever reads its source (content/backstage.txt), as an HTML comment
+  // after the doctype, so the page stays in standards mode.
   const layout = await read('pages/layout.html');
+  const backstageText = (await read('content/backstage.txt')).replaceAll('{{repo}}', site.repo);
+  if (/--|<!|^\s*-?>/.test(backstageText)) throw new Error('content/backstage.txt: an HTML comment cannot hold "--", "<!" or start with ">"');
+  const backstage = `<!--${backstageText}-->\n`;
   const partials = { top: await read('pages/partials/top.html'), footer: await read('pages/partials/footer.html'), hero: await read('pages/partials/hero.html') };
   const host = new URL(site.origin).host;
 
@@ -128,6 +132,7 @@ async function main() {
       .replace('{{css}}', css)
       .replace('{{js}}', js)
       .replace('{{bodyClass}}', p.path === null ? 'is-404' : 'is-page')
+      .replace('{{backstage}}\n', p.path === null ? backstage : '')
       .replace('{{page}}', p.path === null ? '404' : p.path)
       .replace('{{body}}', body);
     if (/\{\{[^}]+\}\}/.test(html)) throw new Error(`unrendered token in ${p.file}: ${html.match(/\{\{[^}]+\}\}/)[0]}`);

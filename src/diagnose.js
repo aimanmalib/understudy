@@ -28,6 +28,14 @@ export const STATUS_CODES = {
   418: "I'm a teapot", 429: 'Too Many Requests', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error',
   502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout',
 };
+// Characters nobody sees that ride along when a link is copied out of a chat or a document: controls, the soft hyphen,
+// zero-width spaces, direction marks and overrides (which can also make an address read backwards), the byte-order
+// mark. Not the zero-width joiners: Hindi spelling and emoji families need them.
+// eslint-disable-next-line no-control-regex -- control characters are what this takes out
+const INVISIBLE = /[\u0000-\u001f\u007f\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/g;
+// A page found again in plain letters ("tíckets", full-width "ｔｉｃｋｅｔｓ") counts only when the plain address is that
+// page, or one sure step from it.
+const SURE = new Set(['case', 'plural', 'synonym', 'trailingJunk', 'extension', 'typo']);
 const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedc', 'poiuytrewq', 'lkjhgfdsa', 'mnbvcxz'];
 const MAX_SANE_LENGTH = 80;
 
@@ -46,10 +54,23 @@ export function prepare(data) {
       if (w.length >= 4) candidates.push({ word: w, path, rank: rank + 0.5 });
     }
   }
+  // The same pages in the site's other languages ("cari" is Malay for search, "टिकट" Hindi for tickets). English wins
+  // a word both languages share. Keys are lowercase and NFC, like the address they are compared with.
+  const spoken = new Map();
+  for (const [lang, table] of Object.entries(data.synonyms._languages || {})) {
+    if (lang.startsWith('_')) continue;
+    for (const [path, words] of Object.entries(table)) {
+      for (const w of words) {
+        const key = w.normalize('NFC').toLowerCase();
+        if (!spoken.has(key) && !synonymOf.has(key) && !routeBySlug.has(key)) spoken.set(key, { path, lang });
+      }
+    }
+  }
   return {
     routes,
     routeBySlug,
     synonymOf,
+    spoken,
     candidates,
     bots: data.bots,
     absent: new Set(data.absent),
@@ -117,6 +138,20 @@ function otherPages(words, ctx, best) {
   return out;
 }
 
+/** "/cari", "/टिकट", "/tiket-murah": a page named in Malay or Hindi. Other pages the same part names are offered too. */
+function inAnotherLanguage(segment, ctx) {
+  const seg = segment.normalize('NFC').toLowerCase();
+  const words = slugWords(seg).map((w) => w.toLowerCase());
+  const hit = ctx.spoken.get(seg) || words.map((w) => ctx.spoken.get(w)).find(Boolean);
+  if (!hit) return null;
+  const also = [];
+  for (const w of words) {
+    const other = ctx.spoken.get(w) || (ctx.synonymOf.has(w) ? { path: ctx.synonymOf.get(w) } : null);
+    if (other && other.path !== hit.path && other.path !== '/' && also.length < 2 && !also.some((o) => o.path === other.path)) also.push({ path: other.path, word: w, reason: 'alias' });
+  }
+  return { ...hit, also };
+}
+
 function containsBlocked(segments, blocked) {
   return segments.some((seg) => slugWords(seg).some((w) => blocked.has(fold(w))));
 }
@@ -133,6 +168,14 @@ export function diagnose(rawPath, ctx) {
     path = decodeURIComponent(raw);
   } catch {
     return verdict('encoding', {}, null, raw, [], false, ctx);
+  }
+  // Invisible characters are taken out before anything else reads or shows the address; if what is left is a real
+  // page, they were the whole problem.
+  const seen = path.replace(INVISIBLE, '');
+  if (seen !== path) {
+    path = seen || '/';
+    const real = ctx.routeBySlug.get(path.replace(/^\/|\/$/g, ''));
+    if (real) return verdict('invisible', {}, real.path, path, path.split('/').filter(Boolean), false, ctx);
   }
   const lowerFull = path.toLowerCase();
   const rawSegments = path.split('/').filter(Boolean);
@@ -154,6 +197,19 @@ export function diagnose(rawPath, ctx) {
 
   const probe = botProbe(lowerFull, segments, ctx.bots);
   if (probe) return done('bot', { seg: rawSegments.join('/'), thing: probe.thing });
+
+  // An address in one of the site's other languages: the whole first part, or else its first word that is one.
+  const said = inAnotherLanguage(rawSegments[0] || '', ctx);
+  if (said) return done(`${said.lang}Word`, { seg: rawSegments[0] }, said.path, said.also);
+
+  // Accents and full-width letters (an input method left on): read again in plain letters.
+  const plain = path.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  if (plain !== path && !/[^\x20-\x7e]/.test(plain)) {
+    const real = ctx.routeBySlug.get(plain.replace(/^\/|\/$/g, '').toLowerCase());
+    const again = real ? null : diagnose(encodeURI(plain), ctx);
+    const target = real ? real.path : (SURE.has(again.kind) && again.info.edit !== 'near' ? again.best : null);
+    if (target) return done('folded', { seg: rawSegments.join('/'), plain: plain.replace(/^\//, '') }, target);
+  }
 
   if (/[^\x20-\x7e]/.test(path)) {
     const emoji = /\p{Extended_Pictographic}/u.test(path);
