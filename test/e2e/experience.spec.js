@@ -63,6 +63,9 @@ test('a typo that could be two pages: the strip offers both, and search reads ty
   await page.getByRole('button', { name: 'EN' }).click();
   const result = await new AxeBuilder({ page }).include('#strip').analyze();
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await page.goto('/cheap-tikets');
+  await expect(page.locator('#why')).toContainText('“tikets” looks like “tickets”');
+  await expect(page.getByRole('link', { name: 'Go to Tickets' })).toBeInViewport();
   await page.goto('/search?q=tickts');
   await expect(page.locator('#results-title')).toHaveText('No page is called “tickts”. The closest:');
   await expect(page.locator('#results li:visible')).toHaveCount(1);

@@ -60,6 +60,7 @@
     "plural": "Close: the page is {page}, not “{seg}”.",
     "synonym": "This site doesn't use the name “{seg}”. What you're after is probably {page}.",
     "synonymWord": "No page is called “{seg}”, but “{word}” lives at {page} on this site.",
+    "typoWord": "No page is called “{seg}”, but “{word}” looks like “{target}” with a typo in it. The page you're after is probably {page}.",
     "absent": "This site has no “{seg}”. It's a small site: six pages, no accounts, no back office.",
     "typo": {
       "missing": "One letter went missing: “{seg}” is one “{char}” short of “{target}”.",

@@ -60,6 +60,7 @@
     "plural": "Hampir: halamannya {page}, bukan “{seg}”.",
     "synonym": "Laman ini tidak menggunakan nama “{seg}”. Yang anda cari mungkin {page}.",
     "synonymWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” ada di {page} di laman ini.",
+    "typoWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” nampak seperti “{target}” yang tersalah taip. Halaman yang anda cari mungkin {page}.",
     "absent": "Laman ini tiada “{seg}”. Ia laman kecil: enam halaman, tiada akaun, tiada pejabat belakang.",
     "typo": {
       "missing": "Satu huruf hilang: “{seg}” kurang satu “{char}” untuk jadi “{target}”.",

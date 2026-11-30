@@ -2,7 +2,7 @@
 // Pure function: data comes in (content/*.json), a verdict comes out. The rules run in a fixed order; the first that fits wins.
 
 import { TRAILING_JUNK, slugWords, fold } from './text.js';
-import { nearest, describeEdit, alsoClose } from './match.js';
+import { nearest, within, describeEdit, alsoClose } from './match.js';
 
 const SELF_404 = new Set(['404', '404.html', '404.htm', '404.php', '404.aspx', 'error-404', 'error404', '404-page', 'page-404', 'not-found.html']);
 const LITERAL = new Set([
@@ -79,6 +79,20 @@ function botProbe(lowerPath, segments, bots) {
     if (m.includes('/') ? lowerPath.includes(m) : segments.some((s) => s === m || s.startsWith(`${m}.`) || s.startsWith(`${m}-`) || (m.startsWith('.') && s.endsWith(m)))) {
       return probe;
     }
+  }
+  return null;
+}
+
+/**
+ * A word of a longer address that is one letter off a page's name ("cheap-tikets", "our-pricng"). Four-letter words
+ * count only when two letters swapped ("old-blgo"): "lost" is one letter from cast, cost and post.
+ */
+function nearWord(words, candidates) {
+  for (const w of words) {
+    if (w.length < 4 || !/^[a-z]+$/.test(w)) continue;
+    const near = within(w, candidates)[0];
+    if (!near || near.dist !== 1 || (w.length === 4 && describeEdit(w, near.word).kind !== 'transpose')) continue;
+    return { word: w, target: near.word, path: near.path };
   }
   return null;
 }
@@ -199,6 +213,9 @@ export function diagnose(rawPath, ctx) {
     const also = [...new Set(words.map((w) => ctx.synonymOf.get(w)))].filter((p) => p && p !== best && p !== '/').slice(0, 2);
     return done('synonymWord', { seg: typedHead, word: synWord }, best, also);
   }
+
+  const typoWord = words.length > 1 ? nearWord(words, ctx.candidates) : null;
+  if (typoWord) return done('typoWord', { seg: typedHead, word: typoWord.word, target: typoWord.target }, typoWord.path);
 
   if (isConsonantSoup(seg)) return done('mash', { seg: typedHead });
   if (parts.length > 1) return done('deepUnknown', { seg: typedHead, depth: parts.length });

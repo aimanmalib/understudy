@@ -47,7 +47,7 @@ their language), lines spoken in your browser's own voice when sound is on, and 
 checks the status code.
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
-every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 39 unit tests,
+every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 40 unit tests,
 27 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 49 KB
 for the 404.
 

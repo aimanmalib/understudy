@@ -59,7 +59,7 @@ way home. The original place invented inside it:
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
 | Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
-| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 27 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
+| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors | `npm run check`; every browser test fails on a console error |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk, the call board, the secrets, the voice, the on-air tab | "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…" |
 | Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion, AA contrast, 44 px targets; Lighthouse 100 on the home page, 96–100 on the 404 (mobile); the ways out on screen in 1.8 s on Slow 3G | "keyboard only…", "reduced motion…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
@@ -101,7 +101,7 @@ developers type to test a 404: status codes (`/418` is a teapot), `/null`, keybo
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
 screen. When a typo is just as close to two pages ("shoe" is one letter from "show" and from "shop"), the strip
 goes to the first and adds "Also close: Tickets", and the Search way out reads typos too: `/search?q=tickts` lists
-Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 27 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters; stray brackets and quotes
+Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 28 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters, also in one word of a longer address (`/cheap-tikets`); stray brackets and quotes
 copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
 robots probing for WordPress or `.env`; status codes; numbers; keyboard mashes. If you arrived by a link from another
@@ -109,7 +109,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 39 unit tests (100 labelled addresses, all classified correctly) and 27 browser tests run in
+`docs/decisions/`. 40 unit tests (100 labelled addresses, all classified correctly) and 27 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -216,7 +216,7 @@ GET /tickts
   ▼
 404.html  the strip (what went wrong, the ways out) works on its own
   │
-  ├─ src/diagnose.js       27 kinds of mistake, checked in order; data in content/*.json
+  ├─ src/diagnose.js       28 kinds of mistake, checked in order; data in content/*.json
   │                        "tickts" → typo, missing "e" → best page /tickets
   ├─ src/match.js          Damerau–Levenshtein distance + synonyms → the closest real page, and any just as close
   ├─ src/costume/index.js  words in the address → costume; an FNV-1a seed keeps it the same every visit

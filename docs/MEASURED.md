@@ -24,7 +24,7 @@ BASE_URL=https://understudy.sasateguh.com npx playwright test test/e2e/status.sp
 npm test
 ```
 
-39 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
+40 tests. 100 of 100 labelled addresses get the expected kind of mistake and the expected best page (the test fails
 below 90%).
 
 ## Browser checks

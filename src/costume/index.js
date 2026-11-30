@@ -84,7 +84,7 @@ export function pickCostume(verdict, { offline = false } = {}) {
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
   // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was.
-  if (['typo', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash'].includes(verdict.kind)) {
+  if (['typo', 'typoWord', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash'].includes(verdict.kind)) {
     if (verdict.info.target) words.push(String(verdict.info.target).toLowerCase());
     if (verdict.best) words.push(...slugWords(verdict.best.slice(1)).map((w) => w.toLowerCase()));
   }

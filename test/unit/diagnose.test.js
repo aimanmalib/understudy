@@ -92,3 +92,12 @@ test('search finds the page behind a typo when nothing matches exactly', () => {
   assert.deepEqual(close('the lost libretto'), []); // short words are not read as typos: "lost" is near three pages
   assert.deepEqual(close('asdfgh'), []);
 });
+
+test('a typo in one word of a longer address still finds the page', () => {
+  const read = (p) => { const v = diagnose(p, ctx); return [v.kind, v.best, v.info.target]; };
+  assert.deepEqual(read('/cheap-tikets'), ['typoWord', '/tickets', 'tickets']);
+  assert.deepEqual(read('/our-pricng'), ['typoWord', '/tickets', 'pricing']);
+  assert.deepEqual(read('/old-blgo'), ['typoWord', '/notes', 'blog']); // four letters: only a swap counts
+  assert.deepEqual(read('/the-lost-libretto'), ['unknown', null, undefined]); // "lost" is not a typo of cast, cost or post
+  for (const w of readJson('content/site.json').getLostWords) assert.notEqual(diagnose(`/${w}`, ctx).kind, 'typoWord', w);
+});
