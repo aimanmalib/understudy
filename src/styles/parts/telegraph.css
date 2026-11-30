@@ -1,1 +1,55 @@
-/* telegraph: styles for this play (src/telegraph.js). */
+/* Two plays in the prompt book, on the same paper: the telegraph key (src/telegraph.js) and Line! (src/prompter.js). */
+.tp { padding: 8px 12px 12px; border: 1.5px dashed #b9a98a; border-radius: 8px; }
+.tp-h { margin: 0; font: 400 1.25rem/28px var(--display); }
+.tp-p { margin: 0 0 8px; font: italic .92rem/28px var(--serif); color: var(--ink-soft); }
+.tp-label { display: block; margin: 6px 0 2px; font: 700 .9rem/28px var(--sans); }
+.tp-row { display: flex; gap: 8px; }
+.tp-input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--marker);
+  font: 700 1.05rem var(--marker-font); color: var(--marker); background: #fffdf6;
+}
+.tp-said { margin: 8px 0 0; font: .95rem/28px var(--sans); }
+.tp-said:empty { display: none; }
+.tp-said .line__exit { margin-bottom: 0; }
+
+/* The key: a brass lever on a wooden base, a knob that goes down while you hold it, and the sounder's lamp. */
+.tg-key {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
+  width: 100%; max-width: 280px; min-height: 108px; margin: 2px 0 10px; padding: 12px; border: 2px solid #120c09;
+  border-radius: 12px; background: linear-gradient(#3d2d21, #21170f); color: var(--paper); cursor: pointer;
+  font: 800 .78rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.tg-key::before {
+  content: ""; position: absolute; left: 12%; right: 12%; top: 36px; height: 9px; border-radius: 5px;
+  background: linear-gradient(#f3d690, #9c7432); box-shadow: 0 2px 0 #4a3415;
+}
+.tg-knob {
+  position: relative; width: 52px; height: 34px; border-radius: 50% / 42%; margin-bottom: 6px;
+  background: radial-gradient(circle at 40% 30%, #707070, #141414 68%); box-shadow: 0 7px 0 #070504; transition: transform .05s, box-shadow .05s;
+}
+.tg-key.is-down .tg-knob { transform: translateY(6px); box-shadow: 0 1px 0 #070504; }
+.tg-key::after { content: ""; position: absolute; top: 10px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: #5a2a2f; }
+.tg-key.is-down::after { background: var(--recording); box-shadow: 0 0 10px 2px rgba(255, 92, 97, .7); }
+
+/* Your own strip of tape: dots and dashes in recording ink, each letter pencilled under its marks. */
+.tg-tape {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 60px; margin: 0 0 6px; padding: 9px 12px 6px;
+  background: #fffaf0; border-radius: 2px; box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .6); transform: rotate(-.6deg);
+}
+.tg-ch { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tg-code { display: flex; gap: 3px; align-items: center; height: 10px; }
+.tg-code i { width: 8px; height: 8px; border-radius: 50%; background: var(--cue); }
+.tg-code i.dash { width: 20px; border-radius: 3px; }
+.tg-letter { min-height: 1.3em; font: 400 1.3rem/1.2 var(--marker-font); color: var(--marker); }
+.tg-crib summary { padding: 10px 0; line-height: 24px; font: 700 .9rem/24px var(--sans); color: #7d1424; cursor: pointer; }
+.tg-crib ul { margin: 0 0 6px; padding: 0; list-style: none; font: 700 .95rem/28px var(--mono); letter-spacing: .08em; }
+.tg-crib b { display: inline-block; min-width: 8ch; letter-spacing: 0; color: var(--marker); }
+.tg-type .tp-input { text-transform: uppercase; letter-spacing: .08em; }
+
+/* Line!: the line with its blank, filled in green once it is said. */
+.pc-line { margin: 0 0 4px; font: 1.05rem/28px var(--mono); overflow-wrap: anywhere; }
+.pc-form .tp-input { font: 700 1.05rem var(--mono); }
+.pc-blank { font-weight: 800; letter-spacing: .06em; color: var(--marker); }
+.pc-blank.is-said { color: #1e5c39; }
+.pc-form .btn--quiet { margin-top: 8px; }
