@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diagnose, prepare } from '../../src/diagnose.js';
-import { editDistance, describeEdit } from '../../src/match.js';
+import { editDistance, describeEdit, alsoClose } from '../../src/match.js';
+import { closePages } from '../../src/pages.js';
 import { contentData, readJson } from './load.js';
 
 const ctx = prepare(contentData());
@@ -65,4 +66,29 @@ test('describeEdit names the single change', () => {
 test('malformed and hostile input never throws', () => {
   const nasty = ['/%', '/%zz', '/%E0%A4%A', `/${'a/'.repeat(500)}`, '/\u0000', '/"><img src=x onerror=alert(1)>', '/javascript:alert(1)', '', null, undefined];
   for (const p of nasty) assert.doesNotThrow(() => diagnose(p, ctx), String(p));
+});
+
+test('a typo that could be more than one page offers the others that are just as close', () => {
+  const also = (p) => { const v = diagnose(p, ctx); return [v.best, v.also]; };
+  assert.deepEqual(also('/shoe'), ['/shows', ['/tickets']]); // one letter from "show" and from "shop"
+  assert.deepEqual(also('/teams'), ['/cast', ['/notes']]); // "team" and "terms"
+  assert.deepEqual(also('/team-blog'), ['/cast', ['/notes']]); // two words, two pages
+  assert.deepEqual(also('/tickts'), ['/tickets', []]);
+  assert.deepEqual(also('/seach'), ['/search', []]); // "seats" is two letters off: not as close as "search"
+  assert.deepEqual(also('/cost'), ['/tickets', []]); // a word for the price, not a typo of "cast"
+  for (const c of cases) {
+    const v = diagnose(c.path, ctx);
+    assert.ok(v.also.length <= 2 && !v.also.includes(v.best) && !v.also.includes('/'), c.path);
+  }
+  assert.deepEqual(alsoClose('zzzz', ctx.candidates, null), []);
+});
+
+test('search finds the page behind a typo when nothing matches exactly', () => {
+  const data = contentData();
+  const close = (q) => closePages(q, data.routes, data.synonyms, ctx.candidates);
+  assert.deepEqual(close('tickts'), ['/tickets']); // the strip's Search link from /tickts
+  assert.deepEqual(close('notes old post'), ['/notes']); // from /notes/2019/old-post
+  assert.deepEqual(close('teams'), ['/cast', '/notes']);
+  assert.deepEqual(close('the lost libretto'), []); // short words are not read as typos: "lost" is near three pages
+  assert.deepEqual(close('asdfgh'), []);
 });

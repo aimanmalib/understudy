@@ -31,6 +31,7 @@
     "generic": "Alamat yang anda taip tidak sepadan dengan mana-mana halaman di laman ini.",
     "exits": "Jalan keluar",
     "goTo": "Pergi ke {page}",
+    "also": "Mungkin juga:",
     "home": "Utama",
     "back": "Kembali",
     "search": "Cari",
@@ -361,6 +362,7 @@
     "all": "Setiap halaman dalam teater",
     "results": "Halaman yang sepadan dengan “{q}”",
     "none": "Tiada yang sepadan dengan “{q}”. Setiap halaman dalam teater disenaraikan di bawah.",
+    "close": "Tiada halaman bernama “{q}”. Yang paling hampir:",
     "descriptions": {
       "/": "Papan tayangan: apa ini dan cara sesat dengan sengaja.",
       "/shows": "Program: setiap watak yang dilakonkan pelakon ganti.",

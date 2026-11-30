@@ -60,22 +60,43 @@ export function describeEdit(typed, target) {
   return { kind: 'near' };
 }
 
-/**
- * Closest candidate within the allowed distance, or null.
- * `candidates` = [{ word, path, rank }]; ties go to the lower rank (route order), then the shorter word.
- */
-export function nearest(word, candidates) {
+/** Every candidate within the allowed distance, best first: [{ word, path, rank, dist, score }]. */
+export function within(word, candidates) {
   const w = String(word).toLowerCase();
-  let best = null;
+  const out = [];
   for (const c of candidates) {
     const dist = editDistance(w, c.word);
     const limit = Math.min(allowedDistance(c.word), allowedDistance(w));
     if (dist === 0 || dist > limit) continue;
     const prefixBonus = c.word.startsWith(w.slice(0, 2)) ? 0 : 0.5;
-    const score = dist + prefixBonus;
-    if (!best || score < best.score || (score === best.score && (c.rank < best.rank || (c.rank === best.rank && c.word.length < best.word.length)))) {
-      best = { ...c, dist, score };
-    }
+    out.push({ ...c, dist, score: dist + prefixBonus });
   }
-  return best;
+  // Ties go to the lower rank (route order), then the shorter word.
+  return out.sort((a, b) => a.score - b.score || a.rank - b.rank || a.word.length - b.word.length);
+}
+
+/**
+ * Closest candidate within the allowed distance, or null.
+ * `candidates` = [{ word, path, rank }]; ties go to the lower rank (route order), then the shorter word.
+ */
+export function nearest(word, candidates) {
+  return within(word, candidates)[0] ?? null;
+}
+
+/**
+ * Other real pages just as close as the best one (the same number of edits away), for "Also close: …" when a
+ * typo could be more than one page: "shoe" is one letter from "show" and from "shop". At most `max`, never the
+ * best page or the home page (always a way out anyway), and never a page further off than the best match.
+ */
+export function alsoClose(word, candidates, best, max = 2) {
+  const found = within(word, candidates);
+  if (!found.length) return [];
+  const { dist } = found[0];
+  const paths = [];
+  for (const c of found) {
+    if (c.dist > dist || c.path === best || c.path === '/' || paths.includes(c.path)) continue;
+    paths.push(c.path);
+    if (paths.length === max) break;
+  }
+  return paths;
 }

@@ -31,6 +31,7 @@
     "generic": "The address you typed doesn't match any page on this site.",
     "exits": "Ways out",
     "goTo": "Go to {page}",
+    "also": "Also close:",
     "home": "Home",
     "back": "Back",
     "search": "Search",
@@ -64,7 +65,7 @@
       "missing": "One letter went missing: “{seg}” is one “{char}” short of “{target}”.",
       "extra": "One letter too many: “{seg}” has an extra “{char}”. You probably meant “{target}”.",
       "transpose": "Two letters swapped places: “{seg}” should be “{target}”.",
-      "wrong": "One letter is off: “{seg}” has a “{char}” where “{target}” has a “{want}”.",
+      "wrong": "One letter is off: “{seg}” has “{char}” where “{target}” has “{want}”.",
       "near": "“{seg}” is a few letters away from “{target}”. That's probably the page you meant."
     },
     "aliasNote": "Here, “{target}” lives at {page}.",
@@ -361,6 +362,7 @@
     "all": "Every page in the theatre",
     "results": "Pages matching “{q}”",
     "none": "Nothing matches “{q}”. Every page in the theatre is listed below.",
+    "close": "No page is called “{q}”. The closest:",
     "descriptions": {
       "/": "The playbill: what this is and how to get lost on purpose.",
       "/shows": "The programme: every role the understudy plays.",

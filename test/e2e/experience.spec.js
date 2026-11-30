@@ -5,15 +5,18 @@ import AxeBuilder from '@axe-core/playwright';
 
 function watch(page) {
   const problems = [];
+  const documents = new Set();
   const origin = new URL(process.env.BASE_URL || `http://localhost:${process.env.PORT || 4041}`).origin;
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
-    // Chromium logs the 404 status of the page itself; that is the point of the page, not a broken asset.
-    if (/status of 404/.test(m.text()) && m.location().url === page.url()) return;
+    // Browsers log the 404 status of the page itself; that is the point of the page, not a broken asset.
+    // (WebKit may log it once the test has already moved on to the next address.)
+    if (/status of 404/.test(m.text()) && (m.location().url === page.url() || documents.has(m.location().url))) return;
     problems.push(`console: ${m.text()} @ ${m.location().url}`);
   });
   page.on('request', (r) => {
+    if (r.isNavigationRequest()) documents.add(r.url());
     if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) problems.push(`third-party request: ${r.url()}`);
   });
   page.on('response', (r) => {
@@ -41,6 +44,29 @@ test('first screen: what went wrong, and the way out', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Search/ }).first()).toBeInViewport();
   await best.click();
   await expect(page).toHaveURL(/\/tickets$/);
+  expect(problems).toEqual([]);
+});
+
+test('a typo that could be two pages: the strip offers both, and search reads typos too', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await expect(page.locator('#why')).toContainText('tickets');
+  await expect(page.locator('#also')).toBeHidden();
+  await page.goto('/shoe');
+  await expect(page.getByRole('link', { name: 'Go to Shows' })).toBeInViewport();
+  const also = page.locator('#also');
+  await expect(also).toContainText('Also close:');
+  await expect(also.getByRole('link', { name: 'Tickets' })).toHaveAttribute('href', '/tickets');
+  await expect(also).toBeInViewport();
+  await page.getByRole('button', { name: 'BM' }).click();
+  await expect(also).toContainText('Mungkin juga:');
+  await page.getByRole('button', { name: 'EN' }).click();
+  const result = await new AxeBuilder({ page }).include('#strip').analyze();
+  expect(result.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await page.goto('/search?q=tickts');
+  await expect(page.locator('#results-title')).toHaveText('No page is called “tickts”. The closest:');
+  await expect(page.locator('#results li:visible')).toHaveCount(1);
+  await expect(page.locator('#results li:visible a').first()).toHaveAttribute('href', '/tickets');
   expect(problems).toEqual([]);
 });
 

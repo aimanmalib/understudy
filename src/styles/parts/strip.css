@@ -21,6 +21,10 @@
 .strip__path { color: var(--bone); background: #2a211c; padding: 1px 6px; border-radius: 5px; }
 /* Two lines reserved: the script fills in the diagnosis after the first paint, and the stage must not jump. */
 .strip__why { margin: 0; max-width: 68ch; min-height: 3.1em; font: 1.06rem/1.55 var(--serif); overflow-wrap: anywhere; }
+/* When a typo could be more than one page: the others, quieter than the way out. Its own line where there is
+   room; on a phone it follows the explanation, so the knock stays on the first screen. */
+.strip__also { display: block; margin-top: 2px; color: var(--bone-dim); font: .95rem/1.55 var(--sans); }
+.strip__also a { display: inline-block; padding: 1px 1px 2px; font-weight: 600; }
 .exits { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
 .exit {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; min-width: 44px; padding: 9px 15px;

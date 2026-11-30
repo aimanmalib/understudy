@@ -26,6 +26,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
 
   const pageName = (p) => t(`pages.${p}`);
   const pageRef = (p) => t('pageRef', { name: pageName(p), path: p });
+  const link = (p) => Object.assign(document.createElement('a'), { href: p, textContent: pageName(p) });
 
   function whyText() {
     if (offline) return t('why.offline');
@@ -55,6 +56,13 @@ export function startStage({ i18n, memory, sound, data, site }) {
     } catch { from = ''; }
     $('asked-from').textContent = from ? ` ${from}` : '';
     $('why').textContent = whyText();
+    // A typo that could be more than one page: the others that are just as close, after the explanation.
+    const others = verdict.blocked ? [] : verdict.also;
+    if (others.length) {
+      const also = Object.assign(document.createElement('span'), { id: 'also', className: 'strip__also' });
+      also.append(t('strip.also'), ...others.flatMap((p, i) => [i ? ' · ' : ' ', link(p)]));
+      $('why').append(' ', also);
+    }
     const exitBest = $('exit-best');
     if (verdict.best && verdict.best !== '/') {
       exitBest.hidden = false;

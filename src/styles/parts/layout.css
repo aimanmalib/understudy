@@ -49,6 +49,7 @@
   .strip__code { font-size: 2.1rem; }
   .strip__title { grid-column: 2; font-size: 1.3rem; margin: 0; }
   .strip__asked, .strip__why { grid-column: 1 / -1; }
+  .strip__also { display: inline; }
   .strip__asked { margin: 4px 0 0; }
   .strip__why { font-size: .95rem; }
   .exits { gap: 6px; flex-wrap: nowrap; }

@@ -3,6 +3,8 @@
 import { seeded } from './hash.js';
 import { ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
 import { noteItems, fetchNotes } from './callboard.js';
+import { prepare } from './diagnose.js';
+import { within } from './match.js';
 
 /** Turn whatever someone typed into an address on this site. */
 export function addressFrom(input) {
@@ -10,9 +12,11 @@ export function addressFrom(input) {
   return `/${cleaned.split('/').map((part) => encodeURIComponent(part)).join('/')}`;
 }
 
+const queryWords = (query) => String(query).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
 /** Pages whose name, description or synonyms contain every word of the query. */
 export function searchPages(query, routes, describe, synonyms) {
-  const words = String(query).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const words = queryWords(query);
   if (!words.length) return routes.map((r) => r.path);
   return routes
     .filter((r) => {
@@ -20,6 +24,28 @@ export function searchPages(query, routes, describe, synonyms) {
       return words.every((w) => hay.includes(w));
     })
     .map((r) => r.path);
+}
+
+/**
+ * When no page matches every word: the pages one of the words names (a page's name or another name for it),
+ * or would name without a typo ("tickts" finds Tickets), in route order. The strip's Search link lands here.
+ * Only words of five letters or more are read as typos: "lost" is one letter from cast, cost and post.
+ */
+export function closePages(query, routes, synonyms, candidates) {
+  const words = queryWords(query);
+  const hits = new Set();
+  const named = new Set();
+  for (const r of routes) {
+    const names = [r.path.slice(1), ...(synonyms[r.path] || [])];
+    names.forEach((n) => named.add(n));
+    if (words.some((w) => names.includes(w))) hits.add(r.path);
+  }
+  for (const w of words) {
+    if (w.length < 5 || named.has(w)) continue;
+    const near = within(w, candidates);
+    for (const c of near) if (c.dist === near[0].dist) hits.add(c.path);
+  }
+  return routes.map((r) => r.path).filter((p) => hits.has(p));
 }
 
 function markProgramme(i18n, memory) {
@@ -128,12 +154,14 @@ export function startPage({ i18n, site, data, memory }) {
     const render = () => {
       const describe = (p) => `${i18n.t(`pages.${p}`)} ${i18n.t(`searchPage.descriptions.${p}`)}`;
       const found = searchPages(q, data.routes, describe, data.synonyms);
+      const close = q && !found.length ? closePages(q, data.routes, data.synonyms, prepare(data).candidates) : [];
       const title = document.getElementById('results-title');
       title.removeAttribute('data-i18n');
       if (!q) title.textContent = i18n.t('searchPage.all');
       else if (found.length) title.textContent = i18n.t('searchPage.results', { q });
+      else if (close.length) title.textContent = i18n.t('searchPage.close', { q });
       else title.textContent = i18n.t('searchPage.none', { q });
-      const show = new Set(found.length ? found : data.routes.map((r) => r.path));
+      const show = new Set(found.length ? found : close.length ? close : data.routes.map((r) => r.path));
       for (const li of results.children) li.hidden = !show.has(li.dataset.path);
     };
     render();

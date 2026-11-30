@@ -2,7 +2,7 @@
 // Pure function: data comes in (content/*.json), a verdict comes out. The rules run in a fixed order; the first that fits wins.
 
 import { TRAILING_JUNK, slugWords, fold } from './text.js';
-import { nearest, describeEdit } from './match.js';
+import { nearest, describeEdit, alsoClose } from './match.js';
 
 const SELF_404 = new Set(['404', '404.html', '404.htm', '404.php', '404.aspx', 'error-404', 'error404', '404-page', 'page-404', 'not-found.html']);
 const LITERAL = new Set([
@@ -90,7 +90,7 @@ function containsBlocked(segments, blocked) {
 /**
  * @param {string} rawPath location.pathname as the browser sent it (still percent-encoded)
  * @param {ReturnType<typeof prepare>} ctx
- * @returns {{kind: string, info: object, best: string|null, exits: string[], path: string, segments: string[], blocked: boolean}}
+ * @returns {{kind: string, info: object, best: string|null, also: string[], exits: string[], path: string, segments: string[], blocked: boolean}}
  */
 export function diagnose(rawPath, ctx) {
   const raw = String(rawPath || '/');
@@ -105,7 +105,7 @@ export function diagnose(rawPath, ctx) {
   const segments = rawSegments.map((s) => s.toLowerCase());
   const blocked = containsBlocked(segments, ctx.blocked);
   const first = segments[0] || '';
-  const done = (kind, info = {}, best = null) => verdict(kind, info, best, path, rawSegments, blocked, ctx);
+  const done = (kind, info = {}, best = null, also = []) => verdict(kind, info, best, path, rawSegments, blocked, ctx, also);
 
   if (segments.length === 1 && SELF_404.has(first)) return done('self404');
   if (segments.length === 1 && LITERAL.has(first)) return done('literal', { seg: rawSegments[0] });
@@ -185,22 +185,28 @@ export function diagnose(rawPath, ctx) {
   const near = nearest(seg, ctx.candidates);
   if (near) {
     const edit = describeEdit(seg, near.word);
-    return done('typo', { seg: typedHead, target: near.word, edit: edit.kind, char: edit.char ?? '', want: edit.want ?? '', chars: edit.chars ?? '' }, near.path);
+    const info = { seg: typedHead, target: near.word, edit: edit.kind, char: edit.char ?? '', want: edit.want ?? '', chars: edit.chars ?? '' };
+    return done('typo', info, near.path, alsoClose(seg, ctx.candidates, near.path));
   }
 
   const words = slugWords(seg).map((w) => w.toLowerCase());
   const absentWord = words.find((w) => ctx.absent.has(w));
   if (absentWord) return done('absent', { seg: absentWord }, '/');
   const synWord = words.find((w) => ctx.synonymOf.has(w));
-  if (synWord) return done('synonymWord', { seg: typedHead, word: synWord }, ctx.synonymOf.get(synWord));
+  if (synWord) {
+    // "/team-blog": the first word decides, the others are offered too.
+    const best = ctx.synonymOf.get(synWord);
+    const also = [...new Set(words.map((w) => ctx.synonymOf.get(w)))].filter((p) => p && p !== best && p !== '/').slice(0, 2);
+    return done('synonymWord', { seg: typedHead, word: synWord }, best, also);
+  }
 
   if (isConsonantSoup(seg)) return done('mash', { seg: typedHead });
   if (parts.length > 1) return done('deepUnknown', { seg: typedHead, depth: parts.length });
   return done('unknown', { seg: typedHead || path });
 }
 
-function verdict(kind, info, best, path, segments, blocked, ctx) {
+function verdict(kind, info, best, path, segments, blocked, ctx, also = []) {
   const exits = [];
   for (const p of [best, '/', '/search']) if (p && !exits.includes(p)) exits.push(p);
-  return { kind, info, best, exits, path, segments, blocked, longestRoute: ctx.longestRoute };
+  return { kind, info, best, also, exits, path, segments, blocked, longestRoute: ctx.longestRoute };
 }
