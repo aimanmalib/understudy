@@ -5,6 +5,8 @@ import { ORDINARY_ROLES, SECRET_ROLE_TYPES } from './costume/index.js';
 import { noteItems, fetchNotes } from './callboard.js';
 import { prepare } from './diagnose.js';
 import { within } from './match.js';
+import { velvet, captionFor } from './curtain-exit.js';
+import { prefersReducedMotion } from './stage-kit.js';
 
 /** Turn whatever someone typed into an address on this site. */
 export function addressFrom(input) {
@@ -156,12 +158,26 @@ function homeNotes(i18n) {
   });
 }
 
+// Through the stage door, the page opens behind the curtain that fell on the 404, and the curtain rises (not under
+// reduced motion: the page is simply there). A browser with cross-document view transitions carries the fallen
+// curtain over and raises it itself (curtain.css). Elsewhere it is drawn here, but never over a page already painted:
+// red velvet popping up over the page would be a flash, not a curtain. Once it is up it leaves the page altogether.
+function curtainUp(i18n) {
+  if (prefersReducedMotion() || 'onpagereveal' in window || performance.getEntriesByType?.('paint').length) return;
+  const curtain = velvet(captionFor(i18n.t, location.pathname), 'is-rising');
+  document.body.append(curtain);
+  const gone = () => curtain.remove();
+  curtain.addEventListener('animationend', gone, { once: true });
+  setTimeout(gone, 1600);
+}
+
 // Left the 404 by one of its links? Then you came through the stage door, and the page says so (once).
 function arrival(i18n, memory) {
   const from = memory?.load().door;
   if (from) memory.set('door', null);
   const main = document.getElementById('main');
   if (!main || !from || !(Date.now() - from.at < 120_000)) return;
+  curtainUp(i18n);
   const line = Object.assign(document.createElement('p'), { className: 'arrival' });
   line.setAttribute('role', 'status');
   const render = () => { line.textContent = i18n.t('stage.arrival', { path: from.path.slice(0, 60) }); };
