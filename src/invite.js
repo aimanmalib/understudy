@@ -10,7 +10,7 @@ export function wireInvite({ t, i18n, state, stage }) {
   let done = false;
   stage.addEventListener('show:open', () => {
     setTimeout(() => {
-      const start = document.querySelector('#play-hunt .hunt__start');
+      const start = document.querySelector('#play-hunt button'); // the hunt's first button starts a round
       if (done || !start || start.hidden || !state.open || state.pulled || document.getElementById('invite')) return;
       done = true;
       const slip = Object.assign(document.createElement('p'), { id: 'invite', className: 'psst psst--invite' });

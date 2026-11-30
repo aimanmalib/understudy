@@ -8,6 +8,7 @@ import { wireTelegraph } from './telegraph.js';
 import { wirePrompter } from './prompter.js';
 import { wireCurtainExit } from './curtain-exit.js';
 import { wireHouse } from './house.js';
+import { wireInvite } from './invite.js';
 
 /** The games section shows once a play has put something in it, and some fill in later (the house count). */
 export function showPlays(section) {
@@ -17,5 +18,5 @@ export function showPlays(section) {
 }
 
 export function wirePlays(ctx) {
-  for (const wire of [wireHunt, wireTelegraph, wirePrompter, wireCurtainExit, wireHouse]) wire(ctx);
+  for (const wire of [wireHunt, wireTelegraph, wirePrompter, wireCurtainExit, wireHouse, wireInvite]) wire(ctx);
 }

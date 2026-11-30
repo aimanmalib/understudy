@@ -190,3 +190,17 @@ test('red team: after the knock, Tab through the book never lands under the stic
     expect(hidden, `tab ${i + 1}`).toBe(false);
   }
 });
+
+test('after the show the understudy whispers an invitation to the hunt, and a tap on it starts the game', async ({ page }) => {
+  test.setTimeout(60_000);
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await knockThrice(page);
+  const invite = page.locator('#invite');
+  await expect(invite).toBeVisible({ timeout: 25_000 });
+  await expect(invite).toHaveAttribute('aria-hidden', 'true');
+  await invite.click();
+  await expect(invite).toHaveCount(0);
+  await expect(page.locator('#play-hunt button').first()).toBeHidden(); // the round has started: its start button steps aside
+  expect(problems).toEqual([]);
+});
