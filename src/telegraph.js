@@ -158,6 +158,7 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
     const ch = LETTERS[code] || '?';
     code = '';
     letter(ch);
+    $('announcer').textContent = ch; // the tape is a picture; a screen reader hears each letter as it is read
     word += ch;
     if (word.length >= MAX) return sendWord();
     timer = setTimeout(sendWord, WORD_MS - LETTER_MS);

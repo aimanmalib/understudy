@@ -48,8 +48,14 @@ test('telegraph: tap CAST on the key with the keyboard, and the stage door to Ca
   // The light answers in Morse (the class the signal uses), and the script keeps the moment.
   await expect(page.locator('#ghostlight')).toHaveClass(/is-signal-off/);
   await expect(page.locator('#script')).toContainText('Someone taps C-A-S-T');
-  // A word that is no page: two blinks and a gentle line, with the real doors.
-  await tap(page, 'T');
+  // A word that is no page, held down with the pointer this time: two blinks and a gentle line, with the real doors.
+  await page.locator('#tg-key').hover(); // scrolls it clear of the script that follows the new line, and the pinned stage
+  await page.mouse.down();
+  await expect(page.locator('#tg-key')).toHaveClass(/is-down/);
+  await page.waitForTimeout(450);
+  await page.mouse.up();
+  await expect(page.locator('#play-telegraph .tg-letter')).toHaveText(['T']);
+  await expect(page.locator('#announcer')).toHaveText('T');
   await expect(said(page, 'telegraph')).toContainText('T: no such page here', { timeout: 5_000 });
   await expect(said(page, 'telegraph')).toContainText('SHOWS, TICKETS, CAST, NOTES, SEARCH, or HOME');
   await door.waitFor({ state: 'detached' });

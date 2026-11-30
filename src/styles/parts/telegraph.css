@@ -1,14 +1,14 @@
 /* Two plays in the prompt book, on the same paper: the telegraph key (src/telegraph.js) and Line! (src/prompter.js). */
 .tp { padding: 8px 12px 12px; border: 1.5px dashed #b9a98a; border-radius: 8px; }
-.tp-h { margin: 0; font: 400 1.25rem/1.4 var(--display); }
-.tp-p { margin: 0 0 8px; font: italic .92rem/1.45 var(--serif); color: var(--ink-soft); }
-.tp-label { display: block; margin: 6px 0 4px; font: 700 .9rem/1.4 var(--sans); }
+.tp-h { margin: 0; font: 400 1.25rem/28px var(--display); }
+.tp-p { margin: 0 0 8px; font: italic .92rem/28px var(--serif); color: var(--ink-soft); }
+.tp-label { display: block; margin: 6px 0 2px; font: 700 .9rem/28px var(--sans); }
 .tp-row { display: flex; gap: 8px; }
 .tp-input {
   flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--marker);
   font: 700 1.05rem var(--marker-font); color: var(--marker); background: #fffdf6;
 }
-.tp-said { margin: 10px 0 0; font: .95rem/1.5 var(--sans); }
+.tp-said { margin: 8px 0 0; font: .95rem/28px var(--sans); }
 .tp-said:empty { display: none; }
 .tp-said .line__exit { margin-bottom: 0; }
 
@@ -43,12 +43,13 @@
 .tg-code i.dash { width: 20px; border-radius: 3px; }
 .tg-letter { min-height: 1.3em; font: 400 1.3rem/1.2 var(--marker-font); color: var(--marker); }
 .tg-crib summary { padding: 10px 0; line-height: 24px; font: 700 .9rem/24px var(--sans); color: #7d1424; cursor: pointer; }
-.tg-crib ul { margin: 0 0 6px; padding: 0; list-style: none; font: .9rem/1.7 var(--mono); }
-.tg-crib b { display: inline-block; min-width: 8ch; }
+.tg-crib ul { margin: 0 0 6px; padding: 0; list-style: none; font: 700 .95rem/28px var(--mono); letter-spacing: .08em; }
+.tg-crib b { display: inline-block; min-width: 8ch; letter-spacing: 0; color: var(--marker); }
 .tg-type .tp-input { text-transform: uppercase; letter-spacing: .08em; }
 
 /* Line!: the line with its blank, filled in green once it is said. */
-.pc-line { margin: 4px 0 6px; font: 1.05rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.pc-line { margin: 0 0 4px; font: 1.05rem/28px var(--mono); overflow-wrap: anywhere; }
+.pc-form .tp-input { font: 700 1.05rem var(--mono); }
 .pc-blank { font-weight: 800; letter-spacing: .06em; color: var(--marker); }
 .pc-blank.is-said { color: #1e5c39; }
 .pc-form .btn--quiet { margin-top: 8px; }
