@@ -2,7 +2,8 @@
 
 <h1 align="center">The Understudy</h1>
 
-<p align="center"><strong>When a page doesn't show up, its understudy goes on.</strong></p>
+<p align="center"><strong>When a page doesn't show up, its understudy goes on.</strong> · <i>Bila halaman tidak muncul, pelakon gantinya naik pentas.</i><br>
+<a href="https://youtu.be/5XtNRbFUaHs"><b>&#9654;&#xFE0E; screen recording, 58 s</b></a> · <a href="https://understudy.sasateguh.com/tickts">live 404</a> · <a href="docs/judge-pack.pdf">judge pack (PDF, 9 pages)</a> · <a href="#the-judges-visit-in-about-a-minute">the judge's visit</a> · <a href="docs/MEASURED.md">measurements</a> · <a href="docs/decisions/">decisions</a> · <a href="https://youtu.be/n8YsnHY-oFk">33-second cut</a></p>
 
 <p align="center"><a href="https://understudy.sasateguh.com/tickts"><img src="https://img.shields.io/badge/live-understudy.sasateguh.com-9dff7a?labelColor=12090c" alt="Live: understudy.sasateguh.com"></a> <a href="https://hax.baby/hack404"><img src="https://img.shields.io/badge/404%20Hackathon-haX.baby-ff5c61?labelColor=12090c" alt="404 Hackathon by haX.baby"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f1e6d6?labelColor=12090c" alt="MIT licence"></a> <a href="https://github.com/aimanmalib/understudy/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/understudy/actions/workflows/ci.yml/badge.svg" alt="CI: lint, unit tests and build"></a></p>
 
