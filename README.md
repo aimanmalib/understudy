@@ -72,7 +72,7 @@ way home. The original place invented inside it:
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 32 kinds of mistake, and addresses typed in Malay or Hindi; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (114 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
-| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 95–99 on mobile and 100 on desktop, Accessibility 100; the ways out on screen in 1.9 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
+| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 87–99 on mobile (the blocking time moves with the shared host's load) and 100 on desktop, Accessibility 100, layout shift 0.001; the ways out on screen in 2.0 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
 ## The judge's visit, in about a minute
 
@@ -220,10 +220,10 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 | Missing addresses answering 404 with the theatre | 121 of 121 locally; 118 of 118 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 114 of 114 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
-| Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
-| Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 95–99 · Accessibility 100 · Best practices 96. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
+| Lighthouse, home page (live) | Mobile: Performance 94–100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
+| Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 87–99 · Accessibility 100 · Best practices 96 · layout shift 0.001. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
 | First load of the 404, compressed | about 74 KB (HTML 7.1 KB, CSS 11.2 KB, JS 55.3 KB), plus about 50 KB of fonts (two subsets) |
-| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.8–1.9 s, diagnosis at 3.0 s, 126 KB by load (fonts included) |
+| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 2.0 s, diagnosis at 3.2–3.3 s, 135 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it

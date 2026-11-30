@@ -71,7 +71,7 @@ printed on your ticket. Leave by any way out and a red curtain falls, then rises
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
 every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 58 unit tests,
-94 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse PERF_RANGE for performance and 100 for
+94 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 87–100 for performance and 100 for
 accessibility on the live 404 itself, about 74 KB for the 404.
 
 ## AI tools used, and what each helped with
