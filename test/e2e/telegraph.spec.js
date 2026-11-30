@@ -27,15 +27,15 @@ test('after the show, both plays wait in the wings', async ({ page }) => {
   await expect(page.locator('#play-telegraph')).toBeHidden();
   await knockThrice(page);
   await expect(page.getByRole('heading', { name: 'The telegraph key' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Morse key' })).toBeVisible();
+  await expect(page.locator('#play-telegraph').getByRole('button', { name: 'Morse key' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Line!' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Prompt the understudy' })).toBeVisible();
+  await expect(page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' })).toBeVisible();
   const key = await page.locator('#tg-key').boundingBox();
   expect(key.height).toBeGreaterThanOrEqual(44);
   // In Malay too, without a reload.
   await page.locator('.lang[data-lang="ms"]').click();
   await expect(page.getByRole('heading', { name: 'Kunci telegraf' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Bisikkan dialognya' })).toBeVisible();
+  await expect(page.locator('#play-prompter').getByRole('button', { name: 'Bisikkan dialognya' })).toBeVisible();
   expect(problems).toEqual([]);
 });
 
@@ -80,7 +80,7 @@ test('telegraph: type the letters instead, and SOS asks for the way out once mor
   await field.pressSequentially('boo');
   await expect(page.locator('#script')).not.toContainText('says “boo”');
   await field.fill('S O S');
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.locator('#play-telegraph').getByRole('button', { name: 'Send' }).click();
   await expect(page.locator('#script')).toContainText('Someone taps out S-O-S');
   await expect(said(page, 'telegraph')).toContainText('S-O-S. The ghost light answers with the way out');
   await expect(page.getByRole('link', { name: 'The stage door to Tickets is open →' })).toHaveAttribute('href', '/tickets');
@@ -92,13 +92,13 @@ test('Line!: prompt the understudy with the way out; a near miss counts', async 
   const problems = watch(page);
   await page.goto('/tickts');
   await knockThrice(page);
-  await page.getByRole('button', { name: 'Prompt the understudy' }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
   await expect(page.locator('#script')).toContainText('The way out is… is… Line?');
   await expect(page.locator('.pc-line')).toContainText('The way out is /_______');
   const field = page.getByLabel('The address of the way out');
   await expect(field).toBeFocused();
   await field.fill('/TICKETS/');
-  await page.getByRole('button', { name: 'Prompt', exact: true }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt', exact: true }).click();
   await expect(said(page, 'prompter')).toContainText('Word-perfect. “The way out is /tickets.”');
   const exit = page.getByRole('link', { name: 'Take the way out: Tickets →' });
   await expect(exit).toHaveAttribute('href', '/tickets');
@@ -109,7 +109,7 @@ test('Line!: prompt the understudy with the way out; a near miss counts', async 
   // Another night: one letter off is close enough.
   await page.goto('/cats');
   await knockThrice(page);
-  await page.getByRole('button', { name: 'Prompt the understudy' }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
   await page.getByLabel('The address of the way out').fill('cst');
   await page.getByLabel('The address of the way out').press('Enter');
   await expect(said(page, 'prompter')).toContainText('Close enough: /cst for /cast.');
@@ -121,7 +121,7 @@ test('Line!: a wrong answer gets a hint, never a dead end, and Tell me gives the
   const problems = watch(page);
   await page.goto('/tickts');
   await knockThrice(page);
-  await page.getByRole('button', { name: 'Prompt the understudy' }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
   const field = page.getByLabel('The address of the way out');
   await field.fill('lobby');
   await field.press('Enter');
@@ -130,7 +130,7 @@ test('Line!: a wrong answer gets a hint, never a dead end, and Tell me gives the
   await field.press('Enter');
   await expect(said(page, 'prompter')).toContainText('/shows is a real door, but not tonight\'s way out.');
   await expect(said(page, 'prompter')).toContainText('It starts /t and has 7 letters.');
-  await page.getByRole('button', { name: 'Tell me' }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Tell me' }).click();
   await expect(said(page, 'prompter')).toContainText('The prompt corner reads it out: /tickets.');
   await expect(page.getByRole('link', { name: 'Take the way out: Tickets →' })).toHaveAttribute('href', '/tickets');
   await expect(page.locator('#script')).toContainText('(From the prompt corner, the line comes back in a whisper.)');
@@ -165,7 +165,7 @@ test('both plays pass axe, opened and answered', async ({ page }) => {
   await page.locator('.tg-crib summary').click();
   await page.getByLabel('Or type the letters').fill('home');
   await page.getByLabel('Or type the letters').press('Enter');
-  await page.getByRole('button', { name: 'Prompt the understudy' }).click();
+  await page.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
   await page.getByLabel('The address of the way out').fill('nowhere');
   await page.getByLabel('The address of the way out').press('Enter');
   await expect(said(page, 'prompter')).toContainText('Not that one.');
