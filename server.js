@@ -65,7 +65,9 @@ async function isFile(p) {
   }
 }
 
-const server = createServer(async (req, res) => {
+// Node's own limit for a request's headers is 16 KB: a longer address would get an empty 431. Production answers any
+// length with the theatre (deploy/nginx.conf, error_page 414), so this one takes 1 MB.
+const server = createServer({ maxHeaderSize: 1024 * 1024 }, async (req, res) => {
   const method = req.method || 'GET';
   const rawPath = (req.url || '/').split('?')[0];
   const notFound = () => send(res, method, 404, path.join(dist, '404.html'), rawPath, { 'X-Understudy': 'on stage tonight, playing the page you asked for' });
