@@ -1,4 +1,4 @@
-// The drawings for the secret roles: theatre superstition, status codes, code values, emoji and the radio.
+// The drawings for the secret roles: theatre superstition, status codes, code values, emoji, the radio and a judge.
 // Each draws into a list of shapes: (shapes, costume, rng). Text from the address only ever lands in a text node.
 
 import { FADED, INK, RED, W, circle, ghostIcon, line, path, rough, textShape } from './shapes.js';
@@ -131,5 +131,18 @@ export const SECRET_DRAW = {
     s.push(line(214, 72, 214, 102, { stroke: RED, sw: 2.5 }));
     s.push(circle(176, 146, 12, { fill: '#2c2018' }), circle(226, 146, 12, { fill: '#2c2018' }));
     s.push(textShape(W / 2, 210, 'THE LAST TRANSMISSION', { size: 14, fill: RED }));
+  },
+  // A judge, any judge: a scorecard on a clipboard, marked in pencil, with the visitor's own scores on it.
+  judge(s, c, rng) {
+    s.push(rough(rng, 70, 24, 160, 182, { fill: '#9a6b3f' }), rough(rng, 84, 42, 132, 150, { fill: '#f4ecd8', sw: 2 }));
+    s.push({ tag: 'rect', attrs: { x: 120, y: 14, width: 60, height: 22, rx: 5, fill: '#d8d2c4', stroke: INK, 'stroke-width': 2.4 } }, circle(150, 24, 4, { fill: '#9a6b3f', sw: 2 }));
+    s.push(textShape(W / 2, 66, 'SCORECARD', { size: 15 }), line(96, 74, 204, 74, { stroke: RED, sw: 1.6 }));
+    for (const [y, label] of [[100, 'Getting lost'], [126, 'Curiosity'], [152, 'Way home']]) {
+      s.push(textShape(96, y, label, { size: 12, anchor: 'start' }), line(96, y + 7, 204, y + 7, { stroke: '#cdbd9c', sw: 1.2 }));
+    }
+    s.push(textShape(204, 100, '10', { size: 16, anchor: 'end', fill: RED }), textShape(204, 126, '11', { size: 16, anchor: 'end', fill: RED }));
+    s.push(circle(195, 120, 13, { stroke: RED, sw: 1.8 }), path('M186 146l6 7 12-15', { stroke: RED, sw: 2.6 }));
+    s.push(path('M214 186l48-48 9 9-48 48-13 4z', { fill: '#e3b94a', sw: 2.2 }), path('M262 138l6-6 9 9-6 6', { fill: '#d98c8c', sw: 2.2 }));
+    s.push(textShape(W / 2, 222, '(scored in pencil)', { size: 13, fill: FADED }));
   },
 };

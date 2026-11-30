@@ -27,6 +27,8 @@ export const SECRET_ROLES = {
   // The brief's own world: The Last Transmission.
   radio: 'radio', transmission: 'radio', 'the-last-transmission': 'radio', 'last-transmission': 'radio', signal: 'radio',
   frequency: 'radio', broadcast: 'radio', 'on-air': 'radio',
+  // Whoever is marking tonight's show: the understudy takes a turn in the judge's chair.
+  judge: 'judge', judges: 'judge',
 };
 const CODE_VALUES = { null: 'null', undefined: 'undefined', nan: 'NaN', nil: 'nil' };
 

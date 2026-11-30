@@ -77,3 +77,31 @@ test('haptics: Pause motion and reduced motion keep the phone still, and no vibr
   expect(problems).toEqual([]);
   await bare.close();
 });
+
+test('a secret role for the judges: /judge plays a judge with a scorecard, and the programme hints at it', async ({ page }) => {
+  test.setTimeout(60_000);
+  const problems = watch(page);
+  await page.goto('/shows');
+  await expect(page.locator('#secret-hints')).toContainText('Someone in the front row with a clipboard and a pencil.');
+  await page.goto('/judge');
+  await knockThrice(page);
+  await expect(page.locator('#stage')).toHaveClass(/is-secret/);
+  await expect(page.locator('#easel-tonight')).toHaveText('SECRET ROLE');
+  await expect(page.locator('#easel-by2')).toHaveText('the judge');
+  await expect(page.locator('#costume-art')).toContainText('SCORECARD');
+  await expect(page.locator('#script')).toContainText('Tonight I play a judge. Clipboard, pencil, very serious face.', { timeout: 15_000 });
+  // Any judge, not a real one: no event's name or mark on the cardboard.
+  expect(await page.locator('#costume-art').textContent()).not.toMatch(/hax|hackathon|404/i);
+  // Found: the programme counts it and drops its hint.
+  await page.goto('/shows');
+  await expect(page.locator('#secret-list')).toContainText('judge');
+  await expect(page.locator('#secret-hints')).not.toContainText('clipboard');
+  // /judges plays the same role, and the line is in Malay and Hindi too.
+  await page.goto('/judges');
+  await expect(page.locator('#costume-art')).toContainText('SCORECARD');
+  await page.locator('.lang[data-lang="ms"]').click();
+  await expect(page.locator('#script')).toContainText('Malam ini saya melakonkan hakim.', { timeout: 15_000 });
+  await page.locator('.lang[data-lang="hi"]').click();
+  await expect(page.locator('#script')).toContainText('आज रात मैं जज बना हूँ।');
+  expect(problems).toEqual([]);
+});

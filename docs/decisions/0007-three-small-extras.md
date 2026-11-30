@@ -23,6 +23,15 @@ long. Safari on iOS has no `navigator.vibrate`: nothing happens there and nothin
 - Wired by listeners on the document (the knock is caught on the way down, before it runs), so `src/stage.js` and
   `src/telegraph.js` are untouched.
 
+**A secret role for the judges** (`/judge`, `/judges`). The understudy plays a judge: a scorecard on a clipboard,
+marked in pencil, that scores the visitor (getting lost 10, curiosity 11, the way home ticked) rather than asking for
+anything. A generic judge: no event's name, logo or colours on the cardboard. `/judge` was free: the diagnosis reads it
+as an unknown word with no close page (no typo of a real page), so nothing helpful is lost. It follows the other secret
+roles: a word in `SECRET_ROLES`, a drawing in `draw-secret.js`, a line in each language, a name and a programme hint.
+Secret-role addresses are not in the diagnosis fixture (it labels mistakes, not roles), so it isn't either.
+
 ## Consequences
 
 - Rolling back haptics is removing `wireHaptics` from `src/plays.js`.
+- The repertoire is 36 roles, 19 of them secret; the README counts follow. `docs/submission.md` (the text sent with
+  the entry) still says 35 and 18.

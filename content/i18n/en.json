@@ -221,7 +221,8 @@
     "void": "nothing at all (null)",
     "emoji": "emoji",
     "breadcrumb": "breadcrumb trail",
-    "radio": "radio set"
+    "radio": "radio set",
+    "judge": "judge"
   },
   "playbill": {
     "easel1": "every missing",
@@ -467,7 +468,8 @@
     "fine": "The code that says everything is fine.",
     "void": "What code writes when there is nothing there.",
     "radio": "What this theatre once was, on air.",
-    "emoji": "A picture where a word should be."
+    "emoji": "A picture where a word should be.",
+    "judge": "Someone in the front row with a clipboard and a pencil."
   },
   "plays": { "title": "Games in the wings" },
   "hunt": {
