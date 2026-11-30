@@ -4,7 +4,7 @@
 
 <p align="center"><strong>When a page doesn't show up, its understudy goes on.</strong></p>
 
-<p align="center"><a href="https://understudy.sasateguh.com/tickts"><img src="https://img.shields.io/badge/live-understudy.sasateguh.com-9dff7a?labelColor=12090c" alt="Live: understudy.sasateguh.com"></a> <a href="https://hax.baby/hack404"><img src="https://img.shields.io/badge/404%20Hackathon-haX.baby-ff5c61?labelColor=12090c" alt="404 Hackathon by haX.baby"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f1e6d6?labelColor=12090c" alt="MIT licence"></a></p>
+<p align="center"><a href="https://understudy.sasateguh.com/tickts"><img src="https://img.shields.io/badge/live-understudy.sasateguh.com-9dff7a?labelColor=12090c" alt="Live: understudy.sasateguh.com"></a> <a href="https://hax.baby/hack404"><img src="https://img.shields.io/badge/404%20Hackathon-haX.baby-ff5c61?labelColor=12090c" alt="404 Hackathon by haX.baby"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f1e6d6?labelColor=12090c" alt="MIT licence"></a> <a href="https://github.com/aimanmalib/understudy/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/understudy/actions/workflows/ci.yml/badge.svg" alt="CI: lint, unit tests and build"></a></p>
 
 <p align="center">By Aiman Malib · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
@@ -12,6 +12,25 @@ A haunted-theatre 404 page, built for the [404 Hackathon by haX.baby](https://ha
 World: **Haunted, "The Last Transmission"**.
 
 **Live:** https://understudy.sasateguh.com · **A broken link to start with:** https://understudy.sasateguh.com/tickts
+
+**At a glance**
+
+- **The gates:** every missing address answers a real HTTP 404 with the theatre (118 of 118 checked on the live site,
+  `/404` itself included); built during the event, first commit two minutes after kickoff; AI use and assets
+  [disclosed](#ai-disclosure).
+- **Weird:** the understudy plays the page you asked for, in a cardboard costume cut from your address: 49 roles, 32
+  of them secret, every common HTTP status code among them. After the show the ghost light spells the way out in Morse.
+- **Helpful:** before anything moves, the first screen says what went wrong in plain words and puts the closest page,
+  Home, Back and Search first, with or without JavaScript. 32 kinds of mistake, 114 of 114 labelled addresses right,
+  Malay and Hindi page names too.
+- **Delight:** four games in the wings after the show (find the understudy with a follow-spot, a telegraph key, Line!,
+  today's house), a curtain at the stage door, a call board, a ticket stub, `?` for the keys, a note in the page source.
+- **Accessible and fast:** keyboard and screen reader first, reduced motion plus a Pause motion switch, three languages,
+  0 axe violations, Lighthouse 100 on desktop and 87–99 on mobile, layout shift 0.001, the ways out on screen in 2 s
+  on Slow 3G.
+- **Craft:** plain HTML, CSS and SVG with small ES modules and no runtime dependencies; 58 unit tests and 94 browser
+  tests (Chromium and iPhone WebKit) that also run against the live site; nine decision records; and
+  [a picture of every check](docs/JUDGE-PACK.md).
 
 ![The 404 page for /tickts after the show: the strip at the top says one letter went missing, with the ways out top right (a glowing green Go to Tickets, then Home, Back and Search); below, a dark stage with the ON AIR lamp lit, where a ghost holds up a cardboard pricing page called Tickts, and above the ghost light a strip of telegraph tape spells T I C K E T S in red Morse dots and dashes; on the right, the prompt book: "The ghost light starts to flicker, and not at random... It spells T-I-C-K-E-T-S."](docs/media/desktop-tickts.jpg)
 
@@ -343,8 +362,10 @@ light tradition, *les trois coups*, the Scottish play and Yorick belong to the t
 **The Understudy** ialah halaman 404 bertema teater berhantu, dibina untuk 404 Hackathon oleh haX.baby (dunia Haunted,
 "The Last Transmission"). Bila sesuatu halaman tidak muncul, pelakon gantinya naik pentas: ia membaca alamat yang anda
 taip, menerangkan dalam bahasa mudah apa yang salah, dan meletakkan jalan keluar di skrin pertama. Kemudian ia memakai
-kostum kadbod halaman yang anda cari. Selepas persembahan, lampu hantu mengeja jalan keluar dalam kod Morse. Setiap
-alamat yang hilang memulangkan status 404 sebenar. Laman ini tersedia dalam bahasa Inggeris, Bahasa Melayu dan Hindi:
+kostum kadbod halaman yang anda cari. Selepas persembahan, lampu hantu mengeja jalan keluar dalam kod Morse, dan empat
+permainan menunggu di sayap pentas: cari pelakon ganti dalam gelap dengan lampu sorot, kunci telegraf, «Line!» dan
+kiraan penonton hari ini. Setiap kod status HTTP yang biasa ada peranannya sendiri (cuba `/451`). Setiap alamat yang
+hilang memulangkan status 404 sebenar. Laman ini tersedia dalam bahasa Inggeris, Bahasa Melayu dan Hindi:
 tekan **BM** di jalur atas. Cuba alamat yang rosak: https://understudy.sasateguh.com/tickts
 
 ## License
