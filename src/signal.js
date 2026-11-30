@@ -1,6 +1,7 @@
 // After the show the ghost light sends its one word in Morse: the way out. The light flickers the dots and dashes,
 // a strip of tape on the stage prints them as they go, and each letter comes up when it is complete. With sound on,
-// it beeps like a radio operator's key. Under reduced motion the tape is printed at once and the light stays steady.
+// it beeps like a radio operator's key. Three times, then the light rests. Under reduced motion the tape is printed
+// at once and the light stays steady.
 // Decoration only (the stage is hidden from screen readers): the script says the same thing in words.
 
 import { $, prefersReducedMotion } from './stage-kit.js';
@@ -8,6 +9,7 @@ import { signalWord, morse, timeline } from './morse.js';
 
 export const UNIT_MS = 200; // a dot: at most 2.5 flashes a second, under the three-flash limit
 const REPEAT_MS = 2600; // the pause before the word goes out again
+const PASSES = 3; // then the light rests, steady, and the tape keeps the word
 
 export function createSignal({ stage, best, sound }) {
   const word = signalWord(best);
@@ -18,6 +20,7 @@ export function createSignal({ stage, best, sound }) {
   const letters = [];
   let timer = 0;
   let started = false;
+  let passes = 0;
 
   function print() {
     tape.replaceChildren(...[...word].map((ch) => {
@@ -45,7 +48,9 @@ export function createSignal({ stage, best, sound }) {
 
   function send(i) {
     if (i >= steps.length) {
-      timer = setTimeout(() => send(0), REPEAT_MS);
+      passes += 1;
+      if (passes >= PASSES) stop();
+      else timer = setTimeout(() => send(0), REPEAT_MS);
       return;
     }
     const s = steps[i];
@@ -58,6 +63,13 @@ export function createSignal({ stage, best, sound }) {
       if (s.last) letters[s.letter].classList.add('on');
       timer = setTimeout(() => send(i + 1), s.off * UNIT_MS);
     }, s.on * UNIT_MS);
+  }
+
+  function stop() {
+    clearTimeout(timer);
+    light.classList.remove('is-signal-off');
+    stage.classList.remove('is-signalling');
+    letters.forEach((el) => el.classList.remove('now'));
   }
 
   return {
@@ -74,10 +86,6 @@ export function createSignal({ stage, best, sound }) {
       light.classList.add('is-signal-off');
       timer = setTimeout(() => send(0), UNIT_MS * 3);
     },
-    stop() {
-      clearTimeout(timer);
-      light.classList.remove('is-signal-off');
-      stage.classList.remove('is-signalling');
-    },
+    stop,
   };
 }

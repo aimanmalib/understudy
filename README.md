@@ -110,7 +110,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 39 unit tests (100 labelled addresses, all classified correctly) and 26 browser tests run in
+`docs/decisions/`. 39 unit tests (100 labelled addresses, all classified correctly) and 27 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a

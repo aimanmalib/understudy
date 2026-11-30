@@ -33,15 +33,16 @@ below 90%).
 npx playwright test
 ```
 
-26 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 46 runs pass, 8 are skipped where one engine cannot
+27 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 48 runs pass, 8 are skipped where one engine cannot
 do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
 offline service worker test). Covered: the way out on the first screen, the show, keyboard only, reduced motion (no
 running animations), axe-core, no horizontal scroll and 44 px touch targets on the phone, the three languages,
 return visits and the curtain call, a secret role, no JavaScript, offline after one visit, no console errors, no
 requests to other sites, the lighting desk, 360px wide, the whisper through the curtain, the home page's
 stage coming alive (and staying still under reduced motion), the `X-Understudy` header on the 404, pinning a
-note on the call board, a typo that could be two pages (both offered, and search finding the page behind a typo), the ghost light's Morse after the show (and, under reduced motion, the tape printed at once with no flicker), the call board API refusing anything but JSON, the secrets (typing boo, the moon), and short or sideways screens (860×650, 750×342) where the stage must never
-cover the prompt book.
+note on the call board, a typo that could be two pages (both offered, and search finding the page behind a typo), the ghost light's Morse after the show (and, under reduced motion, the tape printed at once with no flicker), the call board API refusing anything but JSON, the secrets (typing boo, the moon), short or sideways screens (860×650, 750×342) where the stage must never
+cover the prompt book, and a short window with the browser tools docked below (1366×400, 1280×330), where the
+whisper stays on the stage or is left out.
 
 ## Accessibility
 

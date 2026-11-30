@@ -19,6 +19,8 @@ night of the last transmission, and one light that never goes out: the ghost lig
   dots and dashes also beep, like a radio operator's key.
 - Timing follows the standard ratios (dot 1, dash 3, gaps of 1, 3 and 7) with a 200 ms unit: at most 2.5 flashes a
   second, under the three-flashes limit of WCAG 2.3.1, and the light only dims to 30 %, it never goes dark.
+- It sends the word three times, then the light rests, steady, and the tape keeps the word: nothing repaints the
+  stage for as long as the tab stays open.
 - Under reduced motion the tape is printed at once and the light stays steady. A switched-off ghost light stays off.
 - The code is two small modules: `src/morse.js` (the code table and the timing, tested in Node) and `src/signal.js`
   (the light, the tape, the beep). The page budget went from 48 to 50 KB for it; the page is 48.7 KB.
