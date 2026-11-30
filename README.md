@@ -32,6 +32,8 @@ World: **Haunted, "The Last Transmission"**.
   tests (Chromium and iPhone WebKit) that also run against the live site; nine decision records; and
   [a picture of every check](docs/JUDGE-PACK.md).
 
+![Eleven seconds of the live site at /tickts: a slip of paper whispers through the closed red curtain, "Knock three times" is pressed, the curtain rises, the ON AIR lamp comes on, the ghost holds up a cardboard pricing page called Tickts, the prompt book fills with the script, and the ghost light starts printing T-I-C-K-E-T-S on a strip of telegraph tape.](docs/media/show.gif)
+
 ![The 404 page for /tickts after the show: the strip at the top says one letter went missing, with the ways out top right (a glowing green Go to Tickets, then Home, Back and Search); below, a dark stage with the ON AIR lamp lit, where a ghost holds up a cardboard pricing page called Tickts, and above the ghost light a strip of telegraph tape spells T I C K E T S in red Morse dots and dashes; on the right, the prompt book: "The ghost light starts to flicker, and not at random... It spells T-I-C-K-E-T-S."](docs/media/desktop-tickts.jpg)
 
 ![Three of the 49 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
