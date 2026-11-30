@@ -11,7 +11,7 @@ import { createCallboard } from './callboard.js';
 import { createPromptBook } from './prompt-book.js';
 import { createSignal } from './signal.js';
 import { wireTools, canShare } from './stage-tools.js';
-import { wirePlays } from './plays.js';
+import { wirePlays, showPlays } from './plays.js';
 import { wireExtras } from './stage-extras.js';
 import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, NOTE_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
@@ -177,8 +177,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     stage.parentElement.classList.add('is-live');
     board.show();
     stage.dispatchEvent(new CustomEvent('show:open'));
-    // The games section shows once a play has put something in it.
-    $('plays').hidden = ![...$('plays').querySelectorAll('.play')].some((box) => box.childElementCount);
+    showPlays($('plays'));
     setTimeout(bookCue, 300);
   }
 

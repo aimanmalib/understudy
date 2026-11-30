@@ -9,6 +9,13 @@ import { wirePrompter } from './prompter.js';
 import { wireCurtainExit } from './curtain-exit.js';
 import { wireHouse } from './house.js';
 
+/** The games section shows once a play has put something in it, and some fill in later (the house count). */
+export function showPlays(section) {
+  const fit = () => { section.hidden = ![...section.querySelectorAll('.play')].some((box) => box.childElementCount); };
+  fit();
+  new MutationObserver(fit).observe(section, { childList: true, subtree: true });
+}
+
 export function wirePlays(ctx) {
   for (const wire of [wireHunt, wireTelegraph, wirePrompter, wireCurtainExit, wireHouse]) wire(ctx);
 }

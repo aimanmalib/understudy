@@ -35,6 +35,8 @@ export function noteItems(notes, t) {
 
 /** The notes on the board now (newest first), or null when the board can't be reached. */
 export async function fetchNotes() {
+  // Offline, the board is backstage: don't ask (a failed request would leave an error in the browser's console).
+  if (globalThis.navigator?.onLine === false) return null;
   try {
     const res = await fetch('/api/notes', { cache: 'no-store' });
     if (!res.ok) return null;
