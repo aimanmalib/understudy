@@ -8,6 +8,8 @@
 
 <p align="center">By Aiman Malib · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
+<p align="center"><a href="https://youtu.be/5XtNRbFUaHs"><img src="https://img.youtube.com/vi/5XtNRbFUaHs/hqdefault.jpg" width="480" alt="Play the 58-second screen recording on YouTube"></a><br><a href="https://youtu.be/5XtNRbFUaHs"><strong>▶ Watch the 58-second screen recording</strong></a>: the live site in a real browser, ending with the 404 in the Network panel and <code>curl -I</code>. Narration in my own cloned voice (AI). A 33-second cut: <a href="https://youtu.be/n8YsnHY-oFk">youtu.be/n8YsnHY-oFk</a>.</p>
+
 A haunted-theatre 404 page, built for the [404 Hackathon by haX.baby](https://hax.baby/hack404) (29–30 November 2026).
 World: **Haunted, "The Last Transmission"**.
 

@@ -96,6 +96,8 @@ Diner (Apache License 2.0), subsets in the repository; knock sounds in the scree
 
 ## Screen recording (optional, 60 seconds)
 
+https://youtu.be/5XtNRbFUaHs (unlisted). A 33-second cut for sharing: https://youtu.be/n8YsnHY-oFk
+
 58 seconds, the live site in a real browser, narrated in my cloned voice (labelled as AI above): the first screen and
 its keyboard flow, the show, the ghost light spelling the way out in Morse, finding the understudy in the dark with
 the follow-spot, tapping CAST on the telegraph key until the stage door to Cast opens, a keyboard mash in three
