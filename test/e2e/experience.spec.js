@@ -228,6 +228,27 @@ test('languages: Malay and Hindi switch the honest strip and the script', async 
   await page.getByRole('button', { name: 'EN' }).click();
 });
 
+test('Hindi: no Devanagari on the 404 is letter-spaced (it splits conjuncts and breaks the headline)', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/tickts');
+  await page.getByRole('button', { name: 'हिंदी' }).click();
+  await knockThrice(page);
+  await expect(page.locator('#plays')).toBeVisible({ timeout: 15_000 });
+  const spaced = await page.evaluate(() => {
+    // The stage door's curtain is made only on the way out; a stand-in with its caption's class is styled the same.
+    document.body.append(Object.assign(document.createElement('span'), { className: 'door-curtain__words', textContent: 'प्रस्थान' }));
+    const found = new Set();
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const ls = getComputedStyle(n.parentElement).letterSpacing;
+      if (/[ऀ-ॿ]/.test(n.data) && ls !== 'normal' && parseFloat(ls) !== 0) found.add(`${n.parentElement.className || n.parentElement.localName}: ${ls}`);
+    }
+    return [...found];
+  });
+  expect(spaced).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
 test('returning visitors: second visit opens at once, fifth visit is a curtain call', async ({ page }) => {
   for (let i = 1; i <= 5; i += 1) await page.goto(`/lost-number-${i}`);
   await expect(page.locator('#stage')).toHaveClass(/is-open/);
