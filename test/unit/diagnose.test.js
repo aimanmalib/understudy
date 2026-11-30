@@ -173,6 +173,9 @@ test('red team: a slip on a missing feature, a copied bracket, half-English and 
   // An emoji is one character but two JavaScript units: "/🎭/x" is an emoji, not somebody testing with "/x/y".
   assert.equal(diagnose(`/${encodeURIComponent('🎭')}/x`, ctx).kind, 'emoji');
   assert.equal(diagnose('/x/y', ctx).kind, 'testWord');
+  // A trailing space from a pasted link is shown, not an invisible “ ”.
+  assert.equal(diagnose('/tickets%20', ctx).info.char, '␣');
+  assert.equal(diagnose('/tickets%20', ctx).best, '/tickets');
 });
 
 test('invisible characters are taken out before the address is read or shown; joiners that spell Hindi and emoji stay', () => {

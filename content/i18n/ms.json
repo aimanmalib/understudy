@@ -63,7 +63,7 @@
     "deepPath": "{prefix} wujud, tetapi tiada apa-apa di “{rest}” di bawahnya. Jejak hilang selepas {prefix}.",
     "deepSynonym": "Tiada bahagian “{head}” di sini. Yang paling hampir di laman ini ialah {page}.",
     "plural": "Hampir: halamannya {page}, bukan “{seg}”.",
-    "synonym": "Laman ini tidak menggunakan nama “{seg}”. Yang anda cari mungkin {page}.",
+    "synonym": "Tiada halaman bernama “{seg}” di sini; yang anda cari mungkin {page}.",
     "synonymWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” ada di {page} di laman ini.",
     "typoWord": "Tiada halaman bernama “{seg}”, tetapi “{word}” nampak seperti “{target}” yang tersalah taip. Halaman yang anda cari mungkin {page}.",
     "absent": "Laman ini tiada “{seg}”. Ia laman kecil: enam halaman, tiada akaun, tiada pejabat belakang.",

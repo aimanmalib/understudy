@@ -297,7 +297,9 @@ export function diagnose(rawPath, ctx) {
   const near = nearest(seg, ctx.candidates);
   if (near) {
     const edit = describeEdit(seg, near.word);
-    const info = { seg: typedHead, target: near.word, edit: edit.kind, char: edit.char ?? '', want: edit.want ?? '', chars: edit.chars ?? '' };
+    // A space is invisible in a sentence: it is shown as ␣ ("/tickets%20" from a pasted link).
+    const shown = (c) => (c === ' ' ? '␣' : c ?? '');
+    const info = { seg: typedHead, target: near.word, edit: edit.kind, char: shown(edit.char), want: shown(edit.want), chars: edit.chars ?? '' };
     return done('typo', info, near.path, alsoClose(seg, ctx.candidates, near.path));
   }
 
