@@ -9,7 +9,7 @@ World: **Haunted, "The Last Transmission"**.
 
 ![The 404 page for /tickts after the show: the strip at the top says one letter went missing, with the ways out top right (a glowing green Go to Tickets, then Home, Back and Search); below, a dark stage with the ON AIR lamp lit, where a ghost holds up a cardboard pricing page called Tickts, and above the ghost light a strip of telegraph tape spells T I C K E T S in red Morse dots and dashes; on the right, the prompt book: "The ghost light starts to flicker, and not at random... It spells T-I-C-K-E-T-S."](docs/media/desktop-tickts.jpg)
 
-![Three of the 33 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
+![Three of the 35 roles, on stage: /418 as a cardboard teapot, /asdfgh as the keyboard with the pressed keys in red, and a unicorn emoji as a hand-made costume.](docs/media/roles.jpg)
 
 This theatre broadcast its plays live on the radio, until the night it went dark. Theatres leave one bare bulb burning
 on the empty stage overnight, the ghost light, and some say it is there so the theatre's ghosts can perform. Here the
