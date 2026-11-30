@@ -393,9 +393,11 @@
     "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy, or a status code. Not the Scottish one.",
     "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code, or a famous tragedy. Or type boo.)\n            understudy.help() lists the cues the stage takes."
   },
+  "curtainExit": {},
   "a11y": {
     "skipToContent": "Skip to content"
   },
+  "telegraph": {},
   "ticket": {
     "button": "Keep your ticket stub",
     "admit": "ADMIT ONE",
@@ -403,6 +405,7 @@
     "seat": "ROW {row} · SEAT {seat}",
     "saved": "Your ticket stub is on its way to your downloads."
   },
+  "prompter": {},
   "secretHints": {
     "skull": "Alas, poor someone. A prince once held him.",
     "bear": "A stage direction: exit, pursued by…",
@@ -423,6 +426,8 @@
     "radio": "What this theatre once was, on air.",
     "emoji": "A picture where a word should be."
   },
+  "plays": { "title": "Games in the wings" },
+  "hunt": {},
   "share": {
     "button": "Share tonight's show",
     "text": "I got lost at {path}, so the understudy went on as a cardboard {costume}. Then the ghost light spelled {word} in Morse.",
@@ -430,6 +435,7 @@
     "copied": "Copied: paste it anywhere.",
     "failed": "This browser can't share from here. The address bar has the link."
   },
+  "house": {},
   "titles": {
     "404": "404 · This page isn't here · The Understudy",
     "404path": "404: {path} · The Understudy",

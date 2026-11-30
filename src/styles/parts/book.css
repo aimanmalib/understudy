@@ -94,3 +94,9 @@
 .share { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .share[hidden] { display: none; }
 .share__status { font: italic .92rem/1.4 var(--serif); color: var(--ink-soft); }
+/* The plays in the prompt book (src/plays.js): each play fills its own box. */
+.plays { margin: 18px 0 0; }
+.plays[hidden] { display: none; }
+.plays__title { margin: 0 0 6px; font: 800 .82rem/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--cue); }
+.play:empty { display: none; }
+.play + .play { margin-top: 12px; }

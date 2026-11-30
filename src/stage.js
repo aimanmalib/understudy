@@ -11,6 +11,7 @@ import { createCallboard } from './callboard.js';
 import { createPromptBook } from './prompt-book.js';
 import { createSignal } from './signal.js';
 import { wireTools, canShare } from './stage-tools.js';
+import { wirePlays } from './plays.js';
 import { wireExtras } from './stage-extras.js';
 import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, NOTE_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
@@ -174,6 +175,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('share').hidden = !canShare();
     stage.parentElement.classList.add('is-live');
     board.show();
+    $('plays').hidden = false;
+    stage.dispatchEvent(new CustomEvent('show:open'));
     setTimeout(bookCue, 300);
   }
 
@@ -333,6 +336,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     applyLights();
   };
   wireTools({ i18n, memory, state, verdict, costume, best, signal, knock, togglePull, setLights, renderStrip });
+  wirePlays({ i18n, t, memory, sound, state, stage, verdict, costume, best, visit, signal, knock, togglePull, setLights, applyLights, renderStrip, renderScript, remember, model, board, pageName, $ });
   renderStrip();
   if (state.open) {
     stage.classList.add('is-open', 'is-instant');

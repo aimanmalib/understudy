@@ -393,9 +393,11 @@
     "consoleNote": "Nota pengurus pentas: ada watak yang tiada dalam aturcara. Cuba tragedi terkenal, atau kod status. Bukan yang dari Scotland.",
     "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status, atau tragedi terkenal. Atau taip boo.)\n            understudy.help() menyenaraikan isyarat yang pentas terima."
   },
+  "curtainExit": {},
   "a11y": {
     "skipToContent": "Langkau ke kandungan"
   },
+  "telegraph": {},
   "ticket": {
     "button": "Simpan keratan tiket",
     "admit": "MASUK SEORANG",
@@ -403,6 +405,7 @@
     "seat": "BARIS {row} · KERUSI {seat}",
     "saved": "Keratan tiket anda sedang dimuat turun."
   },
+  "prompter": {},
   "secretHints": {
     "skull": "Aduhai, kasihan si dia. Seorang putera pernah memegangnya.",
     "bear": "Arahan pentas: keluar, dikejar oleh…",
@@ -423,6 +426,8 @@
     "radio": "Apa teater ini dahulu, di udara.",
     "emoji": "Gambar di tempat yang sepatutnya perkataan."
   },
+  "plays": { "title": "Permainan di sayap pentas" },
+  "hunt": {},
   "share": {
     "button": "Kongsi persembahan malam ini",
     "text": "Saya sesat di {path}, jadi pelakon ganti naik pentas sebagai {costume} kadbod. Kemudian lampu hantu mengeja {word} dalam kod Morse.",
@@ -430,6 +435,7 @@
     "copied": "Disalin: tampal di mana-mana.",
     "failed": "Pelayar ini tidak boleh berkongsi dari sini. Pautannya ada di bar alamat."
   },
+  "house": {},
   "titles": {
     "404": "404 · Halaman ini tiada di sini · The Understudy",
     "404path": "404: {path} · The Understudy",

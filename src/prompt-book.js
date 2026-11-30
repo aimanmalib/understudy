@@ -5,6 +5,7 @@
 import { costumeLine } from './costume/index.js';
 import { $, wide, prefersReducedMotion, LINE_GAP_MS } from './stage-kit.js';
 import { signalWord } from './morse.js';
+import { extraBeats } from './beats.js';
 
 export function createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound, noteText }) {
   const t = i18n.t;
@@ -45,13 +46,15 @@ export function createPromptBook({ i18n, state, costume, visit, offline, best, p
       poked: ['script.pokedDir', 'script.pokedLine'],
       powerCut: ['script.powerCut', null],
       powerBack: ['script.powerBack', null],
+      ...extraBeats,
     };
     const code = [...signalWord(best)].join('-');
     const note = state.events.includes('note') && noteText ? noteText() : '';
     for (const e of state.events) {
       const [dir, say] = beats[e] || [];
-      if (dir) lines.push(['dir', t(dir, { code, note })]);
-      if (say) lines.push(['say', who, t(say)]);
+      const slots = { code, note, ...(state.beatParams || {}) };
+      if (dir) lines.push(['dir', t(dir, slots)]);
+      if (say) lines.push(['say', who, t(say, slots)]);
     }
     return lines;
   }
