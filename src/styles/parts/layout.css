@@ -33,9 +33,7 @@
   .desk, .repertoire, .marker, .curtain-call { order: 4; }
   .souvenirs__title, .share, .plays, .callboard { order: 5; }
   .tonight { display: none; }
-}
-/* Narrow header: the brand and the languages share one row, the five pages fill the next. */
-@media (max-width: 900px) {
+  /* Narrow header: the brand and the languages share one row, the five pages fill the next. */
   .top__inner { gap: 2px 12px; padding-top: 6px; padding-bottom: 2px; }
   .langs { margin-left: auto; }
   .top__nav { order: 3; flex: 1 0 100%; margin-left: -10px; }
@@ -44,7 +42,8 @@
   .psst { font-size: .8rem; padding: 7px 10px 8px; top: 9%; max-width: 54%; }
   .psst--invite { top: auto; } /* it hangs from its foot: a top as well would stretch it over the EXIT sign */
   /* Phone strip: the 404 and the title share a row, the explanation gets the full width, and the ways out fit
-     one row: the best page by name, then Home, Back and Search as icons (their names stay for screen readers). */
+     one row: Home as an icon, the best page by name, then Back and Search as icons (their names stay for screen
+     readers, who meet the best page first). */
   .strip__inner { padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }
   .strip__msg { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
   .strip__text { display: contents; }
@@ -53,14 +52,18 @@
   .strip__asked, .strip__why { grid-column: 1 / -1; }
   .strip__also { display: inline; }
   .strip__asked { margin: 4px 0 0; }
-  .strip__why { font-size: .95rem; }
+  /* Three lines held for the diagnosis, which the script writes after the first paint: a longer address's reads a
+     line longer than the general sentence, and the whole theatre under the strip would move down by it. In rem
+     (3 × 1.55 × .95rem), so the smaller type of "Also close" (curtain.css) keeps the same box. */
+  .strip__why { font-size: .95rem; min-height: 4.42rem; }
   .exits { gap: 6px; flex-wrap: nowrap; }
-  .exit--best { flex: 1 1 auto; min-width: 0; }
+  .exit--best { flex: auto; min-width: 0; }
   .exit:not(.exit--best) { padding: 0; width: 44px; flex: none; }
-  .exit:not(.exit--best) .exit__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .exit--best[hidden] + .exit { width: auto; padding: 9px 14px; flex: 1 1 auto; }
-  .exit--best[hidden] + .exit .exit__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .tool #sound-label, .tool #motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .exit:not(.exit--best, .exit--best[hidden] + .exit) .exit__label, .tool #sound-label, .tool #motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .exit--best[hidden] + .exit { width: auto; padding: 9px 14px; flex: auto; justify-content: flex-start; }
+  /* Home keeps the first place, its house where it was: the closest page, found by the script after the first
+     paint, appears beside it instead of pushing it along the row (a layout shift, measured in docs/MEASURED.md). */
+  .exit--best + .exit { order: -1; }
   .tool { padding: 8px 13px; }
   .theatre { padding-top: 14px; gap: 16px; }
   .exit-sign { top: 8px; right: 8px; min-width: 56px; padding: 5px 9px 6px; }
