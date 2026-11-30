@@ -397,7 +397,20 @@
   "a11y": {
     "skipToContent": "Skip to content"
   },
-  "telegraph": {},
+  "telegraph": {
+    "title": "The telegraph key",
+    "how": "Tap a page's name in Morse and the ghost light answers. Hold for a dash, tap for a dot; pause to end a letter, longer to send.",
+    "key": "Morse key",
+    "crib": "Crib card",
+    "type": "Or type the letters",
+    "send": "Send",
+    "door": "The stage door to {page} is open →",
+    "back": "{word}. The ghost light taps it back: {code}",
+    "sos": "S-O-S. The ghost light answers with the way out, once more.",
+    "none": "{word}: no such page here, says the light, as kindly as a light can. Try {words}.",
+    "garbled": "{word}: some letters got lost on the line. A tap is a dot, a hold a dash.",
+    "beat": "(Someone taps {tapped} on the station's old key. The ghost light, glad of the company, taps it back.)"
+  },
   "ticket": {
     "button": "Keep your ticket stub",
     "admit": "ADMIT ONE",
@@ -405,7 +418,27 @@
     "seat": "ROW {row} · SEAT {seat}",
     "saved": "Your ticket stub is on its way to your downloads."
   },
-  "prompter": {},
+  "prompter": {
+    "title": "Line!",
+    "intro": "Every understudy dries sooner or later. Tonight you're in the prompt corner.",
+    "start": "Prompt the understudy",
+    "dryDir": "(The understudy stops mid-line. It has forgotten where the exit leads, and looks to the prompt corner.)",
+    "dryLine": "The way out is… is… Line?",
+    "blank": "The way out is",
+    "label": "The address of the way out",
+    "go": "Prompt",
+    "tell": "Tell me",
+    "wrong": "Not that one. It's one of: {doors}.",
+    "other": "{typed} is a real door, but not tonight's way out. It's one of: {doors}.",
+    "clue": "It starts /{first} and has {n} letters.",
+    "clueHome": "It's the shortest address there is.",
+    "right": "Word-perfect. “The way out is {way}.”",
+    "close": "Close enough: {typed} for {way}. The understudy takes it, gratefully.",
+    "told": "The prompt corner reads it out: {way}. It happens every night.",
+    "take": "Take the way out: {page} →",
+    "lineDir": "(From the prompt corner, the line comes back in a whisper.)",
+    "lineSay": "The way out is {promptWay}. I knew that. I was testing you."
+  },
   "secretHints": {
     "skull": "Alas, poor someone. A prince once held him.",
     "bear": "A stage direction: exit, pursued by…",

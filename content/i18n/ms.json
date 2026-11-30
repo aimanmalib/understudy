@@ -397,7 +397,20 @@
   "a11y": {
     "skipToContent": "Langkau ke kandungan"
   },
-  "telegraph": {},
+  "telegraph": {
+    "title": "Kunci telegraf",
+    "how": "Ketuk nama sebuah halaman dalam kod Morse dan lampu hantu akan menjawab. Tekan lama untuk sengkang, ketuk sekejap untuk titik; berhenti untuk menamatkan huruf, lebih lama untuk menghantar.",
+    "key": "Kunci Morse",
+    "crib": "Kad rujukan",
+    "type": "Atau taip hurufnya",
+    "send": "Hantar",
+    "door": "Pintu pentas ke {page} sudah terbuka →",
+    "back": "{word}. Lampu hantu mengetuknya kembali: {code}",
+    "sos": "S-O-S. Lampu hantu menjawab dengan jalan keluar, sekali lagi.",
+    "none": "{word}: tiada halaman begitu di sini, kata lampu itu, selembut yang mampu. Cuba {words}.",
+    "garbled": "{word}: ada huruf yang hilang dalam talian. Ketuk untuk titik, tekan lama untuk sengkang.",
+    "beat": "(Seseorang mengetuk {tapped} pada kunci lama stesen itu. Lampu hantu, gembira ada teman, mengetuknya kembali.)"
+  },
   "ticket": {
     "button": "Simpan keratan tiket",
     "admit": "MASUK SEORANG",
@@ -405,7 +418,27 @@
     "seat": "BARIS {row} · KERUSI {seat}",
     "saved": "Keratan tiket anda sedang dimuat turun."
   },
-  "prompter": {},
+  "prompter": {
+    "title": "Dialog!",
+    "intro": "Setiap pelakon ganti pasti terlupa dialog, lambat-laun. Malam ini anda di sudut pembisik.",
+    "start": "Bisikkan dialognya",
+    "dryDir": "(Pelakon ganti terhenti di tengah dialog. Ia terlupa ke mana pintu keluar menuju, lalu menoleh ke sudut pembisik.)",
+    "dryLine": "Jalan keluarnya ialah… ialah… Dialog?",
+    "blank": "Jalan keluarnya ialah",
+    "label": "Alamat jalan keluar",
+    "go": "Bisik",
+    "tell": "Beritahu saya",
+    "wrong": "Bukan yang itu. Ia salah satu daripada: {doors}.",
+    "other": "{typed} memang pintu sebenar, tetapi bukan jalan keluar malam ini. Ia salah satu daripada: {doors}.",
+    "clue": "Ia bermula dengan /{first} dan ada {n} huruf.",
+    "clueHome": "Ia alamat paling pendek yang ada.",
+    "right": "Tepat sekali. “Jalan keluarnya ialah {way}.”",
+    "close": "Cukup dekat: {typed} untuk {way}. Pelakon ganti menerimanya dengan penuh syukur.",
+    "told": "Sudut pembisik membacanya dengan kuat: {way}. Perkara biasa setiap malam.",
+    "take": "Ambil jalan keluar: {page} →",
+    "lineDir": "(Dari sudut pembisik, dialog itu kembali dalam bisikan.)",
+    "lineSay": "Jalan keluarnya ialah {promptWay}. Saya tahu. Saya cuma menguji anda."
+  },
   "secretHints": {
     "skull": "Aduhai, kasihan si dia. Seorang putera pernah memegangnya.",
     "bear": "Arahan pentas: keluar, dikejar oleh…",
