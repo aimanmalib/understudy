@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diagnose, prepare } from '../../src/diagnose.js';
-import { editDistance, describeEdit, alsoClose } from '../../src/match.js';
+import { editDistance, describeEdit, alsoClose, within, closeness } from '../../src/match.js';
 import { closePages } from '../../src/pages.js';
 import { contentData, readJson } from './load.js';
 
@@ -69,7 +69,7 @@ test('malformed and hostile input never throws', () => {
 });
 
 test('a typo that could be more than one page offers the others that are just as close', () => {
-  const also = (p) => { const v = diagnose(p, ctx); return [v.best, v.also]; };
+  const also = (p) => { const v = diagnose(p, ctx); return [v.best, v.also.map((o) => o.path)]; };
   assert.deepEqual(also('/shoe'), ['/shows', ['/tickets']]); // one letter from "show" and from "shop"
   assert.deepEqual(also('/teams'), ['/cast', ['/notes']]); // "team" and "terms"
   assert.deepEqual(also('/team-blog'), ['/cast', ['/notes']]); // two words, two pages
@@ -78,7 +78,8 @@ test('a typo that could be more than one page offers the others that are just as
   assert.deepEqual(also('/cost'), ['/tickets', []]); // a word for the price, not a typo of "cast"
   for (const c of cases) {
     const v = diagnose(c.path, ctx);
-    assert.ok(v.also.length <= 2 && !v.also.includes(v.best) && !v.also.includes('/'), c.path);
+    const paths = v.also.map((o) => o.path);
+    assert.ok(paths.length <= 2 && !paths.includes(v.best) && !paths.includes('/'), c.path);
   }
   assert.deepEqual(alsoClose('zzzz', ctx.candidates, null), []);
 });
@@ -100,4 +101,38 @@ test('a typo in one word of a longer address still finds the page', () => {
   assert.deepEqual(read('/old-blgo'), ['typoWord', '/notes', 'blog']); // four letters: only a swap counts
   assert.deepEqual(read('/the-lost-libretto'), ['unknown', null, undefined]); // "lost" is not a typo of cast, cost or post
   for (const w of readJson('content/site.json').getLostWords) assert.notEqual(diagnose(`/${w}`, ctx).kind, 'typoWord', w);
+});
+
+test('on a tie, a page\'s own name beats another page\'s other name: /cst is the cast, "cost" only also close', () => {
+  assert.equal(within('cst', ctx.candidates)[0].path, '/cast');
+  const v = diagnose('/cst', ctx);
+  assert.equal(v.kind, 'typo');
+  assert.equal(v.best, '/cast');
+  assert.deepEqual(v.also, [{ path: '/tickets', word: 'cost', reason: 'letter' }]);
+});
+
+test('every "Also close" page comes with the word it is close to and a reason in plain words', () => {
+  const read = (p) => diagnose(p, ctx).also;
+  assert.deepEqual(read('/shoe'), [{ path: '/tickets', word: 'shop', reason: 'letter' }]);
+  assert.deepEqual(read('/teams'), [{ path: '/notes', word: 'terms', reason: 'letter' }]);
+  assert.deepEqual(read('/team-blog'), [{ path: '/notes', word: 'blog', reason: 'alias' }]); // another name for the notes
+  assert.deepEqual(read('/team-blgo'), [{ path: '/notes', word: 'blog', reason: 'swap' }]); // a second word, misspelt
+  assert.deepEqual(read('/tickets/cast-list'), [{ path: '/cast', word: 'cast', reason: 'named' }]); // a page's own name
+  assert.deepEqual(read('/crew-shop-help').map((o) => o.path), ['/tickets', '/notes']); // at most two besides the best
+  assert.deepEqual(read('/cost'), []); // a word for the price, exactly: no second guesses
+  assert.deepEqual(read('/notes/2019/old-post'), []); // "post" is the notes again, not another page
+  assert.equal(closeness('tikcets', 'tickets'), 'swap');
+  assert.equal(closeness('tickts', 'tickets'), 'letter');
+  assert.equal(closeness('tckts', 'tickets'), 'two');
+  const reasons = Object.keys(readJson('content/i18n/en.json').curtainExit.why);
+  const probes = [...cases.map((c) => c.path), '/shoe', '/teams', '/team-blog', '/team-blgo', '/cst', '/tickets/cast-list', '/crew-shop-help', '/shop-tikets'];
+  for (const p of probes) {
+    const v = diagnose(p, ctx);
+    for (const o of v.also) {
+      assert.ok(reasons.includes(o.reason), `${p}: ${o.reason}`);
+      assert.ok(o.word && o.path !== v.best && o.path !== '/', p);
+      // Never further off than the best match: a typo's others are the same number of edits away.
+      if (v.kind === 'typo') assert.ok(editDistance(v.info.seg.toLowerCase(), o.word) <= editDistance(v.info.seg.toLowerCase(), v.info.target), p);
+    }
+  }
 });
