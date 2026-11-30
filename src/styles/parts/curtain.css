@@ -46,6 +46,7 @@
    paints before it). Every other navigation has no named part and nothing animated: it changes at once, as before. */
 @view-transition { navigation: auto; }
 .door-curtain { view-transition-name: door-curtain; }
+::view-transition-group(root) { animation: none; }
 ::view-transition-old(root) { display: none; }
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(door-curtain) { animation: door-rise .6s cubic-bezier(.5, 0, .2, 1) .1s both; }
