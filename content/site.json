@@ -7,5 +7,6 @@
   "storageKey": "understudy.v1",
   "maxRemembered": 10,
   "suggestions": ["/tickts", "/shoe", "/Cast", "/notes/2019/old-post", "/our-pricing-plans", "/wp-admin", "/asdfgh", "/418", "/404"],
+  "rolePaths": ["/our-pricing-plans", "/blog/my-first-post", "/login", "/shop", "/about-us", "/contact", "/help", "/careers", "/events", "/lantern-room", "/12345", "/wp-admin", "/asdfgh", "/test", "/404", "/this-page-does-not-exist", "/deep/lost/page"],
   "getLostWords": ["the-velvet-ledger", "midnight-matinee", "lantern-rehearsal", "page-417", "trapdoor-quarterly", "dusty-encore", "fog-machine-pricing", "the-lost-libretto", "balcony-seat-9", "unwritten-overture"]
 }

@@ -53,6 +53,13 @@ export function wireTools({ i18n, memory, state, verdict, costume, best, signal,
     }
   });
 
+  // ---- Leaving by any link on the page goes through the stage door: the next real page says so (pages.js).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.origin !== location.origin) return;
+    memory.set('door', { path: clip(verdict.path || location.pathname, 60), at: Date.now() });
+  });
+
   // ---- Leave the tab during the show and its title keeps the broadcast going; come back and it says the show.
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.open && !state.pulled) document.title = t('titles.away');

@@ -107,5 +107,10 @@ export function createCallboard({ i18n, $ }) {
     render() {
       if (started) render();
     },
+    /** The newest note in the reader's language (the cast's own until visitors pin some), for the show. */
+    newestText() {
+      const [tpl, w] = phrases.seed[0];
+      return sayNote(t, notes[0] || { t: tpl, w });
+    },
   };
 }

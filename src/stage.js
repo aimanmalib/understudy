@@ -12,7 +12,7 @@ import { createPromptBook } from './prompt-book.js';
 import { createSignal } from './signal.js';
 import { wireTools, canShare } from './stage-tools.js';
 import { wireExtras } from './stage-extras.js';
-import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
+import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, NOTE_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
 export function startStage({ i18n, memory, sound, data, site }) {
   const ctx = prepare(data);
@@ -43,7 +43,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
     return t(`why.${verdict.kind}`, info);
   }
 
-  const book = createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound });
+  const book = createPromptBook({ i18n, state, costume, visit, offline, best, pageName, whyText, sound, noteText: () => board.newestText() });
   const { model, renderScript, revealAll, bookCue } = book;
   const signal = createSignal({ stage, best, sound });
 
@@ -55,6 +55,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
       if (!state.open) return;
       remember('signal');
       signal.start();
+      // From the second visit, the call board joins the show: a note left by someone lost here before.
+      if (visit >= 2) setTimeout(() => remember('note'), NOTE_AFTER_MS);
     }, (prefersReducedMotion() ? 0 : left * step) + SIGNAL_AFTER_MS);
   }
 
@@ -259,16 +261,19 @@ export function startStage({ i18n, memory, sound, data, site }) {
     }));
     if (prefersReducedMotion() || !svg || !eyes.length) return;
     let frame = 0;
-    window.addEventListener('pointermove', (e) => {
+    const look = (x, y) => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         const r = svg.getBoundingClientRect();
-        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width * 0.53)) / (r.width / 2)));
-        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.35)) / (r.height / 2)));
+        const dx = Math.max(-1, Math.min(1, (x - (r.left + r.width * 0.53)) / (r.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (y - (r.top + r.height * 0.35)) / (r.height / 2)));
         for (const eye of eyes) eye.el.setAttribute('transform', `translate(${(dx * eye.reach).toFixed(1)} ${(dy * eye.reach * 0.75).toFixed(1)})`);
       });
-    }, { passive: true });
+    };
+    window.addEventListener('pointermove', (e) => look(e.clientX, e.clientY), { passive: true });
+    // Keyboard visitors are watched too: the eyes follow whatever has focus.
+    document.addEventListener('focusin', (e) => { const r = e.target.getBoundingClientRect?.(); if (r) look(r.left + r.width / 2, r.top + r.height / 2); });
     const blink = () => {
       for (const eye of eyes) eye.el.setAttribute('ry', String(eye.ry * 0.15));
       setTimeout(() => { for (const eye of eyes) eye.el.setAttribute('ry', eye.ry); }, 140);
@@ -321,7 +326,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
   if (state.open) dress();
   else dressSoon();
   liven();
-  const extras = wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock });
+  const extras = wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock, signal });
   const setLights = (...levels) => {
     ['fader-house', 'fader-spot', 'fader-ghost'].forEach((id, i) => { $(id).value = String(Math.max(0, Math.min(100, Math.round((Number(levels[i]) || 0) / 5) * 5))); });
     applyLights();

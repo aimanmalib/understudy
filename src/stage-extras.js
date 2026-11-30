@@ -6,7 +6,7 @@
 import { $, prefersReducedMotion } from './stage-kit.js';
 import { clip } from './text.js';
 
-export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock }) {
+export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, remember, model, bookCue, knock, signal }) {
   const t = i18n.t;
 
   // ---- Before the show: a whisper through the curtain seam. The understudy already knows which page you wanted.
@@ -62,6 +62,12 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || /^(input|textarea|select)$/i.test(e.target?.tagName || '')) return;
     typed = (typed + e.key.toLowerCase()).slice(-3);
+    // SOS: the ghost light answers the only way it knows, with the way out once more.
+    if (typed === 'sos' && state.open) {
+      signal.again();
+      remember('sos');
+      return;
+    }
     if (typed !== 'boo' || !state.open) return;
     stage.classList.remove('is-booed');
     void stage.getBoundingClientRect();
@@ -69,6 +75,25 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
     setTimeout(() => stage.classList.remove('is-booed'), 700);
     remember('boo');
   });
+
+  // Too much attention: poke the understudy five times in three seconds and it jumps out of its skin.
+  let pokes = [];
+  $('actor').addEventListener('click', () => {
+    if (!state.open) return;
+    const now = Date.now();
+    pokes = [...pokes.filter((at) => now - at < 3000), now];
+    if (pokes.length < 5) return;
+    pokes = [];
+    stage.classList.remove('is-booed');
+    void stage.getBoundingClientRect();
+    stage.classList.add('is-booed');
+    setTimeout(() => stage.classList.remove('is-booed'), 700);
+    remember('poked');
+  });
+
+  // The network goes down mid-show: every light dies but the ghost light (its own battery), and the show goes on.
+  window.addEventListener('offline', () => { stage.classList.add('is-power-cut'); remember('powerCut'); });
+  window.addEventListener('online', () => { stage.classList.remove('is-power-cut'); remember('powerBack'); });
 
   // A click: the moon hanging backstage is cardboard too.
   $('moon-body').addEventListener('click', () => {

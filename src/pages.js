@@ -48,13 +48,24 @@ export function closePages(query, routes, synonyms, candidates) {
   return routes.map((r) => r.path).filter((p) => hits.has(p));
 }
 
-function markProgramme(i18n, memory) {
+function markProgramme(i18n, memory, site) {
   const roles = document.querySelectorAll('.roles li');
   const box = document.getElementById('secret-roles');
   if (!roles.length || !box) return;
   const seen = memory.load().seen;
   roles.forEach((li, i) => {
     li.querySelector('.seen-badge')?.remove();
+    // An address that plays this role, so the whole repertoire is a click away (and every one of them is a 404).
+    li.querySelector('.role-try')?.remove();
+    const path = site?.rolePaths?.[i];
+    if (path) {
+      const tryIt = document.createElement('span');
+      tryIt.className = 'role-try';
+      const link = Object.assign(document.createElement('a'), { href: path });
+      link.append(Object.assign(document.createElement('code'), { textContent: path }));
+      tryIt.append(`${i18n.t('stage.tryIt')} `, link);
+      li.append(tryIt);
+    }
     if (!seen.includes(ORDINARY_ROLES[i])) return;
     const badge = document.createElement('span');
     badge.className = 'seen-badge';
@@ -119,13 +130,28 @@ function homeNotes(i18n) {
   });
 }
 
+// Left the 404 by one of its links? Then you came through the stage door, and the page says so (once).
+function arrival(i18n, memory) {
+  const from = memory?.load().door;
+  if (from) memory.set('door', null);
+  const main = document.getElementById('main');
+  if (!main || !from || !(Date.now() - from.at < 120_000)) return;
+  const line = Object.assign(document.createElement('p'), { className: 'arrival' });
+  line.setAttribute('role', 'status');
+  const render = () => { line.textContent = i18n.t('stage.arrival', { path: from.path.slice(0, 60) }); };
+  render();
+  i18n.onChange(render);
+  main.prepend(line);
+}
+
 export function startPage({ i18n, site, data, memory }) {
   liveHero();
   homeNotes(i18n);
+  arrival(i18n, memory);
   if (memory) {
-    markProgramme(i18n, memory);
-    i18n.onChange(() => markProgramme(i18n, memory));
-    document.addEventListener('memory:forgotten', () => markProgramme(i18n, memory));
+    markProgramme(i18n, memory, site);
+    i18n.onChange(() => markProgramme(i18n, memory, site));
+    document.addEventListener('memory:forgotten', () => markProgramme(i18n, memory, site));
   }
   const getLost = document.getElementById('get-lost');
   if (getLost) {

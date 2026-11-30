@@ -83,3 +83,8 @@
 .foot__built { margin: 4px 0; }
 .foot__forget { margin: 4px 0; }
 .foot__done { margin-left: 8px; color: var(--bone); }
+/* Arriving on a real page from the 404, through the stage door. */
+.arrival { margin: 0 0 20px; padding: 10px 14px; border-left: 3px solid var(--phosphor); background: rgba(15, 44, 27, .55); color: var(--bone); font: italic 1rem/1.5 var(--serif); }
+/* On the programme: an address that plays each role. */
+.role-try { display: block; margin-top: 2px; color: var(--bone-dim); font-size: .92rem; }
+.role-try a { display: inline-block; padding: 2px 0; }

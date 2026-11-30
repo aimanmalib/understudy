@@ -133,7 +133,9 @@
     "psstAny": "Psst. Saya tahu setiap halaman yang tiada di sini. Ketuk tiga kali.",
     "lostAgain": "Sesat lagi",
     "moreBelow": "Meja lampu dan papan notis di bawah",
-    "psst2": "Psst. Masih di situ? Tiga ketukan, dan tirai naik."
+    "psst2": "Psst. Masih di situ? Tiga ketukan, dan tirai naik.",
+    "arrival": "Anda keluar melalui pintu pentas dari {path}. Di belakang anda, pelakon ganti tunduk hormat.",
+    "tryIt": "Cuba:"
   },
   "script": {
     "act": "SIARAN TERAKHIR. BABAK I, ADEGAN 404.",
@@ -173,7 +175,14 @@
     "idleDir": "(Pelakon ganti melihat jam poket yang dia tak ada.)",
     "idleLine": "Masih di sini? Pintu keluar ada di situ, bercahaya. Tak perlu tergesa-gesa.",
     "signalDir": "(Lampu hantu mula berkelip, dan bukan sesuka hati: titik dan sengkang, cara stesen itu menamatkan siarannya. Ia mengeja {code}.)",
-    "signalLine": "Ia menghantar itu setiap malam sejak siaran terakhir. Hanya satu perkara: jalan keluar."
+    "signalLine": "Ia menghantar itu setiap malam sejak siaran terakhir. Hanya satu perkara: jalan keluar.",
+    "noteDir": "(Sekeping nota tercabut dari papan notis dan melayang ke pentas. Seseorang yang pernah sesat di sini menulis: “{note}”)",
+    "noteLine": "Itu ditinggalkan untuk anda. Lekatkan satu untuk orang seterusnya, kalau mahu: papan notis ada di bawah.",
+    "sosDir": "(Seseorang mengetuk S-O-S. Lampu hantu menjawab dengan satu-satunya cara yang ia tahu: jalan keluar, sekali lagi.)",
+    "pokedDir": "(Dicucuk lima kali, pelakon ganti melompat terkejut, dan hampir tercabut kostumnya.)",
+    "pokedLine": "Tolong beri ruang. Saya sedang bekerja.",
+    "powerCut": "(Rangkaian terputus. Semua lampu teater padam kecuali lampu hantu, yang berbateri sendiri. Persembahan diteruskan: ia tidak pernah perlukan rangkaian.)",
+    "powerBack": "(Rangkaian kembali. Lampu menyala semula, sedikit malu.)"
   },
   "costumes": {
     "pricing": "halaman harga",

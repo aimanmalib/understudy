@@ -166,3 +166,7 @@
 .morse i.on, .morse__letter.on { opacity: 1; }
 .morse__letter { opacity: 0; }
 .morse__letter.now { color: #8a1426; }
+/* The network went down mid-show: every light dies but the ghost light, which has its own battery. */
+.is-power-cut .spot, .is-power-cut .house-wash { opacity: 0; }
+.is-power-cut .onair__box { fill: #2a1114; stroke: #4b2227; }
+.is-power-cut .onair__text { fill: #6c393d; }

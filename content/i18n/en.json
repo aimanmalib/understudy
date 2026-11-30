@@ -133,7 +133,9 @@
     "psstAny": "Psst. I know every page that isn't here. Knock three times.",
     "lostAgain": "Get lost again",
     "moreBelow": "The lighting desk and the call board are below",
-    "psst2": "Psst. Still there? Three knocks, and the curtain goes up."
+    "psst2": "Psst. Still there? Three knocks, and the curtain goes up.",
+    "arrival": "You came through the stage door from {path}. Behind you, the understudy takes a bow.",
+    "tryIt": "Try it:"
   },
   "script": {
     "act": "THE LAST TRANSMISSION. ACT I, SCENE 404.",
@@ -173,7 +175,14 @@
     "idleDir": "(The understudy checks a pocket watch it doesn't have.)",
     "idleLine": "Still here? The exit is just there, glowing. No rush.",
     "signalDir": "(The ghost light starts to flicker, and not at random: dots and dashes, the way the station signed off. It spells {code}.)",
-    "signalLine": "It's sent that every night since the last transmission. Only ever one thing: the way out."
+    "signalLine": "It's sent that every night since the last transmission. Only ever one thing: the way out.",
+    "noteDir": "(A note slips off the call board and drifts onto the stage. Someone who got lost here before wrote: “{note}”)",
+    "noteLine": "They left that for you. Pin one for the next person, if you like: the call board is below.",
+    "sosDir": "(Someone taps out S-O-S. The ghost light answers the only way it knows: with the way out, once more.)",
+    "pokedDir": "(Poked five times, the understudy jumps out of its skin, and very nearly out of the costume.)",
+    "pokedLine": "Personal space, please. I'm working.",
+    "powerCut": "(The network goes down. Every light in the theatre dies but the ghost light, which runs on its own battery. The show goes on: it never needed the network.)",
+    "powerBack": "(The network comes back. The lights come up again, a little embarrassed.)"
   },
   "costumes": {
     "pricing": "pricing page",
