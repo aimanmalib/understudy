@@ -289,6 +289,9 @@ docs/         decisions/, MEASURED.md, media/
   to the Haunted world from the brief released at kickoff, and wrote the code, the tests, the page copy, the Malay
   and Hindi translations, the drawings (as SVG code) and this README. Commits are spread across the event; the first
   code arrived in one batch of four commits about half an hour after kickoff.
+- On the last morning, Claude Code also read the public repositories of other entries and the event's participant chat
+  to find what this one lacked, and ran several sub-agents in parallel to build the games in the wings (decision
+  0006 lists what was taken and what was left out).
 - **ElevenLabs** (a voice clone of the author, made by the author) reads the narration of the optional 60-second
   screen recording. The recording itself is the live site in a real browser.
 - No AI runs on the live site. Every line the understudy says comes from files in `content/`; with sound on, the

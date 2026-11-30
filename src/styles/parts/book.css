@@ -92,6 +92,9 @@
 .curtain-call__title { margin: 0 0 8px; font: 400 1.2rem/1.3 var(--display); }
 .curtain-call__list { margin: 0; padding-left: 1.2em; font: .92rem/1.6 var(--sans); }
 .curtain-call__list code { background: #e9dfc8; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+/* Souvenirs: share tonight's show and keep the ticket stub, under their own heading like the desk and the call board. */
+.souvenirs__title { margin: 16px 0 4px; font: 800 .82rem/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--cue); }
+.souvenirs__title[hidden] { display: none; }
 /* Share tonight's show: under the repertoire, with what happened (copied, or why not) beside it. */
 .share { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .share[hidden] { display: none; }

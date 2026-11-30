@@ -429,6 +429,7 @@
   "plays": { "title": "Permainan di sayap pentas" },
   "hunt": {},
   "share": {
+    "title": "Cenderamata",
     "button": "Kongsi persembahan malam ini",
     "text": "Saya sesat di {path}, jadi pelakon ganti naik pentas sebagai {costume} kadbod. Kemudian lampu hantu mengeja {word} dalam kod Morse.",
     "plain": "Saya sesat di sini, dan pelakon ganti tetap naik pentas.",

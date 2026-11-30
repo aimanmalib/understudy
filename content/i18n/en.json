@@ -429,6 +429,7 @@
   "plays": { "title": "Games in the wings" },
   "hunt": {},
   "share": {
+    "title": "Souvenirs",
     "button": "Share tonight's show",
     "text": "I got lost at {path}, so the understudy went on as a cardboard {costume}. Then the ghost light spelled {word} in Morse.",
     "plain": "I got lost here, and the understudy went on anyway.",
