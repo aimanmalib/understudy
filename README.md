@@ -174,8 +174,9 @@ answer 200.
 - Every other address falls through to `location / { return 404; }`, and `error_page 404 /404.html;` serves the
   theatre with the 404 status kept. `location = /404.html { internal; }` means asking for `/404.html` directly is a
   404 too, never a 200 copy of the error page.
-- Assets live under `/assets/` with hashed names, so a missing asset is also a plain 404, and the 404 page loads its
-  CSS, JS and fonts from absolute paths that work at any depth (`/deep/lost/page`).
+- Assets live under `/assets/` with hashed names. A missing asset answers 404 like any other address (with the
+  theatre, so someone who types one still gets help), and the 404 page loads its CSS, JS and fonts from absolute
+  paths that work at any depth (`/deep/lost/page`).
 - `server.js` repeats the same rules for `npm start`; the service worker passes the network's 404 through untouched.
 
 ```sh
