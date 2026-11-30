@@ -341,7 +341,7 @@
     "steps": [
       "The server answers every missing address with status 404 and this theatre.",
       "The page reads the address and works out what most likely went wrong: a missing letter, a swapped pair, a stray bracket from a chat message, a robot looking for WordPress.",
-      "It finds the closest real page and puts it on the first screen as the way out.",
+      "It finds the closest real page and puts it on the first screen as the way out. If a typo could mean two pages, both are offered.",
       "Then the understudy dresses up as the page you wanted, in cardboard, and performs it. Pull the costume off and the plain 404 is underneath."
     ],
     "whyTitle": "Why a ghost light",
@@ -355,7 +355,7 @@
     "statusTitle": "Status codes",
     "status": "Real pages answer 200. Every missing address answers 404, including /404 itself. Addresses with a trailing slash or .html on a real page redirect once with 301.",
     "worldTitle": "The Last Transmission",
-    "world": "Built for the Haunted world of the 404 Hackathon, whose brief is The Last Transmission: a missing address is the last frequency of a station that went silent; build its receiver, recover a fragment of the final broadcast, and find a working way home. Here the station is a theatre that broadcast its plays live until the night it went dark. The stage is the receiver, the understudy's performance is the fragment of the final broadcast, and the one signal that still remembers the way back is the EXIT sign over the stage door."
+    "world": "Built for the Haunted world of the 404 Hackathon, whose brief is The Last Transmission: a missing address is the last frequency of a station that went silent; build its receiver, recover a fragment of the final broadcast, and find a working way home. Here the station is a theatre that broadcast its plays live until the night it went dark. The stage is the receiver, the understudy's performance is the fragment of the final broadcast, and the one signal that still remembers the way back is the ghost light itself: after the show it flickers the way out in Morse code, the way the station signed off, while the EXIT sign glows over the stage door."
   },
   "searchPage": {
     "title": "Search the theatre",

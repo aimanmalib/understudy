@@ -341,7 +341,7 @@
     "steps": [
       "Pelayan menjawab setiap alamat yang hilang dengan status 404 dan teater ini.",
       "Halaman membaca alamat itu dan meneka apa yang paling mungkin salah: huruf tertinggal, dua huruf bertukar, kurungan tersesat daripada mesej sembang, robot yang mencari WordPress.",
-      "Ia mencari halaman sebenar yang paling hampir dan meletakkannya di skrin pertama sebagai jalan keluar.",
+      "Ia mencari halaman sebenar yang paling hampir dan meletakkannya di skrin pertama sebagai jalan keluar. Jika satu salah taip boleh bermaksud dua halaman, kedua-duanya ditawarkan.",
       "Kemudian pelakon ganti memakai kostum halaman yang anda mahu, daripada kadbod, dan melakonkannya. Tarik kostum itu, dan 404 yang biasa ada di bawahnya."
     ],
     "whyTitle": "Kenapa lampu hantu",
@@ -355,7 +355,7 @@
     "statusTitle": "Kod status",
     "status": "Halaman sebenar menjawab 200. Setiap alamat yang hilang menjawab 404, termasuk /404 sendiri. Alamat halaman sebenar yang berakhir dengan garis condong atau .html dialih sekali dengan 301.",
     "worldTitle": "The Last Transmission",
-    "world": "Dibina untuk dunia Haunted dalam 404 Hackathon, yang briefnya The Last Transmission: alamat yang hilang ialah frekuensi terakhir sebuah stesen yang senyap; bina penerimanya, pulihkan secebis siaran terakhir, dan temui jalan pulang. Di sini stesen itu ialah teater yang menyiarkan dramanya secara langsung sehingga malam ia gelap. Pentas ialah penerimanya, lakonan pelakon ganti ialah cebisan siaran terakhir, dan satu isyarat yang masih ingat jalan pulang ialah papan KELUAR di atas pintu pentas."
+    "world": "Dibina untuk dunia Haunted dalam 404 Hackathon, yang briefnya The Last Transmission: alamat yang hilang ialah frekuensi terakhir sebuah stesen yang senyap; bina penerimanya, pulihkan secebis siaran terakhir, dan temui jalan pulang. Di sini stesen itu ialah teater yang menyiarkan dramanya secara langsung sehingga malam ia gelap. Pentas ialah penerimanya, lakonan pelakon ganti ialah cebisan siaran terakhir, dan satu isyarat yang masih ingat jalan pulang ialah lampu hantu itu sendiri: selepas persembahan ia mengelipkan jalan keluar dalam kod Morse, cara stesen itu menamatkan siarannya, sementara papan KELUAR bercahaya di atas pintu pentas."
   },
   "searchPage": {
     "title": "Cari dalam teater",
