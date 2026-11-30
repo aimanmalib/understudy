@@ -65,9 +65,9 @@ way home. The original place invented inside it:
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
 | Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 35 roles, 18 secret; the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
-| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…" |
+| Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
-| Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk, the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "share tonight's show…", "the network goes down…" |
+| Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
 | Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 100, Accessibility 100 (mobile and desktop); the ways out on screen in 1.7 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
 ## The judge's visit, in about a minute
@@ -87,18 +87,24 @@ way home. The original place invented inside it:
 3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
 4. Play with the **lighting desk** in the prompt book: three faders for the house lights, the spotlight and the ghost
    light (keyboard: Tab to a fader, then the arrow keys). Bring the house lights up and look at the seats.
-5. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
+5. Below the lighting desk, **Games in the wings** have opened (a slip on the stage invites you to the first):
+   **Find the understudy** (the house goes dark and it hides; look for it with a follow-spot, by pointer, finger or
+   arrow keys), the **telegraph key** (tap a page in Morse, or type it, and its stage door opens), **Line!** (the
+   understudy forgets its way out; prompt it, a near miss counts) and **today's house** (lost visitors today,
+   counting you).
+6. Get lost again. The second visit tonight opens straight away, the third tears the cardboard, the fourth hands you
    a marker (a search box: "you write the scene"), the fifth is a curtain call of every address you lost tonight and
    where each one leads. The prompt book counts the roles you've seen (35 in all, 18 of them secret), and
    [/shows](https://understudy.sasateguh.com/shows) ticks them off. **Get lost again** picks another missing address.
-6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab and its
+7. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab and its
    title says "Still on air… come back"; come back after a few seconds and the understudy was rehearsing someone
    else's page.
-7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor. From your second
+8. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor. From your second
    visit, a note pinned by someone lost here before drifts onto the stage during the show.
-8. **Keep your ticket stub** (an SVG ticket for tonight's show at your address, with its seat and the way out in
-   Morse) or **Share tonight's show**. Then leave by any link: the real page says you came through the stage door.
-9. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
+9. **Keep your ticket stub** (an SVG ticket for tonight's show at your address, with its seat, your performance
+   number and the way out in Morse) or **Share tonight's show**. Then leave by any way out: the curtain falls, rises
+   on the real page, and that page says you came through the stage door.
+10. In the console, type `understudy.help()`: the stage takes cues from there (knock, pull, lights, signal, exit).
 
 ## How it answers the score sheet
 
@@ -111,7 +117,7 @@ developers type to test a 404: status codes (`/418` is a teapot), `/null`, keybo
 **Helpfulness while lost.** The plain strip is first in the page and needs no interaction and no JavaScript. It
 names the address, explains the most likely mistake in one sentence, and puts the closest real page on the first
 screen. When a typo is just as close to two pages ("shoe" is one letter from "show" and from "shop"), the strip
-goes to the first and adds "Also close: Tickets", and the Search way out reads typos too: `/search?q=tickts` lists
+goes to the first and adds the other with the reason ("Also close: Tickets (“shop”, one letter off)"), and the Search way out reads typos too: `/search?q=tickts` lists
 Tickets as the closest page instead of "nothing matches". The diagnosis checks the address against 28 kinds of mistake, in a fixed order: missing, extra, swapped or wrong letters, also in one word of a longer address (`/cheap-tikets`); stray brackets and quotes
 copied from chat messages; wrong letter case; `.php` and `.html` endings; double slashes; paths that go deeper than
 a real page; other names for a page ("pricing" → Tickets); features this site doesn't have (login, admin, API);
@@ -134,7 +140,10 @@ second visit, a note from the call board drifts onto the stage. If the network g
 but the ghost light (it has its own battery) and the show goes on. The peeking eyes follow your pointer and your
 keyboard focus. The cardboard moon backstage is cut to tonight's real phase of the moon. A ticket stub to keep, a show
 to share, the programme links an address for every role (with a hint for each secret one), and the playbill lists the
-addresses you lost tonight and where each one leads. Synthesised
+addresses you lost tonight and where each one leads. Once the show is over, four games wait in the wings: find
+the understudy in the dark with a follow-spot, tap a page on the telegraph key, prompt the understudy's forgotten
+line, and see how many lost visitors the house has had today (your number goes on your ticket stub). Leave by any
+way out and a red curtain falls, then rises on the page you arrive at. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause, the Morse key, and the
 understudy's lines spoken on air.
 

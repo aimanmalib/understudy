@@ -27,6 +27,26 @@ const scenes = [
   ['10-search-typo', async (p) => { await p.goto(`${base}/search?q=tickts`); await p.waitForTimeout(800); }],
   ['11-pause-motion', async (p) => { await p.goto(`${base}/tickts`); await p.locator('#motion').click(); await knock(p); await p.waitForTimeout(3500); }],
   ['12-stage-door', async (p) => { await p.goto(`${base}/tickts`); await p.getByRole('link', { name: /Go to Tickets/ }).click(); await p.waitForTimeout(1500); }],
+  ['14-the-plays', async (p) => { await p.goto(`${base}/tickts`); await knock(p); await p.locator('#plays').waitFor(); await p.locator('#plays').scrollIntoViewIfNeeded(); await p.waitForTimeout(600); }],
+  ['15-find-the-understudy', async (p) => {
+    await p.goto(`${base}/tickts`); await knock(p);
+    await p.getByRole('button', { name: 'Find the understudy' }).click();
+    await p.locator('#stage.is-hunting').waitFor();
+    await p.locator('#stage').scrollIntoViewIfNeeded();
+    const b = await p.locator('#stage').boundingBox();
+    await p.mouse.move(b.x + b.width * 0.38, b.y + b.height * 0.55, { steps: 8 });
+    await p.waitForTimeout(900);
+  }],
+  ['16-telegraph', async (p) => { await p.goto(`${base}/tickts`); await knock(p); const f = p.getByLabel('Or type the letters'); await f.fill('cast'); await f.press('Enter'); await p.locator('#play-telegraph').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500); }],
+  ['17-line', async (p) => {
+    await p.goto(`${base}/tickts`); await knock(p);
+    await p.locator('#play-prompter').getByRole('button', { name: 'Prompt the understudy' }).click();
+    await p.getByLabel('The address of the way out').fill('/tickets');
+    await p.locator('#play-prompter').getByRole('button', { name: 'Prompt', exact: true }).click();
+    await p.locator('#play-prompter').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
+  }],
+  ['18-invitation', async (p) => { await p.goto(`${base}/tickts`); await knock(p); await p.locator('#invite').waitFor({ timeout: 30000 }); await p.locator('#stage').scrollIntoViewIfNeeded(); await p.waitForTimeout(800); }],
+  ['19-curtain', async (p) => { await p.goto(`${base}/tickts`); await p.waitForTimeout(1500); await p.getByRole('link', { name: /Go to Tickets/ }).click(); await p.waitForTimeout(300); }],
 ];
 for (const [name, act] of scenes) {
   const page = await fresh();
@@ -42,5 +62,11 @@ const phone = await ctx.newPage();
 await phone.goto(`${base}/tickts`);
 await phone.waitForTimeout(2200);
 await shot(phone, '13-phone-first-screen');
-await wk.close();
 console.log('13-phone-first-screen');
+await knock(phone);
+await phone.locator('#plays').waitFor();
+await phone.locator('#plays').scrollIntoViewIfNeeded();
+await phone.waitForTimeout(600);
+await shot(phone, '20-phone-plays');
+console.log('20-phone-plays');
+await wk.close();
