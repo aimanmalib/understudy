@@ -37,7 +37,9 @@ npx playwright test
 30 November 06:58 UTC) 141 runs passed, 12 were skipped where one engine cannot do the check (raw HTTP checks run once; WebKit
 on iOS has no Tab key; Playwright's Linux WebKit doesn't run the offline service worker test or fire offline events),
 and one failed: a race in the haptics test itself (the telegraph's answer scrolled the key from under the pointer),
-fixed in `94999bb` and passing in 4 of 4 runs since (that spec and the telegraph's together: 56 of 56). LIVE_RESULT
+fixed in `94999bb` and passing in 4 of 4 runs since (that spec and the telegraph's together: 56 of 56). Against the live site with `BASE_URL`, on
+the release now live (`da082ca`, 30 November 07:37 UTC): 140 runs passed, 14 were skipped (the same twelve, and
+pinning a note on the call board, which never runs against the live board, in both engines), none failed.
 
 Covered: the
 way out on the first screen, the show, keyboard only, reduced motion (no running animations), axe-core, no horizontal
@@ -65,7 +67,9 @@ suite runs against the live site with `BASE_URL`.
 
 axe-core 4.14 through `@axe-core/playwright` 4.14.0: 0 violations on the 404 in three costumes (`/tickts`, `/wp-admin`,
 `/blog/my-first-post`, after the curtain rises) and on `/`, `/shows`, `/tickets`, `/cast`, `/notes`,
-`/search?q=help`, in both engines.
+`/search?q=help`, in both engines; and in the states added on 30 November: find the understudy mid-round in every
+language, the telegraph key and Line! opened and answered, Tickets after arriving through the stage door, and the
+director's commentary on.
 
 ## Lighthouse
 
@@ -77,20 +81,28 @@ npx lighthouse@13.6.0 https://understudy.sasateguh.com/tickts --ignore-status-co
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|---|
-| `/` (live) | mobile | 100 | 100 | 100 | 100 | 0.9–1.0 s | 0 | 10–30 ms |
-| `/` (live) | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
-| `/tickts`, the live 404 itself | mobile | 100, 100 | 100 | 96 | – | 1.3–1.4 s | 0.021 | 40–50 ms |
-| `/tickts`, the live 404 itself | desktop | 100, 100 | 100 | 96 | – | 0.3 s | 0.004 | 0 ms |
+| `/` (live) | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 10 ms |
+| `/` (live) | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| `/tickts`, the live 404 itself | mobile | 99, 95 | 100 | 96 | – | 1.5–1.6 s | 0.02 | 110–240 ms |
+| `/tickts`, the live 404 itself | desktop | 100 | 100 | 96 | – | 0.3 s | 0.058 | 0 ms |
 
-The home page rows were measured on 29 November 2026 between 17:33 and 17:40 UTC (the code of commit `9bc4c6b`). The
-404 rows were measured on 30 November at 04:10 UTC on commit `0cceee7`, two runs each, with Lighthouse 13.6.0 driving
-Playwright's Chromium (`CHROME_PATH=…/ms-playwright/chromium-1255/chrome-linux64/chrome`), load average 12–15 on the
-build server, which shares its CPUs with other work.
+Measured on 30 November 2026 between 07:22 and 07:26 UTC on the live build of commit `da082ca` (the games, the curtain,
+the commentary and the rest of the day's work), with Lighthouse 13.6.0 driving Playwright's Chromium
+(`CHROME_PATH=…/ms-playwright/chromium-1255/chrome-linux64/chrome`), benchmark index 1220–1720, load average 10–24 on
+the build server, which shares its CPUs with other work. In the morning, before the games (commit `0cceee7`, load
+average 12–15), the 404 scored 100 and 100 on mobile with 40–50 ms of blocking time; the games added about 10 KB of
+script, and a busier host makes the same script look slower to Lighthouse, so the blocking time is the number to watch.
+
+A longer address shifts the page more on a phone: the strip first shows the general sentence, then the script writes
+the diagnosis, and a long diagnosis is a line or two taller. For `/tickts-lh-1796023426` (a timestamp added to the
+address) the mobile run measured a layout shift of 0.229 and Performance 81–87; for `/tickts`, 0.02. Reserving room
+for the longest diagnosis would push the knock off the first screen of a phone, which the first-screen test forbids, so
+this is left as it is and written down here.
 
 Lighthouse refuses a document whose status is 404 unless told otherwise (`ERRORED_DOCUMENT_REQUEST`);
 `--ignore-status-code` audits the real 404 anyway. Its one failing best-practices check is "errors in console": the
 browser logs "Failed to load resource: the server responded with a status of 404" for the page itself, which is the
-point of the page. SEO is not scored for the 404: it asks not to be indexed, on purpose. The 0.021 layout shift on
+point of the page. SEO is not scored for the 404: it asks not to be indexed, on purpose. The 0.02 layout shift on
 mobile is the Home button narrowing to an icon when the closest page appears beside it, which only happens when the
 script runs after the first paint. Before `--ignore-status-code` was used, the same 404 was served with status 200 by
 `scripts/serve-404-as-200.mjs` (measurement only) and scored 96–100 on mobile (4 runs) and 100 on desktop. The mobile
@@ -100,19 +112,20 @@ and the costume behind the closed curtain started being drawn when the browser i
 ## On a slow connection
 
 Chromium with the network throttled through the DevTools Protocol, cold cache, a phone-sized window (390×664), the
-live 404 (`/tickts-…`, a fresh address each run), two runs each, 30 November 2026 at 03:40 UTC (commit `1073c04`).
+live 404 (`/tickts-…`, a fresh address each run), two runs each, 30 November 2026 at 07:26 UTC (commit `da082ca`).
 Times are page time from the start of navigation (Navigation Timing; the diagnosis is the first frame where the strip
 shows it); bytes are what the document and its files transferred by the load event.
 
 | Network | First paint (the strip and the ways out) | Diagnosis on screen | Load | Transferred by load |
 |---|---|---|---|---|
-| Slow 3G (400 ms, 400 kbit/s) | 1.63–1.65 s | 2.7 s | 3.5 s | 109 KB |
-| Fast 3G (150 ms, 1.6 Mbit/s) | 0.66–0.68 s | 0.8 s | 1.1 s | 109 KB |
+| Slow 3G (400 ms, 400 kbit/s) | 1.83–1.91 s | 3.0 s | 3.8 s | 126 KB |
+| Fast 3G (150 ms, 1.6 Mbit/s) | 0.74–0.80 s | 0.9–1.0 s | 1.2 s | 126 KB |
 
-The first paint already has a way out: the strip's links are plain HTML and work before any script runs. The 109 KB
-are the page (49 KB) and both font subsets (51 KB), the cardboard lettering's included, plus headers. On 29 November the
-same measurement (by a different script, without page time) gave 1.7–1.8 s, 2.7 s, 2.7 s and 83 KB, before the
-cardboard font was counted by load.
+The first paint already has a way out: the strip's links are plain HTML and work before any script runs. The 126 KB
+are the page (65 KB) and both font subsets (51 KB), the cardboard lettering's included, plus headers. The same
+measurement at 03:40 UTC, before the games (commit `1073c04`), gave 1.63–1.65 s, 2.7 s, 3.5 s and 109 KB; on 29 November
+(by a different script, without page time) 1.7–1.8 s, 2.7 s, 2.7 s and 83 KB, before the cardboard font was counted by
+load.
 
 ## Size
 

@@ -39,7 +39,7 @@ secret), a lighting desk, and four games in the wings: find the understudy in th
 on a telegraph key, prompt its forgotten line, see today's house. Leave and a curtain falls. Three languages.
 
 Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 49 unit tests
-and 68 browser tests in two engines, zero axe violations.
+and 77 browser tests in two engines, zero axe violations.
 
 ### Full (about 525 words)
 
@@ -70,8 +70,8 @@ printed on your ticket. Leave by any way out and a red curtain falls, then rises
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
 every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 49 unit tests,
-68 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 for performance and accessibility
-on the live 404 itself, about 63 KB for the 404.
+77 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 95–100 for performance and 100 for
+accessibility on the live 404 itself, about 65 KB for the 404.
 
 ## AI tools used, and what each helped with
 

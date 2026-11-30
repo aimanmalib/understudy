@@ -70,7 +70,7 @@ way home. The original place invented inside it:
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 28 kinds of mistake; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (100 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
 | Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
-| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 100, Accessibility 100 (mobile and desktop); the ways out on screen in 1.7 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
+| Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 95–99 on mobile and 100 on desktop, Accessibility 100; the ways out on screen in 1.9 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
 ## The judge's visit, in about a minute
 
@@ -216,9 +216,9 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 | Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
-| Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile and desktop: Performance 100 · Accessibility 100 · Best practices 96 (the one failing check is the browser logging the page's own 404 status) |
+| Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile: Performance 95–99 · Accessibility 100 · Best practices 96. Desktop: 100 · 100 · 96 (the one failing check is the browser logging the page's own 404 status) |
 | First load of the 404, compressed | about 65 KB (HTML 6.7 KB, CSS 10.8 KB, JS 47.5 KB), plus about 50 KB of fonts (two subsets) |
-| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.6–1.7 s, diagnosis at 2.7 s, 109 KB by load (fonts included) |
+| On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.8–1.9 s, diagnosis at 3.0 s, 126 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
 ## Run it
