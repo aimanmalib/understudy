@@ -75,7 +75,8 @@ for the 404.
   scope and the checks. I picked this idea.
 - Claude Code (Anthropic's coding agent, model Claude Opus 5.5): during the event, fitted the idea to the Haunted
   brief and wrote the code, tests, page copy, the Malay and Hindi translations and the SVG drawings, in commits
-  spread across the event.
+  spread across the event. On the last morning it also read other entries' public repositories and the participant
+  chat to find what mine lacked, and ran several Claude Code sub-agents in parallel to build the games in the wings.
 - ElevenLabs: the narration of the 60-second screen recording is my own cloned voice (AI). The recording itself is
   the live site in a real browser.
 - No AI runs on the live site; everything the understudy says comes from files in the repository. With sound on,
