@@ -83,7 +83,7 @@ test.describe('when the house count is out of reach', () => {
     // A request the test itself cut off is reported by the browser's own network layer (Chromium: "Failed to load
     // resource: net::ERR_FAILED"), whatever the page does. Out in the world the cases below are what happens, and
     // they are silent; here, that one browser line aside, nothing.
-    const browserReport = /^console: Failed to load resource: .* @ http:\/\/[^/]+\/api\/house$/;
+    const browserReport = /^console: Failed to load resource: .* @ https?:\/\/[^/]+\/api\/house$/;
     expect(problems.filter((p) => !browserReport.test(p))).toEqual([]);
     expect(problems.length).toBeLessThanOrEqual(1);
   });
