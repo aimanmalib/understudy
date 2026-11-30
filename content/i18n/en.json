@@ -484,6 +484,23 @@
     "lights": "The lighting desk in the prompt book works these lights, and the ghost light always comes back on.",
     "house": "The house count in the prompt book is real: shows started here today, one number, nothing about you."
   },
+  "keys": {
+    "open": "Keys on this page",
+    "title": "Keys",
+    "intro": "Everything here works from the keyboard. The letter keys work anywhere on this page, except while you type in a box.",
+    "list": "This list of keys",
+    "knock": "Knock three times: the show begins",
+    "go": "Take the way out: the page you meant, or Home",
+    "motion": "Pause motion, or let it move again",
+    "commentary": "The director's commentary, on or off",
+    "escape": "During the show, pull the costume off. Here, close this list",
+    "tab": "Move between the ways out, the controls and the games",
+    "arrows": "A fader on the lighting desk, or the follow-spot in Find the understudy",
+    "space": "On the telegraph key: a short press is a dot, a long one a dash",
+    "secret": "And during the show, try a word a ghost would say.",
+    "letters": "Use the letter keys (K, G, P, C and ?)",
+    "close": "Close"
+  },
   "hunt": {
     "intro": "When the house lights go down between scenes, understudies hide. That's what they do.",
     "start": "Find the understudy",

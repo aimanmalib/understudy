@@ -23,6 +23,7 @@
    drawn from the address you typed.
 
    Cues from the console:  understudy.help()
+   Keys on the page:       press ?
    A response header:      X-Understudy
    Every word on stage:    content/ in the repository
    Source:                 {{repo}}

@@ -484,6 +484,23 @@
     "lights": "Meja lampu dalam buku skrip mengawal lampu ini, dan lampu hantu sentiasa menyala semula.",
     "house": "Kiraan penonton dalam buku skrip itu benar: persembahan yang bermula di sini hari ini, satu nombor, tiada apa-apa tentang anda."
   },
+  "keys": {
+    "open": "Kekunci di halaman ini",
+    "title": "Kekunci",
+    "intro": "Semua di sini boleh digunakan dengan papan kekunci. Kekunci huruf berfungsi di mana-mana pada halaman ini, kecuali semasa anda menaip dalam kotak.",
+    "list": "Senarai kekunci ini",
+    "knock": "Ketuk tiga kali: persembahan bermula",
+    "go": "Ikut jalan keluar: halaman yang anda maksudkan, atau Utama",
+    "motion": "Jeda gerakan, atau biarkan ia bergerak semula",
+    "commentary": "Ulasan pengarah, hidup atau mati",
+    "escape": "Semasa persembahan, tarik kostum. Di sini, tutup senarai ini",
+    "tab": "Bergerak antara jalan keluar, kawalan dan permainan",
+    "arrows": "Gelangsar di meja lampu, atau lampu sorot dalam Cari pelakon ganti",
+    "space": "Pada kunci telegraf: tekan sekejap untuk titik, tekan lama untuk sengkang",
+    "secret": "Dan semasa persembahan, cuba taip perkataan yang biasa disebut hantu.",
+    "letters": "Guna kekunci huruf (K, G, P, C dan ?)",
+    "close": "Tutup"
+  },
   "hunt": {
     "intro": "Bila lampu panggung dimalapkan antara babak, pelakon ganti akan menyorok. Memang itu kerja mereka.",
     "start": "Cari pelakon ganti",
