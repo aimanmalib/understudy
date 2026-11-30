@@ -6,7 +6,7 @@
 
 import { prefersReducedMotion } from './stage-kit.js';
 
-const GO_MS = 420; // the fall in curtain.css: the hem lands, then the browser goes (Enter waits under half a second)
+const GO_MS = 420; // the fall in curtain.css: the hem lands, then the browser goes (Enter waits 0.42 s)
 const GIVE_UP_MS = 4000; // the next page never came (offline, stopped): the curtain goes back up
 
 /** The curtain itself: decoration only, hidden from assistive technology, never in the way of a pointer. */

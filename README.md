@@ -21,6 +21,8 @@ This theatre broadcast its plays live on the radio, until the night it went dark
 on the empty stage overnight, the ghost light, and some say it is there so the theatre's ghosts can perform. Here the
 ghost is the understudy: the actor who goes on when the lead doesn't show up. It reads the address you typed, works out
 what went wrong, puts the way out on the first screen, and then goes on air as the page you wanted, in cardboard.
+After the show, four games wait in the wings: find the understudy in the dark with a follow-spot, tap a page on the
+telegraph key, prompt its forgotten line, and see how many lost visitors the house has had today.
 
 **How it answers "The Last Transmission".** The Haunted brief: a missing address is the last frequency of a station
 that went silent; build its receiver, let the visitor recover a fragment of the final broadcast, and leave a working

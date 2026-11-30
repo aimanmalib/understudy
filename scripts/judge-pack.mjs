@@ -27,7 +27,16 @@ const scenes = [
   ['10-search-typo', async (p) => { await p.goto(`${base}/search?q=tickts`); await p.waitForTimeout(800); }],
   ['11-pause-motion', async (p) => { await p.goto(`${base}/tickts`); await p.locator('#motion').click(); await knock(p); await p.waitForTimeout(3500); }],
   ['12-stage-door', async (p) => { await p.goto(`${base}/tickts`); await p.getByRole('link', { name: /Go to Tickets/ }).click(); await p.waitForTimeout(1500); }],
-  ['14-the-plays', async (p) => { await p.goto(`${base}/tickts`); await knock(p); await p.locator('#plays').waitFor(); await p.locator('#plays').scrollIntoViewIfNeeded(); await p.waitForTimeout(600); }],
+  // The plays wait below the lighting desk once the show is over: the cue at the foot of the book takes you there (until
+  // then the book follows the script, so this waits for the ghost light's Morse, which comes after the show).
+  ['14-the-plays', async (p) => {
+    await p.goto(`${base}/tickts`); await knock(p);
+    await p.locator('#morse').waitFor({ state: 'visible', timeout: 40000 }); await p.waitForTimeout(1500);
+    // A DOM click, as a visitor's: Playwright's own click scrolls the book first, and that scroll hides the cue.
+    if (await p.locator('#book-more').isVisible()) await p.evaluate(() => document.getElementById('book-more').click());
+    else await p.evaluate(() => document.getElementById('desk').scrollIntoView({ block: 'start' }));
+    await p.waitForTimeout(1200);
+  }],
   ['15-find-the-understudy', async (p) => {
     await p.goto(`${base}/tickts`); await knock(p);
     await p.getByRole('button', { name: 'Find the understudy' }).click();

@@ -33,9 +33,13 @@ below 90%).
 npx playwright test
 ```
 
-34 tests, each run in Chromium (1366×900) and iPhone 13 WebKit: 59 runs pass and 9 are skipped where one engine cannot
-do the check (raw HTTP checks run once; WebKit on iOS has no Tab key; Playwright's Linux WebKit doesn't run the
-offline service worker test or fire offline events), measured 30 November 04:15 UTC on commit `0cceee7`. Covered: the
+77 tests, each run in Chromium (1366×900) and iPhone 13 WebKit, 154 runs. On the merged build (commit `b111861`,
+30 November 06:58 UTC) 141 runs passed, 12 were skipped where one engine cannot do the check (raw HTTP checks run once; WebKit
+on iOS has no Tab key; Playwright's Linux WebKit doesn't run the offline service worker test or fire offline events),
+and one failed: a race in the haptics test itself (the telegraph's answer scrolled the key from under the pointer),
+fixed in `94999bb` and passing in 4 of 4 runs since (that spec and the telegraph's together: 56 of 56). LIVE_RESULT
+
+Covered: the
 way out on the first screen, the show, keyboard only, reduced motion (no running animations), axe-core, no horizontal
 scroll and 44 px touch targets on the phone, the three languages, return visits and the curtain call, a secret role,
 no JavaScript, offline after one visit, no console errors, no requests to other sites, the lighting desk, 360px wide,
@@ -49,7 +53,13 @@ or is left out, the page's own Pause motion switch (nothing running, remembered 
 the console cues (understudy.help(), knock, lights) and the tab title while away, a later visit's note from the call
 board drifting into the show, typing sos and poking the understudy five times, the network going down mid-show, the
 programme's link for every role and its hints for the secret ones, leaving through the stage door, and the ticket stub
-downloaded as an SVG. The same suite runs against the live site with `BASE_URL`.
+downloaded as an SVG. Added on 30 November afternoon: the four games in the wings (find the understudy by keyboard, pointer, finger and a
+held light, giving up, reduced motion, axe in every language; the telegraph key by Space and by typing, SOS, Pause
+motion stopping its answer; Line! with a near miss, a wrong answer's hint and Tell me; the house count's API and its
+number on the ticket stub), the invitation slip (and its size on a phone), the curtain at the stage door (Enter,
+modifier clicks, downloads, reduced motion, Back from the back/forward cache), the reasons beside "Also close", Escape
+inside a text box, Devanagari never letter-spaced, haptics, the /judge role and the director's commentary. The same
+suite runs against the live site with `BASE_URL`.
 
 ## Accessibility
 
@@ -110,11 +120,13 @@ cardboard font was counted by load.
 npm run build && for f in dist/404.html dist/assets/*.css dist/assets/*.js; do printf '%s %s\n' "$f" "$(gzip -9c "$f" | wc -c)"; done
 ```
 
-First load of the 404 with gzip (`npm run check`, 30 November, 04:12 UTC, commit `0cceee7`): HTML 6.5 KB, CSS 8.4 KB,
-JS 38.0 KB, 52.9 KB together (budget 54 KB; it was 40 KB until the status-code and emoji roles, the curtain whisper,
-the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the deep-address costumes took
-the page from 39.1 to 46.6 KB on the night of 29 November; on 30 November "Also close" with typo-reading search added
-0.5 KB, the Morse 1.1 KB, typos inside longer addresses 0.2 KB, and Pause motion, sharing, console cues, the call board
-inside the show, the power cut, the stage door and the ticket stub 3.9 KB). The two font subsets
+First load of the 404 with gzip (`npm run check`, 30 November, 07:05 UTC, commit `970ac30`): HTML 6.7 KB, CSS 10.8 KB,
+JS 47.5 KB, 64.9 KB together (budget 66 KB). It was 39.1 KB on the evening of 29 November; the status-code and emoji
+roles, the curtain whisper, the spoken lines, the console ghost, the call board, the secrets, the on-air tab and the
+deep-address costumes took it to 46.6 KB that night; on 30 November "Also close" with typo-reading search added 0.5 KB,
+the Morse 1.1 KB, typos inside longer addresses 0.2 KB, Pause motion, sharing, console cues, the call board inside the
+show, the power cut, the stage door and the ticket stub 3.9 KB (52.9 KB at 04:12 UTC); the four games in the wings, the
+invitation, the curtain at the stage door and the reasons beside "Also close" about 10.3 KB; haptics, the /judge role and
+the director's commentary 1.7 KB. Each raise of the budget is written down, with its reason, in `scripts/size.mjs`. The two font subsets
 add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.
