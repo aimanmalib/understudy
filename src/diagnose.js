@@ -2,7 +2,7 @@
 // Pure function: data comes in (content/*.json), a verdict comes out. The rules run in a fixed order; the first that fits wins.
 
 import { TRAILING_JUNK, slugWords, fold } from './text.js';
-import { nearest, within, describeEdit, alsoClose } from './match.js';
+import { nearest, within, describeEdit, alsoClose, closeness } from './match.js';
 
 const SELF_404 = new Set(['404', '404.html', '404.htm', '404.php', '404.aspx', 'error-404', 'error404', '404-page', 'page-404', 'not-found.html']);
 const LITERAL = new Set([
@@ -37,7 +37,7 @@ export function prepare(data) {
   const routeBySlug = new Map(routes.map((r) => [r.slug, r]));
   const synonymOf = new Map();
   const candidates = [];
-  for (const r of routes) if (r.slug) candidates.push({ word: r.slug, path: r.path, rank: r.rank });
+  for (const r of routes) if (r.slug) candidates.push({ word: r.slug, path: r.path, rank: r.rank, slug: true });
   for (const [path, words] of Object.entries(data.synonyms)) {
     if (!path.startsWith('/')) continue;
     const rank = routes.find((r) => r.path === path)?.rank ?? 99;
@@ -97,6 +97,26 @@ function nearWord(words, candidates) {
   return null;
 }
 
+/**
+ * Other pages a longer address names besides the best one, for "Also close": a word that is a page's name or another
+ * name for it ("/team-blog": the notes, for "blog"), or one letter off one (the same rule as nearWord). Never the
+ * best page or the home page, at most two: [{ path, word, reason }].
+ */
+function otherPages(words, ctx, best) {
+  const out = [];
+  const add = (path, word, reason) => {
+    if (path && path !== best && path !== '/' && out.length < 2 && !out.some((o) => o.path === path)) out.push({ path, word, reason });
+  };
+  for (const w of words) add(ctx.routeBySlug.get(w)?.path ?? ctx.synonymOf.get(w), w, ctx.routeBySlug.has(w) ? 'named' : 'alias');
+  for (const w of words) {
+    if (w.length < 4 || !/^[a-z]+$/.test(w) || ctx.synonymOf.has(w)) continue;
+    for (const c of within(w, ctx.candidates)) {
+      if (c.dist === 1 && (w.length > 4 || describeEdit(w, c.word).kind === 'transpose')) add(c.path, c.word, closeness(w, c.word, 1));
+    }
+  }
+  return out;
+}
+
 function containsBlocked(segments, blocked) {
   return segments.some((seg) => slugWords(seg).some((w) => blocked.has(fold(w))));
 }
@@ -104,7 +124,7 @@ function containsBlocked(segments, blocked) {
 /**
  * @param {string} rawPath location.pathname as the browser sent it (still percent-encoded)
  * @param {ReturnType<typeof prepare>} ctx
- * @returns {{kind: string, info: object, best: string|null, also: string[], exits: string[], path: string, segments: string[], blocked: boolean}}
+ * @returns {{kind: string, info: object, best: string|null, also: {path: string, word: string, reason: string}[], exits: string[], path: string, segments: string[], blocked: boolean}}
  */
 export function diagnose(rawPath, ctx) {
   const raw = String(rawPath || '/');
@@ -178,10 +198,12 @@ export function diagnose(rawPath, ctx) {
   }
 
   if (parts.length > 1) {
+    // The rest of a deep address may name another page too ("/team/blog"): offered under the best one.
+    const rest = parts.slice(1).flatMap((p) => slugWords(p)).map((w) => w.toLowerCase());
     const real = ctx.routeBySlug.get(head);
-    if (real) return done('deepPath', { prefix: real.path, rest: `/${rawSegments.slice(1).join('/')}` }, real.path);
+    if (real) return done('deepPath', { prefix: real.path, rest: `/${rawSegments.slice(1).join('/')}` }, real.path, otherPages(rest, ctx, real.path));
     const alias = ctx.synonymOf.get(head);
-    if (alias) return done('deepSynonym', { head: `/${typedHead}` }, alias);
+    if (alias) return done('deepSynonym', { head: `/${typedHead}` }, alias, otherPages(rest, ctx, alias));
   }
 
   const seg = head;
@@ -210,12 +232,11 @@ export function diagnose(rawPath, ctx) {
   if (synWord) {
     // "/team-blog": the first word decides, the others are offered too.
     const best = ctx.synonymOf.get(synWord);
-    const also = [...new Set(words.map((w) => ctx.synonymOf.get(w)))].filter((p) => p && p !== best && p !== '/').slice(0, 2);
-    return done('synonymWord', { seg: typedHead, word: synWord }, best, also);
+    return done('synonymWord', { seg: typedHead, word: synWord }, best, otherPages(words, ctx, best));
   }
 
   const typoWord = words.length > 1 ? nearWord(words, ctx.candidates) : null;
-  if (typoWord) return done('typoWord', { seg: typedHead, word: typoWord.word, target: typoWord.target }, typoWord.path);
+  if (typoWord) return done('typoWord', { seg: typedHead, word: typoWord.word, target: typoWord.target }, typoWord.path, otherPages(words, ctx, typoWord.path));
 
   if (isConsonantSoup(seg)) return done('mash', { seg: typedHead });
   if (parts.length > 1) return done('deepUnknown', { seg: typedHead, depth: parts.length });

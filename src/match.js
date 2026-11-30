@@ -71,32 +71,40 @@ export function within(word, candidates) {
     const prefixBonus = c.word.startsWith(w.slice(0, 2)) ? 0 : 0.5;
     out.push({ ...c, dist, score: dist + prefixBonus });
   }
-  // Ties go to the lower rank (route order), then the shorter word.
-  return out.sort((a, b) => a.score - b.score || a.rank - b.rank || a.word.length - b.word.length);
+  // Ties go to a page's own name over another page's other name ("cst": Cast, not "cost" for Tickets), then the
+  // lower rank (route order), then the shorter word.
+  return out.sort((a, b) => a.score - b.score || Number(Boolean(b.slug)) - Number(Boolean(a.slug)) || a.rank - b.rank || a.word.length - b.word.length);
 }
 
 /**
  * Closest candidate within the allowed distance, or null.
- * `candidates` = [{ word, path, rank }]; ties go to the lower rank (route order), then the shorter word.
+ * `candidates` = [{ word, path, rank, slug? }]; ties go as in within(): a page's own name, route order, the shorter word.
  */
 export function nearest(word, candidates) {
   return within(word, candidates)[0] ?? null;
+}
+
+/** Why a word is close to another, in a few plain words: two letters swapped, one letter off, or two or three. */
+export function closeness(typed, target, dist = editDistance(typed, target)) {
+  if (dist === 1) return describeEdit(typed, target).kind === 'transpose' ? 'swap' : 'letter';
+  return dist === 2 ? 'two' : 'three';
 }
 
 /**
  * Other real pages just as close as the best one (the same number of edits away), for "Also close: …" when a
  * typo could be more than one page: "shoe" is one letter from "show" and from "shop". At most `max`, never the
  * best page or the home page (always a way out anyway), and never a page further off than the best match.
+ * Each comes with the word it is close to and why: [{ path, word, reason }].
  */
 export function alsoClose(word, candidates, best, max = 2) {
   const found = within(word, candidates);
   if (!found.length) return [];
   const { dist } = found[0];
-  const paths = [];
+  const out = [];
   for (const c of found) {
-    if (c.dist > dist || c.path === best || c.path === '/' || paths.includes(c.path)) continue;
-    paths.push(c.path);
-    if (paths.length === max) break;
+    if (c.dist > dist || c.path === best || c.path === '/' || out.some((o) => o.path === c.path)) continue;
+    out.push({ path: c.path, word: c.word, reason: closeness(String(word).toLowerCase(), c.word, c.dist) });
+    if (out.length === max) break;
   }
-  return paths;
+  return out;
 }

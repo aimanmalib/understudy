@@ -393,7 +393,17 @@
     "consoleNote": "Nota pengurus pentas: ada watak yang tiada dalam aturcara. Cuba tragedi terkenal, atau kod status. Bukan yang dari Scotland.",
     "consoleGhost": "   .-.\n  (o o)   404. Ya, ini memang 404: semak tab Network.\n  | O \\   Saya cuma pelakon ganti. Saya takkan menipu pelayar awak.\n   \\   \\\n    `~~~'   (Cuba kod status, atau tragedi terkenal. Atau taip boo.)\n            understudy.help() menyenaraikan isyarat yang pentas terima."
   },
-  "curtainExit": {},
+  "curtainExit": {
+    "caption": "Keluar, ke {page}",
+    "why": {
+      "letter": "“{word}”, beza satu huruf",
+      "swap": "“{word}”, dua huruf bertukar tempat",
+      "two": "“{word}”, beza dua huruf",
+      "three": "“{word}”, beza tiga huruf",
+      "alias": "“{word}”, nama lain untuknya",
+      "named": "“{word}”, satu perkataan dalam alamat anda"
+    }
+  },
   "a11y": {
     "skipToContent": "Langkau ke kandungan"
   },
