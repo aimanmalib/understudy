@@ -98,6 +98,7 @@
   position: absolute; z-index: 3; top: 15%; right: 51.5%; max-width: min(46%, 300px); margin: 0; padding: .56em .8em .62em;
   background: var(--paper); color: var(--ink); border-radius: 12px 12px 3px 12px; box-shadow: 0 10px 24px -10px #000;
   font: 400 1rem/1.3 var(--marker-font); font-size: clamp(.62rem, 3cqi, 1rem); cursor: pointer;
+  overflow-wrap: anywhere; /* a long address that can't break would push it past the stage's edge, letters cut off */
   animation: psst-in .5s cubic-bezier(.2, .8, .2, 1) both;
 }
 @container (max-width: 220px) {
