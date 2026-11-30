@@ -23,7 +23,7 @@ dark. The understudy, a ghost who goes on when the lead doesn't show up, reads y
 what went wrong and where to go, then goes on air as the page you wanted, in cardboard. Real 404s, three languages,
 keyboard, reduced motion and offline.
 
-### Medium (about 200 words, if the form's field is short)
+### Medium (about 210 words, if the form's field is short)
 
 Haunted, "The Last Transmission". My lost destination is a theatre that broadcast its plays live on the radio until
 the night it went dark. Its ghost is the understudy, the actor who goes on when the lead doesn't show up.
@@ -35,12 +35,12 @@ If a typo could mean two pages, both are offered. Nobody has to play along to ge
 If you want the show, knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the
 page you asked for, in cardboard, built from your address. Then it drops the act and points to the stage door, and
 the ghost light starts flickering the way out in Morse, the way the station signed off. Thirty-five roles (eighteen
-secret), a lighting desk, a call board for the next lost visitor, three languages.
+secret), a lighting desk, a call board for the next lost visitor, a ticket stub to keep, three languages.
 
 Plain HTML, CSS and SVG with small ES modules, served by nginx with a real 404 for every missing route; 40 unit tests
-and 27 browser tests, zero axe violations.
+and 34 browser tests, zero axe violations.
 
-### Full (about 410 words)
+### Full (about 450 words)
 
 World: Haunted, "The Last Transmission". The lost destination is a theatre that broadcast its plays live on the radio,
 until the night it went dark. Theatres leave one bare bulb burning on the empty stage overnight, the ghost light, so
@@ -60,12 +60,13 @@ off, and a strip of telegraph tape spells out the way home. /418 is a cardboard 
 breadcrumb trail with the missing door crossed out, an emoji is a hand-made costume: thirty-five roles, eighteen of
 them secret. Come back and it remembers you, until the fifth visit's curtain call. There's a lighting desk with real
 faders, a call board where you pin a note for the next lost visitor (phrases only, so it stays kind, and it reads in
-their language), lines spoken in your browser's own voice when sound is on, and a ghost in the console for whoever
-checks the status code.
+their language, and from your second visit a note drifts onto the stage), a ticket stub to keep, lines spoken in your
+browser's own voice when sound is on, a Pause motion switch, and a ghost in the console for whoever checks the status
+code (type understudy.help() and the stage takes cues).
 
 How I built it: plain HTML, CSS and SVG with small ES modules, no framework, served by nginx with a real 404 for
 every missing route, including /404 itself. Every word lives in JSON, in English, Malay and Hindi. 40 unit tests,
-27 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 on the home page, about 49 KB
+34 browser tests in Chromium and iPhone WebKit, zero axe violations, Lighthouse 100 for performance and accessibility on the live 404 itself, about 53 KB
 for the 404.
 
 ## AI tools used, and what each helped with
