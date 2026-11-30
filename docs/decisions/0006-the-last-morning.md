@@ -30,7 +30,8 @@ Taken, each with a browser test in `test/e2e/more.spec.js`:
 
 Left out, with the reason:
 
-- Games that aren't the theatre's (platformers, hide and seek, pixel hunts): they would be a second idea, not this one.
+- Games that aren't the theatre's (platformers, pixel hunts): they would be a second idea, not this one. (Hide and
+  seek with the follow-spot was taken later the same day, as the theatre's own game: decision 0007.)
 - Recorded or synthesised voice lines beyond the browser's own: no new recordings of the author's voice without the author's
   say, and the browser voice keeps the page free of audio files.
 - A free-text guestbook: phrases only keep the board kind with nobody awake to moderate it (decision 0004).
