@@ -38,7 +38,9 @@ export function ticketSvg(lines) {
   node(svg, 'line', { x1: 690, y1: 14, x2: 690, y2: 326, stroke: '#f2ead9', 'stroke-width': 3, 'stroke-dasharray': '8 8' });
   node(svg, 'circle', { cx: 690, cy: 0, r: 16, fill: '#12090c' });
   node(svg, 'circle', { cx: 690, cy: 340, r: 16, fill: '#12090c' });
-  node(svg, 'text', { x: 48, y: 72, fill: '#a3201c', 'font-family': sans, 'font-size': 24, 'font-weight': 800, 'letter-spacing': 7 }, lines.admit);
+  // Spaced capitals in Latin script only: letter-spacing splits Devanagari conjuncts (as the site's CSS also avoids).
+  const spaced = /[\u0900-\u097f]/.test(lines.admit) ? 0 : 7;
+  node(svg, 'text', { x: 48, y: 72, fill: '#a3201c', 'font-family': sans, 'font-size': 24, 'font-weight': 800, 'letter-spacing': spaced }, lines.admit);
   node(svg, 'text', { x: 46, y: 132, fill: '#1f1a17', 'font-family': serif, 'font-size': 52 }, lines.show);
   node(svg, 'text', { x: 48, y: 174, fill: '#4f463e', 'font-family': sans, 'font-size': 19, 'font-weight': 600 }, lines.when);
   node(svg, 'text', { x: 48, y: 222, fill: '#1f1a17', 'font-family': mono, 'font-size': 27, 'font-weight': 700 }, lines.path);

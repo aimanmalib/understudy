@@ -4,7 +4,11 @@
 // pinned before opening night, and says why it can't take a new one.
 import phrases from '../content/callboard.json' with { type: 'json' };
 
-const sayNote = (t, { t: tpl, w }) => t(`callboard.templates.${tpl}`, { word: t(`callboard.words.${w}`) });
+// A note starts with a capital even when its template starts with the word ("{word} ahead." → "The cardboard ahead.").
+const sayNote = (t, { t: tpl, w }) => {
+  const text = t(`callboard.templates.${tpl}`, { word: t(`callboard.words.${w}`) });
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+};
 
 /** List items for notes (newest first), padded with the cast's notes to three. Shared by the book and the home page. */
 export function noteItems(notes, t) {

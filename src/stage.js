@@ -57,7 +57,7 @@ export function startStage({ i18n, memory, sound, data, site }) {
       remember('signal');
       signal.start();
       // From the second visit, the call board joins the show: a note left by someone lost here before.
-      if (visit >= 2) setTimeout(() => remember('note'), NOTE_AFTER_MS);
+      if (visit >= 2) setTimeout(() => { remember('note'); dropNote(); }, NOTE_AFTER_MS);
     }, (prefersReducedMotion() ? 0 : left * step) + SIGNAL_AFTER_MS);
   }
 
@@ -175,8 +175,9 @@ export function startStage({ i18n, memory, sound, data, site }) {
     $('share').hidden = !canShare();
     stage.parentElement.classList.add('is-live');
     board.show();
-    $('plays').hidden = false;
     stage.dispatchEvent(new CustomEvent('show:open'));
+    // The games section shows once a play has put something in it.
+    $('plays').hidden = ![...$('plays').querySelectorAll('.play')].some((box) => box.childElementCount);
     setTimeout(bookCue, 300);
   }
 
@@ -279,11 +280,20 @@ export function startStage({ i18n, memory, sound, data, site }) {
     // Keyboard visitors are watched too: the eyes follow whatever has focus.
     document.addEventListener('focusin', (e) => { const r = e.target.getBoundingClientRect?.(); if (r) look(r.left + r.width / 2, r.top + r.height / 2); });
     const blink = () => {
+      if (prefersReducedMotion()) { setTimeout(blink, 2600); return; } // "Pause motion" pressed since: no blinking
       for (const eye of eyes) eye.el.setAttribute('ry', String(eye.ry * 0.15));
       setTimeout(() => { for (const eye of eyes) eye.el.setAttribute('ry', eye.ry); }, 140);
       setTimeout(blink, 2600 + Math.random() * 4200);
     };
     setTimeout(blink, 2000);
+  }
+
+  // The note from the call board, on the stage itself: a slip of paper that drifts down beside the understudy.
+  function dropNote() {
+    if (!state.open || $('stage-note')) return;
+    const slip = Object.assign(document.createElement('p'), { id: 'stage-note', className: 'stage-note', textContent: board.newestText() });
+    slip.setAttribute('aria-hidden', 'true'); // the script says it in words
+    stage.append(slip);
   }
 
   // A beat after the show (the lights, the house, a secret) goes into the script once, read out like the rest.

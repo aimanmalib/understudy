@@ -29,7 +29,8 @@ export function searchPages(query, routes, describe, synonyms) {
 /**
  * When no page matches every word: the pages one of the words names (a page's name or another name for it),
  * or would name without a typo ("tickts" finds Tickets), in route order. The strip's Search link lands here.
- * Only words of five letters or more are read as typos: "lost" is one letter from cast, cost and post.
+ * Words of five letters or more are read as typos, and a four-letter word only when it is the whole query: "shoe"
+ * alone is a typo of show and shop, while "lost" in "the lost libretto" is one letter from cast, cost and post.
  */
 export function closePages(query, routes, synonyms, candidates) {
   const words = queryWords(query);
@@ -41,7 +42,8 @@ export function closePages(query, routes, synonyms, candidates) {
     if (words.some((w) => names.includes(w))) hits.add(r.path);
   }
   for (const w of words) {
-    if (w.length < 5 || named.has(w)) continue;
+    // Short words only when they are the whole query: "shoe" alone is a typo; "lost" inside a title is a word.
+    if (named.has(w) || w.length < 4 || (w.length === 4 && words.length > 1)) continue;
     const near = within(w, candidates);
     for (const c of near) if (c.dist === near[0].dist) hits.add(c.path);
   }

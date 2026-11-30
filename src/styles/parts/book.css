@@ -31,6 +31,8 @@
 .book__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
 .book__hint { margin: 0; font: italic .9rem/28px var(--serif); color: var(--ink-soft); }
 /* Before the show, the empty page is the evening's programme. */
+/* Focus is never hidden under the sticky cue below (WCAG 2.4.11): scrolling to a focused control leaves room for it. */
+.book__page { scroll-padding-bottom: 76px; }
 /* The cue at the foot of the book: more below (the lighting desk, the call board). Side by side only. */
 .book__more {
   position: sticky; bottom: -18px; display: flex; align-items: center; justify-content: center; gap: 6px; width: calc(100% + 56px);

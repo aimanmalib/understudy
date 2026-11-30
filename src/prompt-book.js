@@ -105,7 +105,10 @@ export function createPromptBook({ i18n, state, costume, visit, offline, best, p
     const more = $('book-more');
     if (!page || !more) return;
     const below = page.scrollHeight - page.scrollTop - page.clientHeight > 40;
-    more.hidden = !(state.open && wide() && below);
+    // It names the lighting desk: once the desk is in view, the cue has nothing left to say.
+    const desk = $('desk');
+    const deskInView = desk && !desk.hidden && desk.offsetTop - page.scrollTop < page.clientHeight - 60;
+    more.hidden = !(state.open && wide() && below && !deskInView);
   }
 
   function renderScript({ announce = true } = {}) {

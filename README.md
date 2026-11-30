@@ -269,8 +269,9 @@ docs/         decisions/, MEASURED.md, media/
 
 ## Limitations
 
-- The host's proxy refuses addresses with a broken percent-escape (`/%zz`) with a 400 before nginx sees them, so on
-  the live site those never reach the theatre (locally they do, with their own explanation). It also merges double
+- The host's proxy refuses addresses with a broken percent-escape (`/%zz`, `/100%`) before nginx sees them: browsers
+  show a connection error (HTTP/2 PROTOCOL_ERROR) and curl over HTTP/1.1 gets a plain 400, so on the live site those
+  never reach the theatre (locally they do, with their own explanation). `/100%25` works. It also merges double
   slashes, so `//cast` shows the cast page. See `docs/decisions/0003-hosting-and-the-proxy.md`.
 - The two web fonts are Latin subsets. Hindi text uses the system's Devanagari fonts, so it looks a little different
   from one system to the next.

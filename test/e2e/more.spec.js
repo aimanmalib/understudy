@@ -156,3 +156,37 @@ test('the playbill lists the addresses you lost tonight, and where each one lead
   await expect(page.locator('#home-lost-list li').first()).toContainText('/tickts leads to Tickets');
   await expect(page.locator('#home-lost-list a').first()).toHaveAttribute('href', '/tickets');
 });
+
+test('red team: the skip link is not the stage door, focus is never under the cue, search reads a short typo', async ({ page }) => {
+  await page.goto('/cast');
+  await page.goto('/tickts');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.goto('/cast');
+  await expect(page.locator('.arrival')).toHaveCount(0); // the skip link (#exits) is not leaving through the stage door
+  await page.goto('/search?q=shoe');
+  await expect(page.locator('#results-title')).toContainText('The closest');
+  await expect(page.locator('#results li:visible')).toHaveCount(2); // Shows and Tickets
+});
+
+test('red team: after the knock, Tab through the book never lands under the sticky cue', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit on iOS has no Tab key');
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/tickts');
+  await page.locator('#knock').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#stage')).toHaveClass(/is-open/);
+  for (let i = 0; i < 6; i += 1) {
+    await page.keyboard.press('Tab');
+    const hidden = await page.evaluate(() => {
+      const el = document.activeElement;
+      const cue = document.getElementById('book-more');
+      if (!el || !cue || cue.hidden || !cue.contains(el) === false) return false;
+      const a = el.getBoundingClientRect();
+      const b = cue.getBoundingClientRect();
+      return a.bottom > b.top + 4 && a.top < b.bottom && a.right > b.left && a.left < b.right;
+    });
+    expect(hidden, `tab ${i + 1}`).toBe(false);
+  }
+});

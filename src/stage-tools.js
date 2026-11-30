@@ -79,6 +79,7 @@ export function wireTools({ i18n, memory, state, verdict, costume, best, signal,
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
     if (!a || a.origin !== location.origin || a.hasAttribute('download')) return;
+    if (a.pathname === location.pathname && a.search === location.search) return; // the skip link: not leaving
     memory.set('door', { path: clip(verdict.path || location.pathname, 60), at: Date.now() });
   });
 

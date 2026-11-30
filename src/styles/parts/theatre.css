@@ -4,7 +4,8 @@
   max-width: 1240px; margin: 0 auto; padding: 22px var(--gutter) 28px;
   display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px; align-items: start;
 }
-.stage-wrap { position: relative; min-width: 0; }
+/* A container, so the EXIT sign over the stage is sized by the stage (a small stage when the browser tools are open). */
+.stage-wrap { position: relative; min-width: 0; container-type: inline-size; }
 .stage { margin: 0; border-radius: var(--radius); overflow: hidden; background: #0a0807; box-shadow: 0 30px 60px -30px #000, 0 0 0 1px #2c211a; }
 .stage__svg { display: block; width: 100%; height: auto; }
 .stage .mk { font-family: var(--marker-font); font-weight: 400; }
@@ -23,8 +24,8 @@
   background: linear-gradient(#0e2a19, #081b10); color: #eafff3; border: 2px solid var(--phosphor); border-radius: 6px;
   text-decoration: none; box-shadow: 0 2px 0 #0a2416, 0 10px 18px -10px #000;
 }
-.exit-sign__word { font: 800 1rem/1 var(--sans); letter-spacing: .22em; color: var(--phosphor); }
-.exit-sign__to { font: 600 .82rem/1.2 var(--sans); color: #eafff3; }
+.exit-sign__word { font: 800 1rem/1 var(--sans); font-size: clamp(.72rem, 2.2cqi, 1rem); letter-spacing: .22em; color: var(--phosphor); }
+.exit-sign__to { font: 600 .82rem/1.2 var(--sans); font-size: clamp(.64rem, 1.8cqi, .82rem); color: #eafff3; }
 .exit-sign:hover { background: #12371f; color: #fff; }
 
 /* curtain, ghost, flat */
@@ -85,6 +86,11 @@
 @media (max-width: 900px) and (min-aspect-ratio: 1/1) {
   .stage-wrap { width: min(100%, calc((100vh - 170px) * 1.5)); margin: 0 auto; }
 }
+/* A taller window that narrow (a laptop with the browser tools docked to the right): the strip stacks to about 280 px,
+   so the stage leaves room for it and the whisper (a tap knocks) stays on the first screen. */
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 600px) {
+  .stage-wrap { width: min(100%, calc((100vh - 330px) * 1.5)); }
+}
 /* A whisper through the curtain seam before the show: a slip of paper with the understudy's hand on it. */
 /* It sits on the stage and is sized by it (a laptop with the browser tools docked below has a small stage); on a stage
    too small to hold it, there is no whisper: the knock in the prompt book says the same. */
@@ -96,6 +102,10 @@
 }
 @container (max-width: 220px) {
   .psst, .morse { display: none; }
+}
+/* A phone's stage: the tape packs its letters closer, so it stays clear of the cardboard. */
+@container (max-width: 420px) {
+  .morse { gap: .22em; padding: .3em .4em .26em; left: 1.5%; }
 }
 .psst::after { content: ""; position: absolute; right: -8px; bottom: 0; border: 8px solid transparent; border-left-color: var(--paper); border-bottom: 0; }
 @keyframes psst-in { from { opacity: 0; transform: translate(10px, 6px) scale(.96); } to { opacity: 1; transform: none; } }
@@ -168,5 +178,15 @@
 .morse__letter.now { color: #8a1426; }
 /* The network went down mid-show: every light dies but the ghost light, which has its own battery. */
 .is-power-cut .spot, .is-power-cut .house-wash { opacity: 0; }
-.is-power-cut .onair__box { fill: #2a1114; stroke: #4b2227; }
-.is-power-cut .onair__text { fill: #6c393d; }
+.is-power-cut .onair__box { fill: #2a1114; stroke: #4b2227; transition-delay: 0s; }
+.is-power-cut .onair__text { fill: #6c393d; transition-delay: 0s; }
+.is-power-cut .mic__tally { fill: #4b2227; transition-delay: 0s; }
+/* A note from the call board drifts onto the stage on a later visit (stage.js dropNote); the script says it in words. */
+.stage-note {
+  position: absolute; z-index: 3; right: 25%; bottom: 14%; max-width: min(34%, 220px); margin: 0; padding: .5em .7em .55em;
+  background: #fff3c4; color: var(--ink); border-radius: 2px; box-shadow: 0 8px 16px -8px #000; transform: rotate(4deg);
+  font: 400 clamp(.55rem, 2.2cqi, .9rem)/1.3 var(--marker-font); animation: note-drift 2.4s cubic-bezier(.3, .6, .4, 1) both;
+}
+.stage-note::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #a3201c; }
+@keyframes note-drift { from { opacity: 0; transform: translate(-30px, -160px) rotate(-14deg); } 60% { transform: translate(12px, -20px) rotate(9deg); } to { opacity: 1; transform: rotate(4deg); } }
+@container (max-width: 220px) { .stage-note { display: none; } }

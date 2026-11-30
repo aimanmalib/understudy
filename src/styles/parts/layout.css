@@ -31,6 +31,7 @@
   .book__hint { order: 2; margin-bottom: 6px; }
   .script { order: 3; }
   .desk, .repertoire, .marker, .curtain-call { order: 4; }
+  .share, .plays, .callboard { order: 5; }
   .tonight { display: none; }
 }
 /* Narrow header: the brand and the languages share one row, the five pages fill the next. */
