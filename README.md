@@ -91,7 +91,7 @@ way home. The original place invented inside it:
 | A fresh tab with no history | Back appears only when there is somewhere to go back to; Home, Search and the closest page are always there | "first screen: what went wrong, and the way out" |
 | Weirdness (30) | a real 404 that dresses up as the page you asked for, from your address; 49 roles, 32 secret (every common HTTP status code has its own); the ghost light that spells the way out in Morse; the visit arc to a curtain call, with notes from earlier visitors drifting onto the stage | `costume.test.js`, `morse.test.js`, "the show…", "secret roles", "after the show, the ghost light spells…", "returning visitors…" |
 | Helpfulness (20) | plain words, the closest page, Home, Back and Search on the first screen, with or without JavaScript; 32 kinds of mistake, and addresses typed in Malay or Hindi; when a typo could be two pages, both, each with why; Search reads typos too | `diagnose.test.js` (114 labelled addresses, all right), "without JavaScript", "first screen…", "a typo that could be two pages…", "“Also close” says why…" |
-| Craft (20) | small modules (none over 400 lines), content in JSON, decisions in `docs/decisions/`, ESLint and tests in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
+| Craft (20) | small modules (the largest, `src/stage.js`, is 415 lines), content in JSON, decisions in `docs/decisions/`, ESLint, unit tests and the build in CI, no console errors; the same browser tests run against the live site | `npm run check`; every browser test fails on a console error; `BASE_URL=… npx playwright test` |
 | Delight (15) | the knock, the curtain, the costume, the Morse tape, the lighting desk; four games in the wings after the show (find the understudy with a follow-spot, the telegraph key, Line!, today's house); the curtain falling as you leave; the call board, a ticket stub to keep and a show to share, the secrets (boo, sos, the moon, five pokes, cues in the console), the voice, the on-air tab, the network going down mid-show | `hunt.spec.js`, `telegraph.spec.js`, `house.spec.js`, `curtain.spec.js`, "the lighting desk…", "the call board…", "secrets for the curious…", "after the show, the ghost light spells…", "keep your ticket stub…", "the network goes down…"; pictures in [`docs/JUDGE-PACK.md`](docs/JUDGE-PACK.md) |
 | Accessibility & performance (15) | keyboard first, screen-reader announcements, reduced motion and a **Pause motion** switch on the page (WCAG 2.2.2), AA contrast, 44 px targets; Lighthouse on the live 404 itself: Performance 87–99 on mobile (the blocking time moves with the shared host's load) and 100 on desktop, Accessibility 100, layout shift 0.001; the ways out on screen in 2.0 s on Slow 3G | "keyboard only…", "reduced motion…", "pause motion from the page…", "accessibility: no axe violations…", "phone and laptop…", [`docs/MEASURED.md`](docs/MEASURED.md) |
 
@@ -182,7 +182,7 @@ understudy's lines spoken on air.
 announced politely to screen readers, reduced motion turns every animation off and so does the page's own **Pause
 motion** switch (remembered, for anyone whose system doesn't ask for it), sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 74 KB compressed before its two small font subsets (123 KB with them), with no images or audio
+and the 404 is about 74 KB compressed before its two small font subsets (124 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -303,8 +303,8 @@ every costume's lines. `site.json` holds the address, repository and the "Get lo
 ```text
 content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
 pages/        page templates; the build fills in the copy
-src/          ES modules, none over 400 lines (diagnosis, matching, costumes, stage, prompt book, sound, languages,
-              memory, call board, games, service worker); styles/ is one stylesheet in twelve ordered parts
+src/          ES modules, none over 420 lines (diagnosis, matching, costumes, stage, prompt book, sound, languages,
+              memory, call board, games, service worker); styles/ is one stylesheet in thirteen ordered parts
 api/          the call board's store, the house count and their tiny server (no dependencies)
 scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage), judge-pack.mjs
 deploy/       nginx.conf, headers.inc, Dockerfile
@@ -335,13 +335,13 @@ docs/         decisions/, MEASURED.md, media/
 - **Claude (Anthropic)** helped plan before kickoff: a shortlist of ideas, the rules for reading an address, the
   scope and the checks. No code or design was made before kickoff.
 - **Aiman Malib** picked this idea from the shortlist and directs the project.
-- **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5) did the work during the event: it fitted the idea
+- **Claude Code** (Anthropic's coding agent, model Claude Opus 5.5; one early CI-config commit, `41e5d2b`, by Claude Fable 5.1) did the work during the event: it fitted the idea
   to the Haunted world from the brief released at kickoff, and wrote the code, the tests, the page copy, the Malay
   and Hindi translations, the drawings (as SVG code) and this README. Commits are spread across the event; the first
   code arrived in one batch of four commits about half an hour after kickoff.
 - On the last day, Claude Code also read the public repositories of other entries and the event's participant chat
   to find what this one lacked, and ran several Claude Code sub-agents in parallel to build the games in the wings,
-  the curtain, the extras and the last afternoon's upgrades, and to red-team the result (decisions 0006 to 0008 list
+  the curtain, the extras and the last afternoon's upgrades, and to red-team the result (decisions 0006 to 0009 list
   what was taken and what was left out).
 - **ElevenLabs** (a voice clone of the author, made by the author) reads the narration of the optional 60-second
   screen recording, and its speech-to-text (Scribe) was used to check that the narration says what the script says.
@@ -358,7 +358,8 @@ are set in [IM Fell English](https://github.com/google/fonts/tree/main/ofl/imfel
 the cardboard lettering in [Permanent Marker](https://github.com/google/fonts/tree/main/apache/permanentmarker) by
 Font Diner (Apache License 2.0); both subset files and their licences are in `src/fonts/`. The call board's notes made
 only of set phrases are a nod to the message system in FromSoftware's *Dark Souls*. The ghost
-light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre.
+light tradition, *les trois coups*, the Scottish play and Yorick belong to the theatre. The knocks in the optional screen
+recording are Kenney impact sounds (CC0).
 
 ## Bahasa Melayu
 

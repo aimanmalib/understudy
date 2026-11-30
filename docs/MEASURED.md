@@ -148,5 +148,5 @@ the director's commentary 1.7 KB (65.0 KB at 07:05 UTC). On the last afternoon t
 the keys, the addresses in Malay and Hindi and the reading of accents took it to 73.7 KB (HTML 7.1 KB, CSS 11.2 KB, JS
 55.3 KB). The red team's last fixes (commit `fb36f34`, 10:33 UTC) took it to 74.2 KB (JS 55.9 KB). Each raise of the budget is written down, with its reason, in
 `scripts/size.mjs`. The two font subsets
-add 31.8 KB (IM Fell English, preloaded, every page) and 18.9 KB (Permanent Marker, only where cardboard is drawn).
+add 31.8 KB (IM Fell English, preloaded, every page) and 18.8 KB (Permanent Marker, only where cardboard is drawn).
 No images or audio files are downloaded by any page except the favicon.

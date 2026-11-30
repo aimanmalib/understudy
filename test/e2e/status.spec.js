@@ -11,7 +11,7 @@ const proxyMerges = (p) => live && p.startsWith('//');
 
 const missing = [
   ...fixture.map((c) => c.path).filter((p) => !proxyRefuses(p) && !proxyMerges(p)),
-  '/asdfghjkl', '/blah', '/CAST', '/tickets/', '/notes/', '/404.html', '/index.php', '/.git/HEAD', '/%FF',
+  '/asdfghjkl', '/blah', '/CAST', '/tickets/', '/notes/', '/404.htm', '/old/index.php', '/.git/HEAD', '/%FF',
 ].filter((p) => !['/tickets/', '/notes/'].includes(p));
 const real = ['/', '/shows', '/tickets', '/cast', '/notes', '/search', '/search?q=pricing'];
 const base = process.env.BASE_URL || `http://localhost:${process.env.PORT || 4041}`;

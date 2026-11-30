@@ -78,9 +78,9 @@ accessibility on the live 404 itself, about 74 KB for the 404.
 
 - Claude (Anthropic): before kickoff, helped me plan: a shortlist of ideas, the rules for reading an address, the
   scope and the checks. I picked this idea.
-- Claude Code (Anthropic's coding agent, model Claude Opus 5.5): during the event, fitted the idea to the Haunted
+- Claude Code (Anthropic's coding agent, model Claude Opus 5.5; one early CI-config commit, `41e5d2b`, by Claude Fable 5.1): during the event, fitted the idea to the Haunted
   brief and wrote the code, tests, page copy, the Malay and Hindi translations and the SVG drawings, in commits
-  spread across the event. On the last morning it also read other entries' public repositories and the participant
+  spread across the event. On the last day it also read other entries' public repositories and the participant
   chat to find what mine lacked, and ran several Claude Code sub-agents in parallel to build the games in the wings,
 the curtain at the stage door, the reasons beside each suggestion and the last afternoon's upgrades, and to red-team
 the result.

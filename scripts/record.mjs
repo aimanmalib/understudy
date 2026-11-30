@@ -1,6 +1,6 @@
-// Record the 60-second screen recording for the submission: a scripted visit to the 404 page.
-// A caption bar (recording aid only, not part of the site) shows the address and what is happening.
-//   npm run build && (node server.js &) && node scripts/record.mjs && ffmpeg ... (see README of docs/media)
+// The first scripted take of the screen recording (29 November). The submitted take was recorded the same way against
+// the live site, with the browser's Network panel and curl added. The caption bar is a recording aid, not the site.
+//   BASE_URL=https://understudy.sasateguh.com node scripts/record.mjs   (writes docs/media/video/, which git ignores)
 import { chromium } from 'playwright';
 import { mkdir, rename, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
