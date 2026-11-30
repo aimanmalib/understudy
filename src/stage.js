@@ -73,11 +73,12 @@ export function startStage({ i18n, memory, sound, data, site }) {
     } catch { from = ''; }
     $('asked-from').textContent = from ? ` ${from}` : '';
     $('why').textContent = whyText();
-    // A typo that could be more than one page: the others that are just as close, after the explanation.
+    // A typo that could be more than one page: the others that are just as close, after the explanation, each with
+    // the word it is close to and why, in plain words: Tickets (“shop”, one letter off).
     const others = verdict.blocked ? [] : verdict.also;
     if (others.length) {
       const also = Object.assign(document.createElement('span'), { id: 'also', className: 'strip__also' });
-      also.append(t('strip.also'), ...others.flatMap((p, i) => [i ? ' · ' : ' ', link(p)]));
+      also.append(t('strip.also'), ...others.flatMap((o, i) => [i ? ' · ' : ' ', link(o.path), ` (${t(`curtainExit.why.${o.reason}`, { word: o.word })})`]));
       $('why').append(' ', also);
     }
     const exitBest = $('exit-best');

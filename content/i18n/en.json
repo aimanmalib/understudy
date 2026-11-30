@@ -393,7 +393,17 @@
     "consoleNote": "Stage manager's note: some roles aren't on the programme. Try a famous tragedy, or a status code. Not the Scottish one.",
     "consoleGhost": "   .-.\n  (o o)   404. Yes, it really is a 404: check the Network tab.\n  | O \\   I'm only the understudy. I would never lie to your browser.\n   \\   \\\n    `~~~'   (Try a status code, or a famous tragedy. Or type boo.)\n            understudy.help() lists the cues the stage takes."
   },
-  "curtainExit": {},
+  "curtainExit": {
+    "caption": "Exit, to {page}",
+    "why": {
+      "letter": "“{word}”, one letter off",
+      "swap": "“{word}”, two letters swapped",
+      "two": "“{word}”, two letters off",
+      "three": "“{word}”, three letters off",
+      "alias": "“{word}”, another name for it",
+      "named": "“{word}”, a word in your address"
+    }
+  },
   "a11y": {
     "skipToContent": "Skip to content"
   },
