@@ -97,6 +97,7 @@ export function wirePrompter({ t, $, i18n, state, best, pageName, remember }) {
     if (misses > 1) msgs.push(want === 'home' ? 'clueHome' : 'clue');
     say(msgs, { typed: other ? named(other) : `/${typed}`, doors, first: want[0], n: want.length });
     input.select();
+    said.scrollIntoView({ block: 'nearest' });
     return undefined;
   });
 }

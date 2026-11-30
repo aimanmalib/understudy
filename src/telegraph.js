@@ -56,12 +56,17 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
   box.append(el('h4', 'tp-h', 'title'), el('p', 'tp-p', 'how', { id: 'tg-how' }), key, tape, crib, form, said);
 
   let last = null;
-  function say(msg, slots, path) {
+  function write(msg, slots, path) {
     last = [msg, slots, path];
     said.replaceChildren(t(`telegraph.${msg}`, slots));
     if (path) said.append(' ', el('a', 'line__exit', '', { href: path, textContent: t('telegraph.door', { page: pageName(path) }) }));
   }
-  i18n.onChange(() => last && say(...last));
+  i18n.onChange(() => last && write(...last));
+  // The answer stays in sight: a new line in the script scrolls the prompt book up to it (side by side).
+  function say(...args) {
+    write(...args);
+    said.scrollIntoView({ block: 'nearest' });
+  }
   const words = () => new Intl.ListFormat(i18n.lang, { type: 'disjunction' }).format(DOORS.map(signalWord));
 
   // ---- The ghost light answers: the word in Morse at the signal's own pace (2.5 flashes a second at most), or two
@@ -143,6 +148,7 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
 
   // ---- The key itself: pointer (mouse, pen, touch) or Space/Enter held on it.
   let downAt = 0;
+  let pin = 0; // where the key was on screen when it was pressed
   let code = '';
   let word = '';
   let timer = 0;
@@ -167,6 +173,7 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
   function down() {
     if (downAt) return;
     downAt = performance.now();
+    pin = key.getBoundingClientRect().top;
     clearTimeout(timer);
     key.classList.add('is-down');
     if (!sound.on) return;
@@ -183,6 +190,12 @@ export function wireTelegraph({ t, $, i18n, sound, signal, stage, state, best, p
     mark(sym);
     timer = setTimeout(endLetter, LETTER_MS);
   }
+  // Mid-word, a new line in the script (the signal, a note) scrolls the prompt book: the key stays under the hand.
+  const book = document.querySelector('.book__page');
+  book?.addEventListener('scroll', () => {
+    const drift = key.getBoundingClientRect().top - pin;
+    if ((downAt || code || word) && Math.abs(drift) > 1) book.scrollTop += drift;
+  }, { passive: true });
   const isKey = (e) => e.key === ' ' || e.key === 'Enter';
   key.addEventListener('pointerdown', (e) => {
     if (e.button) return;
