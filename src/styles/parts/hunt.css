@@ -31,3 +31,5 @@
 .hunt__keys { font: 700 .82rem var(--mono); color: var(--ink-soft); }
 .hunt__hint, .hunt__result { margin: 0; font: 700 .95rem/28px var(--mono); color: var(--cue); }
 .hunt__result { color: var(--ink); }
+/* Devanagari has no monospace face: in Hindi the hint and the result are set in the sans, with ordinary word spaces. */
+:lang(hi) :is(.hunt__hint, .hunt__result) { font-family: var(--sans); }
