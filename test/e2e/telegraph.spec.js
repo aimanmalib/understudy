@@ -32,6 +32,10 @@ test('after the show, both plays wait in the wings', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Prompt the understudy' })).toBeVisible();
   const key = await page.locator('#tg-key').boundingBox();
   expect(key.height).toBeGreaterThanOrEqual(44);
+  // In Malay too, without a reload.
+  await page.locator('.lang[data-lang="ms"]').click();
+  await expect(page.getByRole('heading', { name: 'Kunci telegraf' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bisikkan dialognya' })).toBeVisible();
   expect(problems).toEqual([]);
 });
 
