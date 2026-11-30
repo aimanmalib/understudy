@@ -59,7 +59,7 @@ way home. The original place invented inside it:
 
 | The brief asks | Here | Proven by |
 |---|---|---|
-| Gate 1: invented URLs on the live host load the custom 404 | nginx sends every address that isn't one of six real pages to the theatre (`deploy/nginx.conf`) | `status.spec.js` "missing addresses answer 404 with the theatre": 105 addresses locally, 102 on the live site |
+| Gate 1: invented URLs on the live host load the custom 404 | nginx sends every address that isn't one of six real pages to the theatre (`deploy/nginx.conf`) | `status.spec.js` "missing addresses answer 404 with the theatre": 107 addresses locally, 104 on the live site |
 | Gate 2: the document status is 404 (Network panel, Doc; `curl -I`) | `error_page 404 /404.html` keeps the status; `/404` and `/404.html` are 404 too | the same test, "HEAD on a missing address is 404 too", "the browser sees a 404 document, and a service worker does not change that" |
 | Gate 3: built in the 24-hour window | first commit `f31dc38` at 11:49 UTC on 29 November, two minutes after kickoff | `git log --reverse` |
 | Gate 4: AI and assets declared | [AI disclosure](#ai-disclosure) and [Credits](#credits) below | |
@@ -128,7 +128,7 @@ site, the strip says so: that link is out of date, not you. On a phone the way o
 first screen. Every missing address returns status 404, including `/404` and `/404.html`.
 
 **Craft & code quality.** Small ES modules, no runtime dependencies, data in `content/*.json`, decisions in
-`docs/decisions/`. 40 unit tests (100 labelled addresses, all classified correctly) and 34 browser tests run in
+`docs/decisions/`. 49 unit tests (100 labelled addresses, all classified correctly) and 77 browser tests run in
 Chromium and iPhone 13 WebKit, against the local server and the live site. No console errors.
 
 **Delight & interaction.** Eyes peeking through the curtain seam before the show (they follow your pointer), a
@@ -153,7 +153,7 @@ understudy's lines spoken on air.
 announced politely to screen readers, reduced motion turns every animation off and so does the page's own **Pause
 motion** switch (remembered, for anyone whose system doesn't ask for it), sound is opt-in, colours pass
 WCAG AA, buttons and form controls are at least 44 px tall, Windows contrast themes keep an edge on every control,
-and the 404 is about 53 KB compressed before its two small font subsets (102 KB with them), with no images or audio
+and the 404 is about 65 KB compressed before its two small font subsets (114 KB with them), with no images or audio
 files. Numbers below.
 
 ## Side quests
@@ -209,13 +209,13 @@ From [`docs/MEASURED.md`](docs/MEASURED.md), with the commands that produced eac
 
 | What | Result |
 |---|---|
-| Size budget (`npm run check`) | 404 first visit 52.9 KB compressed (budget 54 KB), font subsets 49 KB (budget 60 KB) |
-| Missing addresses answering 404 with the theatre | 99 of 99 locally; 96 of 96 on the live site (three behave differently behind the proxy, see Limitations) |
+| Size budget (`npm run check`) | 404 first visit 64.9 KB compressed (budget 66 KB), font subsets 49 KB (budget 60 KB) |
+| Missing addresses answering 404 with the theatre | 107 of 107 locally; 104 of 104 on the live site (three behave differently behind the proxy, see Limitations) |
 | Diagnosis accuracy on the labelled fixture | 100 of 100 |
 | axe-core violations (404 in three costumes, all six pages; Chromium and WebKit) | 0 |
 | Lighthouse, home page (live) | Mobile: Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop: 100 · 100 · 100 · 100 |
 | Lighthouse, the live 404 itself (`--ignore-status-code`) | Mobile and desktop: Performance 100 · Accessibility 100 · Best practices 96 (the one failing check is the browser logging the page's own 404 status) |
-| First load of the 404, compressed | about 53 KB (HTML 6.5 KB, CSS 8.4 KB, JS 38 KB), plus about 50 KB of fonts (two subsets) |
+| First load of the 404, compressed | about 65 KB (HTML 6.7 KB, CSS 10.8 KB, JS 47.5 KB), plus about 50 KB of fonts (two subsets) |
 | On Slow 3G (400 ms, 400 kbit/s), cold, live | First paint with the ways out in 1.6–1.7 s, diagnosis at 2.7 s, 109 KB by load (fonts included) |
 | Requests to other sites, cookies | 0, 0 |
 
@@ -270,7 +270,7 @@ every costume's lines. `site.json` holds the address, repository and the "Get lo
 content/      routes, synonyms, robot probes, copy (i18n/), costume lines (costumes/)
 pages/        page templates; the build fills in the copy
 src/          ES modules, none over 400 lines (diagnosis, matching, costumes, stage, prompt book, sound, languages,
-              memory, call board, service worker); styles/ is one stylesheet in seven ordered parts
+              memory, call board, service worker); styles/ is one stylesheet in twelve ordered parts
 api/          the call board's store and its tiny server (no dependencies)
 scripts/      build.mjs (esbuild), images.mjs (icons and the social card from the live stage)
 deploy/       nginx.conf, headers.inc, Dockerfile
@@ -289,8 +289,12 @@ docs/         decisions/, MEASURED.md, media/
   from one system to the next.
 - The Malay and Hindi copy was translated with AI assistance and checked for meaning, not by a professional
   translator.
-- Return-visit memory and the curtain call live in your browser only. The one shared thing is the call board, a
-  tiny API that keeps the last 200 phrase notes (no IP addresses); if it is down, the page says so and carries on.
+- The house count is a toy, not analytics: each address counts once per 10 seconds and the whole house at most 60
+  times a minute, so a script could still run it up (or fill a minute) at that pace. Chrome doesn't keep a 404 in its
+  back/forward cache, so coming Back to the 404 there is a new visit and a new show.
+- Return-visit memory and the curtain call live in your browser only. Two things are shared: the call board, a tiny
+  API that keeps the last 200 phrase notes (no IP addresses), and the house count, one number for the day; if the
+  board is down the page says so, if the count is down the page says nothing, and the show carries on.
 
 ## AI disclosure
 

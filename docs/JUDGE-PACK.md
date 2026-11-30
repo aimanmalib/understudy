@@ -20,7 +20,8 @@ The browser tests that check each behaviour are listed in the [README's judge ta
 |---|---|
 | <img src="media/judge/03-the-show.jpg" width="420" alt="The understudy in a cardboard costume made from the address /our-pricing-plans."> | **Knock three times and the show starts.** [`/our-pricing-plans`](https://understudy.sasateguh.com/our-pricing-plans): the costume is cut from the words of your address. |
 | <img src="media/judge/04-morse.jpg" width="420" alt="The ghost light has spelled TICKETS in Morse, decoded on a tape."> | **The ghost light spells the way out in Morse**, and a paper tape decodes it as it goes. |
-| <img src="media/judge/05-teapot.jpg" width="420" alt="At /418 the understudy plays a teapot."> | **Secret roles.** [`/418`](https://understudy.sasateguh.com/418) is one of eighteen. |
+| <img src="media/judge/05-teapot.jpg" width="420" alt="At /418 the understudy plays a teapot."> | **Secret roles.** [`/418`](https://understudy.sasateguh.com/418) is one of nineteen; [`/judge`](https://understudy.sasateguh.com/judge) is another. |
+| <img src="media/judge/21-judge.jpg" width="420" alt="At /judge the understudy plays a judge holding a scorecard on a clipboard."> | **A role for whoever is judging.** [`/judge`](https://understudy.sasateguh.com/judge): a scorecard on a clipboard, scoring the visitor. |
 | <img src="media/judge/08-curtain-call.jpg" width="420" alt="The curtain call after the fifth lost address in one visit."> | **The curtain call** after the fifth lost address in one visit ([`/the-final-act`](https://understudy.sasateguh.com/the-final-act)). |
 
 ## Delight: plays after the show (15)
@@ -39,6 +40,7 @@ The browser tests that check each behaviour are listed in the [README's judge ta
 
 | | |
 |---|---|
+| <img src="media/judge/22-commentary.jpg" width="420" alt="Director's commentary on: six numbered labels on the stage, each saying how that part works."> | **Director's commentary**: press Commentary in the strip and numbered labels say how each part of the stage works; a screen reader gets the same notes as a list. |
 | <img src="media/judge/11-pause-motion.jpg" width="420" alt="Pause motion is on: the Morse tape is printed at once and nothing moves."> | **Pause motion**: everything that moves stops, the Morse tape is printed at once, and the choice is remembered. Reduced motion is honoured on its own. |
 | <img src="media/judge/07-hindi.jpg" width="420" alt="The first screen in Hindi."> | **English, Malay and Hindi**, complete, switched without a reload. |
 | <img src="media/judge/13-phone-first-screen.jpg" width="220" alt="The first screen on an iPhone 13."> <img src="media/judge/20-phone-plays.jpg" width="220" alt="The plays on an iPhone 13."> | **On a phone** (WebKit as an iPhone 13): the first screen and the plays. |

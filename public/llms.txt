@@ -3,13 +3,19 @@
 > A haunted-theatre 404 page for the 404 Hackathon by haX.baby (29-30 November 2026), world: Haunted, "The Last
 > Transmission". When a page doesn't show up, its understudy goes on: every missing address answers HTTP 404 with a
 > theatre where a ghost reads the address, says in plain words what went wrong, puts the way out on the first screen,
-> and then plays the page you wanted, in cardboard. After the show the ghost light spells the way out in Morse.
+> and then plays the page you wanted, in cardboard. After the show the ghost light spells the way out in Morse, and
+> four games wait in the wings.
 
 ## Try it
 
 - [A broken link](https://understudy.sasateguh.com/tickts): one letter missing; the way out is Tickets.
 - [A nested missing address](https://understudy.sasateguh.com/deep/lost/page): a breadcrumb trail in cardboard.
-- [A typo that could be two pages](https://understudy.sasateguh.com/shoe): Shows, and "Also close: Tickets".
+- [A typo that could be two pages](https://understudy.sasateguh.com/shoe): Shows, and "Also close: Tickets ("shop", one
+  letter off)".
+- After the knock, the games in the wings: find the understudy in the dark with a follow-spot, tap a page on the
+  telegraph key, prompt the understudy's forgotten line, and today's house count.
+- [A secret role for judges](https://understudy.sasateguh.com/judge). Press "Commentary" in the strip: numbered labels
+  say how each part of the stage works.
 - [The programme](https://understudy.sasateguh.com/shows): every role, an address that plays it, hints for the secret ones.
 
 ## Check the gates
@@ -21,6 +27,7 @@
 ## For judges and their agents
 
 - [Every criterion mapped to its proof](https://github.com/aimanmalib/understudy#for-the-judges-every-check-and-where-it-is-proven)
+- [A picture of each check](https://github.com/aimanmalib/understudy/blob/main/docs/JUDGE-PACK.md)
 - [Measurements, with the commands](https://github.com/aimanmalib/understudy/blob/main/docs/MEASURED.md)
 - [Decisions](https://github.com/aimanmalib/understudy/tree/main/docs/decisions)
 - In the browser console on any missing page: `understudy.help()`.

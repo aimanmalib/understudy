@@ -53,7 +53,8 @@ export function wireExtras({ i18n, state, stage, costume, verdict, sound, site, 
     if (hiddenAt && Date.now() - hiddenAt > 2500 && state.revealed >= model().length) remember('returned');
   });
 
-  // Side by side, the book scrolls on its own; a cue at its foot says the lighting desk and the call board are below.
+  // Side by side, the book scrolls on its own; a cue at its foot says the lighting desk, the games and the call board
+  // are below.
   document.querySelector('.book__page').addEventListener('scroll', bookCue, { passive: true });
   window.addEventListener('resize', bookCue, { passive: true });
   $('book-more').addEventListener('click', () => $('desk').scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));

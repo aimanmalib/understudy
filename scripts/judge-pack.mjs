@@ -47,6 +47,8 @@ const scenes = [
   }],
   ['18-invitation', async (p) => { await p.goto(`${base}/tickts`); await knock(p); await p.locator('#invite').waitFor({ timeout: 30000 }); await p.locator('#stage').scrollIntoViewIfNeeded(); await p.waitForTimeout(800); }],
   ['19-curtain', async (p) => { await p.goto(`${base}/tickts`); await p.waitForTimeout(1500); await p.getByRole('link', { name: /Go to Tickets/ }).click(); await p.waitForTimeout(300); }],
+  ['21-judge', async (p) => { await p.goto(`${base}/judge`); await knock(p); await p.waitForTimeout(4500); }],
+  ['22-commentary', async (p) => { await p.goto(`${base}/tickts`); await knock(p); await p.locator('#commentary').click(); await p.waitForTimeout(1500); }],
 ];
 for (const [name, act] of scenes) {
   const page = await fresh();

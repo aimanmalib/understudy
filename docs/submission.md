@@ -34,7 +34,7 @@ If a typo could mean two pages, both are offered, each with why. Nobody has to p
 
 If you want the show, knock three times: the curtain rises, the ON AIR lamp comes on, and the understudy performs the
 page you asked for, in cardboard, built from your address. Then it drops the act, and the ghost light flickers the
-way out in Morse, the way the station signed off. Thirty-five roles (eighteen
+way out in Morse, the way the station signed off. Thirty-six roles (nineteen
 secret), a lighting desk, and four games in the wings: find the understudy in the dark with a follow-spot, tap a page
 on a telegraph key, prompt its forgotten line, see today's house. Leave and a curtain falls. Three languages.
 
@@ -58,7 +58,7 @@ one."). Knock three times: the curtain rises, the ON AIR lamp comes on, and the 
 asked for, in cardboard, built from the words in your address. Then it drops the act, says what really happened,
 and points at the stage door. A moment later the ghost light starts to flicker in Morse, the way the station signed
 off, and a strip of telegraph tape spells out the way home. /418 is a cardboard teapot, /null plays nothing at all, /deep/lost/page is a
-breadcrumb trail with the missing door crossed out, an emoji is a hand-made costume: thirty-five roles, eighteen of
+breadcrumb trail with the missing door crossed out, an emoji is a hand-made costume: thirty-six roles, nineteen of
 them secret. Come back and it remembers you, until the fifth visit's curtain call. There's a lighting desk with real
 faders, a call board where you pin a note for the next lost visitor (phrases only, so it stays kind, and it reads in
 their language, and from your second visit a note drifts onto the stage), a ticket stub to keep, lines spoken in your
