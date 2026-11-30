@@ -32,7 +32,11 @@ const fontTotal = fonts.reduce((a, b) => a + b, 0);
 // and the telegraph key, a secret role for the judges, and the director's commentary (labels on the stage and the
 // same sentences as a list for screen readers). The page was 63.1 KB before them and 64.8 KB after, about 1.7 KB for
 // all three; nothing of it runs before the ways out, which are still plain HTML.
-const budget = { page: 66 * 1024, fonts: 60 * 1024 };
+// Raised to 67 KB at 08:20 UTC on 30 Nov 2026 for addresses typed in the site's other languages ("/cari" is Malay
+// for search, "/टिकट" Hindi for tickets: content/synonyms.json "_languages", 1.1 KB, most of it Devanagari, which
+// gzip packs less tightly than English). Another entry sends "/घर" home; this one reads every word its own Malay and
+// Hindi menus use. The page was 65.0 KB before.
+const budget = { page: 67 * 1024, fonts: 60 * 1024 };
 console.log(`404 first visit (gzip): HTML ${kb(rows.html)} KB · CSS ${kb(rows.css)} KB · JS ${kb(rows.js)} KB = ${kb(page)} KB (budget ${kb(budget.page)} KB)`);
 console.log(`font subsets: ${kb(fontTotal)} KB (budget ${kb(budget.fonts)} KB)`);
 if (page > budget.page || fontTotal > budget.fonts) {

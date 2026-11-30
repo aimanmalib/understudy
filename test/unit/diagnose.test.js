@@ -136,3 +136,21 @@ test('every "Also close" page comes with the word it is close to and a reason in
     }
   }
 });
+
+test("the site's own Malay and Hindi names for its pages lead to those pages, and say which language they are", () => {
+  // What the menus say in BM and हिंदी ("Cari", "टिकट", "Pelakon & krew"), typed as an address with dashes for spaces.
+  const slug = (name) => name.normalize('NFC').toLowerCase().replace(/[\s&]+/g, '-').replace(/-+/g, '-');
+  for (const lang of ['ms', 'hi']) {
+    const { pages } = readJson(`content/i18n/${lang}.json`);
+    for (const [path, name] of Object.entries(pages)) {
+      const v = diagnose(`/${encodeURIComponent(slug(name))}`, ctx);
+      assert.equal(v.best, path, `${lang} “${name}” → ${v.kind}/${v.best}`);
+      // A word both languages share ("blog") stays English: the strip doesn't call an English word Malay.
+      if (v.kind.endsWith('Word') && v.kind !== 'synonymWord' && v.kind !== 'typoWord') assert.equal(v.kind, `${lang}Word`, name);
+    }
+  }
+  assert.equal(diagnose('/cari', ctx).best, '/search', '“cari” is Malay for search, not one letter off “cart”');
+  assert.deepEqual(diagnose('/cari-tiket', ctx).also.map((o) => o.path), ['/tickets']);
+  assert.equal(diagnose('/blog', ctx).kind, 'synonym');
+  assert.equal(diagnose('/tickts', ctx).kind, 'typo');
+});

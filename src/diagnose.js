@@ -46,10 +46,23 @@ export function prepare(data) {
       if (w.length >= 4) candidates.push({ word: w, path, rank: rank + 0.5 });
     }
   }
+  // The same pages in the site's other languages ("cari" is Malay for search, "टिकट" Hindi for tickets). English wins
+  // a word both languages share. Keys are lowercase and NFC, like the address they are compared with.
+  const spoken = new Map();
+  for (const [lang, table] of Object.entries(data.synonyms._languages || {})) {
+    if (lang.startsWith('_')) continue;
+    for (const [path, words] of Object.entries(table)) {
+      for (const w of words) {
+        const key = w.normalize('NFC').toLowerCase();
+        if (!spoken.has(key) && !synonymOf.has(key) && !routeBySlug.has(key)) spoken.set(key, { path, lang });
+      }
+    }
+  }
   return {
     routes,
     routeBySlug,
     synonymOf,
+    spoken,
     candidates,
     bots: data.bots,
     absent: new Set(data.absent),
@@ -117,6 +130,20 @@ function otherPages(words, ctx, best) {
   return out;
 }
 
+/** "/cari", "/टिकट", "/tiket-murah": a page named in Malay or Hindi. Other pages the same part names are offered too. */
+function inAnotherLanguage(segment, ctx) {
+  const seg = segment.normalize('NFC').toLowerCase();
+  const words = slugWords(seg).map((w) => w.toLowerCase());
+  const hit = ctx.spoken.get(seg) || words.map((w) => ctx.spoken.get(w)).find(Boolean);
+  if (!hit) return null;
+  const also = [];
+  for (const w of words) {
+    const other = ctx.spoken.get(w) || (ctx.synonymOf.has(w) ? { path: ctx.synonymOf.get(w) } : null);
+    if (other && other.path !== hit.path && other.path !== '/' && also.length < 2 && !also.some((o) => o.path === other.path)) also.push({ path: other.path, word: w, reason: 'alias' });
+  }
+  return { ...hit, also };
+}
+
 function containsBlocked(segments, blocked) {
   return segments.some((seg) => slugWords(seg).some((w) => blocked.has(fold(w))));
 }
@@ -154,6 +181,10 @@ export function diagnose(rawPath, ctx) {
 
   const probe = botProbe(lowerFull, segments, ctx.bots);
   if (probe) return done('bot', { seg: rawSegments.join('/'), thing: probe.thing });
+
+  // An address in one of the site's other languages: the whole first part, or else its first word that is one.
+  const said = inAnotherLanguage(rawSegments[0] || '', ctx);
+  if (said) return done(`${said.lang}Word`, { seg: rawSegments[0] }, said.path, said.also);
 
   if (/[^\x20-\x7e]/.test(path)) {
     const emoji = /\p{Extended_Pictographic}/u.test(path);

@@ -51,7 +51,7 @@ export const COSTUME_WORDS = [
 ];
 
 function titleOf(segments) {
-  const meaningful = [...segments].reverse().find((s) => /[a-z]/i.test(s) && slugWords(s).length);
+  const meaningful = [...segments].reverse().find((s) => /\p{L}/u.test(s) && slugWords(s).length);
   return meaningful ? clip(titleFromSlug(meaningful), 48) : '';
 }
 
@@ -85,8 +85,8 @@ export function pickCostume(verdict, { offline = false } = {}) {
   if (verdict.kind === 'literalDeep') return crumbs();
 
   const words = segs.flatMap((s) => slugWords(s).map((w) => w.toLowerCase()));
-  // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was.
-  if (['typo', 'typoWord', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash'].includes(verdict.kind)) {
+  // A near miss ("tickts", "Cast", "pricng") dresses as the page it nearly was; so does a page named in Malay or Hindi.
+  if (['typo', 'typoWord', 'plural', 'case', 'trailingJunk', 'extension', 'doubleSlash', 'msWord', 'hiWord'].includes(verdict.kind)) {
     if (verdict.info.target) words.push(String(verdict.info.target).toLowerCase());
     if (verdict.best) words.push(...slugWords(verdict.best.slice(1)).map((w) => w.toLowerCase()));
   }

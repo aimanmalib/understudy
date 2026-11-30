@@ -50,6 +50,8 @@
     "bot": "This is a robot's knock. Scripts try “/{seg}” on every website, hoping to find {thing}. There's none of that here. If you're a person: hello.",
     "emoji": "Page names here are plain letters and dashes, so no page is called “{seg}”. Lovely name, though.",
     "nonAscii": "Page names here use plain English letters, so “{seg}” doesn't match any of them.",
+    "msWord": "“{seg}” is Malay, and page names here are in English. The page you're after is {page}.",
+    "hiWord": "“{seg}” is Hindi, and page names here are in English. The page you're after is {page}.",
     "tooLong": "That address is {n} characters long. The longest real one here is {longest}.",
     "trailingJunk": "A stray “{ch}” came along when this link was copied. Without it, you'd be on {page}.",
     "extension": "Pages here don't end in “.{ext}”. The page you're after is {page}.",
