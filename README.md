@@ -132,7 +132,9 @@ and on the fifth the house lights come up and the pages you lost tonight stand o
 the ghost light sends the way out in Morse code, and a strip of telegraph tape prints it letter by letter. From the
 second visit, a note from the call board drifts onto the stage. If the network goes down mid-show, every light dies
 but the ghost light (it has its own battery) and the show goes on. The peeking eyes follow your pointer and your
-keyboard focus. A ticket stub to keep, a show to share, and the programme links an address for every role. Synthesised
+keyboard focus. The cardboard moon backstage is cut to tonight's real phase of the moon. A ticket stub to keep, a show
+to share, the programme links an address for every role (with a hint for each secret one), and the playbill lists the
+addresses you lost tonight and where each one leads. Synthesised
 sound (off until you turn it on): the knocks, the bulb's hum, the curtain, the cardboard falling, applause, the Morse key, and the
 understudy's lines spoken on air.
 
@@ -244,6 +246,7 @@ GET /tickts
   ├─ src/stage-extras.js   the whisper, the secrets, the idle nudge, the tab return, the ambient motion
   ├─ src/signal.js         after the show, the ghost light's Morse and its tape (timing from src/morse.js)
   ├─ src/stage-tools.js    Pause motion, sharing, the ticket stub (src/ticket.js), the tab while away, console cues
+  ├─ src/moon.js           tonight's phase of the moon, for the cardboard one backstage
   └─ src/callboard.js      the call board; notes come from /api/notes (api/server.mjs, behind the same nginx)
 ```
 
