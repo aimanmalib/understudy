@@ -1,0 +1,31 @@
+# The Understudy
+
+> A haunted-theatre 404 page for the 404 Hackathon by haX.baby (29-30 November 2026), world: Haunted, "The Last
+> Transmission". When a page doesn't show up, its understudy goes on: every missing address answers HTTP 404 with a
+> theatre where a ghost reads the address, says in plain words what went wrong, puts the way out on the first screen,
+> and then plays the page you wanted, in cardboard. After the show the ghost light spells the way out in Morse.
+
+## Try it
+
+- [A broken link](https://understudy.sasateguh.com/tickts): one letter missing; the way out is Tickets.
+- [A nested missing address](https://understudy.sasateguh.com/deep/lost/page): a breadcrumb trail in cardboard.
+- [A typo that could be two pages](https://understudy.sasateguh.com/shoe): Shows, and "Also close: Tickets".
+- [The programme](https://understudy.sasateguh.com/shows): every role, an address that plays it, hints for the secret ones.
+
+## Check the gates
+
+- `curl -sI https://understudy.sasateguh.com/ghost` answers `HTTP/2 404`; so do `/deep/lost/page`, `/404` and `/404.html`.
+- Browser tools, Network, Doc: the document is 404, with an `X-Understudy` header. The console has a ghost in it.
+- A fresh tab with no history: Home, Search and the closest page are on the first screen; Back appears only with history.
+
+## For judges and their agents
+
+- [Every criterion mapped to its proof](https://github.com/aimanmalib/understudy#for-the-judges-every-check-and-where-it-is-proven)
+- [Measurements, with the commands](https://github.com/aimanmalib/understudy/blob/main/docs/MEASURED.md)
+- [Decisions](https://github.com/aimanmalib/understudy/tree/main/docs/decisions)
+- In the browser console on any missing page: `understudy.help()`.
+
+## Optional
+
+- AI disclosure: Claude helped plan before kickoff; Claude Code wrote the code, tests, copy and translations during the
+  event; ElevenLabs reads the screen recording's narration in the author's own cloned voice. No AI runs on the site.

@@ -40,6 +40,10 @@ test.describe('status codes', () => {
 
   test('real pages answer 200', async ({ request }) => {
     for (const p of real) expect((await request.get(p, { maxRedirects: 0 })).status(), p).toBe(200);
+    // A summary for judges' agents, next to robots.txt.
+    const llms = await request.get('/llms.txt');
+    expect(llms.status()).toBe(200);
+    expect(await llms.text()).toContain('# The Understudy');
   });
 
   test('a trailing slash or .html on a real page redirects once', async ({ request }) => {

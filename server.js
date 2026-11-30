@@ -16,7 +16,7 @@ const pageFile = new Map(routes.map((r) => [r.path, r.file]));
 // The call board (notes for the next lost visitor) lives in memory here; in production it is api/server.mjs.
 const phrases = JSON.parse(await readFile(path.join(root, 'content/callboard.json'), 'utf8'));
 const board = createCallboard({ phrases, gapMs: Number(process.env.CALLBOARD_GAP_MS ?? 20_000) });
-const STATIC = new Set(['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/sitemap.xml', '/og.jpg', '/sw.js']);
+const STATIC = new Set(['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/llms.txt', '/sitemap.xml', '/og.jpg', '/sw.js']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
