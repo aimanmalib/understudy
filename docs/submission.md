@@ -81,9 +81,10 @@ accessibility on the live 404 itself, about 65 KB for the 404.
   brief and wrote the code, tests, page copy, the Malay and Hindi translations and the SVG drawings, in commits
   spread across the event. On the last morning it also read other entries' public repositories and the participant
   chat to find what mine lacked, and ran several Claude Code sub-agents in parallel to build the games in the wings,
-the curtain at the stage door and the reasons beside each suggestion, and to red-team the result.
-- ElevenLabs: the narration of the 60-second screen recording is my own cloned voice (AI). The recording itself is
-  the live site in a real browser.
+the curtain at the stage door, the reasons beside each suggestion and the last afternoon's upgrades, and to red-team
+the result.
+- ElevenLabs: the narration of the 60-second screen recording is my own cloned voice (AI), and its speech-to-text
+  (Scribe) checked that the narration matches the script. The recording itself is the live site in a real browser.
 - No AI runs on the live site; everything the understudy says comes from files in the repository. With sound on,
   the browser's own built-in text-to-speech voice reads those lines.
 
