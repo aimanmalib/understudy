@@ -1,1 +1,24 @@
 /* hunt: styles for this play (src/hunt.js). */
+/* While it hides, the costume stands on its own: the understudy, its hands, its eyes in the dark and the stage's own
+   follow-spot are gone, and a finger on the stage moves the light instead of the page. */
+.is-hunting .ghost, .is-hunting .hands, .is-hunting .dark-eyes--stage { visibility: hidden; }
+.is-hunting .spot { opacity: 0; }
+.is-hunting .stage__svg { touch-action: none; cursor: crosshair; }
+.hunt-layer { transition: opacity .7s .35s; }
+.hunt-layer.is-up { opacity: 0; }
+.hunt-hider { opacity: .25; }
+.hunt-hider.is-lit { opacity: 1; }
+.hunt-cue { font: 700 27px var(--sans); fill: #ffe6ad; }
+@media (max-width: 600px) {
+  .hunt-cue { font-size: 40px; transform: translateY(84px); }
+}
+/* Found: back in the costume, and a bow (none with motion paused). */
+#stage.hunt-bow .ghost { animation: bow 1.2s ease-in-out both; transform-origin: 50% 100%; }
+
+/* The play box in the prompt book: typed on the ruled lines like the rest. */
+.hunt__text { margin: 0; font: italic .9rem/28px var(--serif); color: var(--ink-soft); }
+.hunt__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.hunt__dot { width: 16px; height: 16px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 0 1.5px var(--ink); }
+.hunt__keys { font: 700 .82rem var(--mono); color: var(--ink-soft); }
+.hunt__hint, .hunt__result { margin: 0; font: 700 .95rem/28px var(--mono); color: var(--cue); }
+.hunt__result { color: var(--ink); }

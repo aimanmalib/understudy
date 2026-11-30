@@ -1,4 +1,248 @@
-// Find the understudy: the house goes dark and you look for it with the follow-spot.
+// Find the understudy. When the house lights go down between scenes, understudies hide; that is what they do. The
+// visitor sweeps a follow-spot over the dark stage (pointer, finger, or the arrow keys on the follow-spot control in
+// the prompt book), reads warmer or colder in words, and finds it by looking there (click, tap, Enter) or by holding
+// the light on it. Optional, and undone when the round ends: the stage keeps its own lights and the actor its place.
+import { addBeats } from './beats.js';
+import { prefersReducedMotion, fitOnBoard } from './stage-kit.js';
 
-// eslint-disable-next-line no-unused-vars
-export function wireHunt(ctx) {}
+const SPOT = 80; // the follow-spot's radius, in stage units (the stage is 960 × 640)
+const HIT = 62; // how near the middle of the spot must be to the face
+const STEP = 40; // one press of an arrow key (three with Shift)
+const DWELL_MS = 800;
+const SAY_GAP_MS = 1100; // hints reach a screen reader at most this often
+// Where it hides: [name, x, y of its chin, size, the part of the picture drawn in front of it]. Behind the EXIT sign
+// is measured when the round starts: just under the sign, wherever it is, so a click on the face never follows its link.
+const PLACES = [
+  ['easel', 792, 398, 1.25, '#easel'],
+  ['ghostLight', 250, 410, 1.3, '#ghostlight'],
+  ['leftWing', 80, 232, 1.3, 'rect[fill="url(#g-pillar)"]'],
+  ['rightWing', 876, 348, 1.3, 'rect[fill="url(#g-pillar)"]'],
+  ['moon', 186, 236, 1, '#moon-body'],
+  ['trees', 728, 440, 1.15, '.old-set'],
+  ['lip', 430, 612, 1.2, 'rect[y="600"]'],
+  ['seats', 300, 622, 1.2, '#seats'],
+  ['exit', 0, 0, 1.1, '#onair'],
+];
+const LEVELS = [[150, 'hot'], [300, 'warm'], [480, 'cool'], [1e9, 'cold']];
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+addBeats({ huntFound: ['hunt.foundDir', 'hunt.foundLine'], huntGaveUp: ['hunt.gaveUpDir', 'hunt.gaveUpLine'] });
+
+function draw(tag, attrs, ...kids) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  node.append(...kids);
+  return node;
+}
+
+const make = (tag, className, props) => Object.assign(document.createElement(tag), { className, ...props });
+
+export function wireHunt({ i18n, t, sound, state, stage, remember, $ }) {
+  const box = $('play-hunt');
+  const svg = stage?.querySelector('svg');
+  if (!box || !svg) return;
+
+  // ---- The play box in the prompt book. The follow-spot control takes the arrow keys while it has focus
+  // (role=application, so a screen reader lets the keys through); Enter or Space looks where it points.
+  const intro = make('p', 'hunt__text');
+  const startBtn = make('button', 'btn', { type: 'button' });
+  const control = make('div', 'btn', { tabIndex: 0 });
+  const name = make('span', '');
+  const keys = make('span', 'hunt__keys', { textContent: '← ↑ ↓ →' });
+  keys.setAttribute('aria-hidden', 'true');
+  control.append(make('span', 'hunt__dot'), name, keys);
+  control.setAttribute('role', 'application');
+  control.setAttribute('aria-describedby', 'hunt-help');
+  const giveUpBtn = make('button', 'btn btn--quiet', { type: 'button' });
+  const help = make('p', 'hunt__text', { id: 'hunt-help' });
+  const hint = make('p', 'hunt__hint');
+  const result = make('p', 'hunt__result', { tabIndex: -1 });
+  const row = make('div', 'hunt__row');
+  row.append(startBtn, control, giveUpBtn);
+  box.append(intro, row, help, hint, result);
+
+  // ---- The round. On the stage: the dark with a hole for the spot, the ghost light's bulb (it never goes out), the
+  // hint in the air, and the understudy's face peeking out from behind something.
+  let hiding = null; // the face, while a round is on
+  let layer, spot, cue, place, tx, ty, at, dwell, level, near, exitAt, outcome;
+  let last = '';
+  let x = 480;
+  let y = 300;
+  let saidAt = 0;
+  let sayTimer;
+
+  function say(text, now) {
+    clearTimeout(sayTimer);
+    if (now) saidAt = 0;
+    sayTimer = setTimeout(() => {
+      saidAt = Date.now();
+      $('announcer').textContent = text;
+    }, Math.max(0, saidAt + SAY_GAP_MS - Date.now()));
+  }
+
+  function toStage(px, py) {
+    const m = svg.getScreenCTM();
+    const p = m && new DOMPoint(px, py).matrixTransform(m.inverse());
+    return p && [p.x, p.y];
+  }
+
+  // The hiding place nearest the middle of the spot, if the spot is over one: "The spot is behind the easel."
+  function nearest() {
+    let best = '';
+    let bestD = 130;
+    for (const [n, px, py, size] of PLACES) {
+      const d = n === 'exit' ? (exitAt ? Math.hypot(x - exitAt[0], y - exitAt[1]) : 1e9) : Math.hypot(x - px, y - py + 15 * size);
+      if (d < bestD) [best, bestD] = [n, d];
+    }
+    return best;
+  }
+
+  const words = () => t(`hunt.${level}`) + (near ? ` ${t('hunt.looking', { place: t(`hunt.places.${near}`) })}` : '');
+
+  function showHint(announce, before = '') {
+    const text = before + words();
+    hint.textContent = text;
+    cue.textContent = t(`hunt.${level}`);
+    cue.removeAttribute('textLength');
+    fitOnBoard([[cue, 900]]);
+    if (announce) say(text, before);
+  }
+
+  function move(nx, ny, quiet) {
+    if (!hiding) return;
+    x = Math.max(10, Math.min(950, nx));
+    y = Math.max(10, Math.min(630, ny));
+    spot.setAttribute('transform', `translate(${x} ${y})`);
+    const d = Math.hypot(x - tx, y - ty);
+    // Out of the light the understudy is a shade paler than the dark; in it, plain to see.
+    hiding.classList.toggle('is-lit', d < SPOT + 24);
+    const lv = LEVELS.find(([max]) => d <= max)[1];
+    const nr = nearest();
+    if (lv !== level || nr !== near) {
+      level = lv;
+      near = nr;
+      showHint(!quiet);
+    }
+    if (d > HIT) dwell = clearTimeout(dwell);
+    else dwell ||= setTimeout(end, DWELL_MS);
+  }
+
+  function look() {
+    if (!hiding) return;
+    if (Math.hypot(x - tx, y - ty) <= HIT) end();
+    else showHint(true, `${t('hunt.miss')} `);
+  }
+
+  function render() {
+    const on = Boolean(hiding);
+    intro.textContent = t('hunt.intro');
+    startBtn.textContent = t(outcome ? 'hunt.again' : 'hunt.start');
+    name.textContent = t('hunt.spot');
+    control.setAttribute('aria-label', t('hunt.spot'));
+    giveUpBtn.textContent = t('hunt.giveUp');
+    help.textContent = t('hunt.help');
+    intro.hidden = startBtn.hidden = on;
+    control.hidden = giveUpBtn.hidden = help.hidden = hint.hidden = !on;
+    result.hidden = on || !outcome;
+    if (outcome) result.textContent = t(outcome[0] ? 'hunt.revealed' : 'hunt.found', { place: t(`hunt.places.${outcome[1]}`), seconds: outcome[2] });
+    if (on) showHint();
+  }
+
+  function start() {
+    if (hiding || !state.open) return;
+    const sign = $('exit-sign').getBoundingClientRect();
+    const below = sign.width ? toStage(sign.left + sign.width / 2, sign.bottom) : null;
+    exitAt = below && [below[0], below[1] + 18];
+    const fallen = $('moon-body').classList.contains('is-fallen');
+    const open = PLACES.filter(([n]) => n !== last && !(n === 'moon' && fallen) && !(n === 'exit' && !below));
+    let [n, hx, hy, size, before] = open[Math.floor(Math.random() * open.length)];
+    if (n === 'exit') [hx, hy] = [below[0], below[1] + 34];
+    last = place = n;
+    tx = hx;
+    ty = hy - 15 * size;
+    hiding = draw('g', { class: 'hunt-hider', transform: `translate(${hx} ${hy}) scale(${size})` },
+      draw('path', { d: 'M-22-4c0-16 9-26 22-26s22 10 22 26v4h-44z', fill: 'url(#g-ghost)' }),
+      draw('ellipse', { cx: -8, cy: -15, rx: 2.8, ry: 4.4, fill: '#1d1613' }),
+      draw('ellipse', { cx: 8, cy: -15, rx: 2.8, ry: 4.4, fill: '#1d1613' }));
+    svg.querySelector(before).before(hiding);
+    // The dark is one enormous ring around the spot (its inner edge is the edge of the light, crisp like a real
+    // follow-spot's), with a faint rim of light just inside it.
+    spot = draw('g', { fill: 'none' }, draw('circle', { r: SPOT + 1200, stroke: '#030202', 'stroke-opacity': 0.94, 'stroke-width': 2400 }),
+      draw('circle', { r: SPOT - 3, stroke: '#ffe6ad', 'stroke-opacity': 0.3, 'stroke-width': 6 }));
+    cue = draw('text', { class: 'hunt-cue', x: 480, y: 128, 'text-anchor': 'middle' });
+    layer = draw('g', { class: 'hunt-layer' }, spot, draw('circle', { cx: 250, cy: 388, r: 8, fill: '#fff6dc', opacity: 0.6 }), cue);
+    svg.querySelector('.blackout').before(layer);
+    const hadFocus = box.contains(document.activeElement);
+    at = performance.now();
+    level = near = outcome = null;
+    stage.classList.add('is-hunting');
+    move(480, 300, true);
+    render();
+    say(`${t('hunt.dark')} ${words()}`, true);
+    sound.play('rustle');
+    if (hadFocus) control.focus({ preventScroll: true });
+    const r = stage.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  // Found (or given up): the spot settles on the face, the lights come up, and the understudy is back in its costume,
+  // bowing. Everything added for the round is taken away again.
+  function end(gaveUp) {
+    const face = hiding;
+    const done = layer;
+    if (!face) return;
+    clearTimeout(dwell);
+    hiding = dwell = null;
+    outcome = [gaveUp, place, Math.max(1, Math.round((performance.now() - at) / 1000))];
+    spot.setAttribute('transform', `translate(${tx} ${ty})`);
+    face.classList.add('is-lit');
+    cue.textContent = '';
+    done.classList.add('is-up');
+    const still = prefersReducedMotion();
+    setTimeout(() => {
+      done.remove();
+      face.remove();
+      if (hiding) return; // played again before the lights were fully up
+      stage.classList.remove('is-hunting');
+      if (still) return;
+      stage.classList.add('hunt-bow');
+      setTimeout(() => stage.classList.remove('hunt-bow'), 1300);
+    }, still ? 0 : 1100);
+    const hadFocus = box.contains(document.activeElement);
+    render();
+    if (hadFocus) result.focus({ preventScroll: true });
+    if (gaveUp) {
+      remember('huntGaveUp');
+    } else {
+      if (!state.events.includes('huntFound')) state.beatParams = { ...state.beatParams, huntSeconds: outcome[2] };
+      remember('huntFound');
+      sound.play('applause');
+    }
+    say(result.textContent, true);
+  }
+
+  // ---- Wire up: the pointer or a finger on the stage, the keys on the follow-spot control, the buttons.
+  const pointAt = (e) => {
+    const p = hiding && toStage(e.clientX, e.clientY);
+    if (p) move(...p);
+  };
+  svg.addEventListener('pointermove', pointAt);
+  svg.addEventListener('pointerdown', pointAt);
+  svg.addEventListener('click', (e) => {
+    pointAt(e);
+    look();
+  });
+  control.addEventListener('keydown', (e) => {
+    const dir = ARROWS[e.key];
+    const step = STEP * (e.shiftKey ? 3 : 1);
+    if (dir) move(x + dir[0] * step, y + dir[1] * step);
+    else if (e.key === 'Enter' || e.key === ' ') look();
+    else return;
+    e.preventDefault();
+  });
+  control.addEventListener('click', look);
+  startBtn.addEventListener('click', start);
+  giveUpBtn.addEventListener('click', () => end(true));
+  i18n.onChange(render);
+  render();
+}
