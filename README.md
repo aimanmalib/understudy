@@ -74,8 +74,10 @@ way home. The original place invented inside it:
 2. Press **Knock three times** once (in old theatres, three knocks on the stage floor start the show; one press plays
    all three), or click the curtain. The curtain rises, the ON AIR lamp and the microphone's red tally light come on,
    the understudy plays the page you wanted in cardboard, drops the act to tell you what really happened, and points
-   to the stage door. Turn **Sound** on first and the understudy speaks its lines on air, in your browser's own voice,
-   over a little broadcast static.
+   to the stage door. A few seconds later the ghost light starts to flicker, and not at random: it's Morse, the way
+   the station signed off on the night of the last transmission, and a strip of telegraph tape on the stage prints the
+   dots and dashes and pencils in the letters: T-I-C-K-E-T-S, the way out. Turn **Sound** on first and the understudy
+   speaks its lines on air, in your browser's own voice, over a little broadcast static, and you hear the Morse key.
 3. Press **Escape** or **Pull the costume off**: the cardboard falls flat, and there was never a page behind it.
 4. Play with the **lighting desk** in the prompt book: three faders for the house lights, the spotlight and the ghost
    light (keyboard: Tab to a fader, then the arrow keys). Bring the house lights up and look at the seats.
@@ -86,9 +88,6 @@ way home. The original place invented inside it:
 6. Look at the browser tab during the show: it's on air, with a red recording dot. Switch to another tab for a few
    seconds and come back: the understudy was rehearsing someone else's page.
 7. Read the **call board** at the bottom of the prompt book, and pin a note for the next lost visitor.
-8. Watch the ghost light a few seconds after the show: it starts to flicker, and not at random. It's Morse, the way
-   the station signed off on the night of the last transmission, and a strip of telegraph tape on the stage prints the
-   dots and dashes and pencils in the letters: T-I-C-K-E-T-S, the way out. With sound on, you hear the key.
 
 ## How it answers the score sheet
 
