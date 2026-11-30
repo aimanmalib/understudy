@@ -13,6 +13,7 @@ import { createSignal } from './signal.js';
 import { wireTools, canShare } from './stage-tools.js';
 import { wirePlays, showPlays } from './plays.js';
 import { wireExtras } from './stage-extras.js';
+import { typing } from './keys.js';
 import { $, prefersReducedMotion, touch, KNOCK_GAP_MS, RELIGHT_MS, LINE_GAP_MS, SIGNAL_AFTER_MS, NOTE_AFTER_MS, showTime, drawShapes, svgGroup, onAirIcon, fitOnBoard } from './stage-kit.js';
 
 export function startStage({ i18n, memory, sound, data, site }) {
@@ -384,8 +385,8 @@ export function startStage({ i18n, memory, sound, data, site }) {
   $('pull').addEventListener('click', togglePull);
   $('back').addEventListener('click', () => history.back());
   document.addEventListener('keydown', (e) => {
-    // Escape in a text box clears or leaves the box; it doesn't end the show.
-    if (e.key === 'Escape' && state.open && !state.pulled && !/^(input|textarea|select)$/i.test(e.target?.tagName || '')) togglePull();
+    // Escape in a text box clears or leaves the box; it doesn't end the show. From a fader or a check box it does.
+    if (e.key === 'Escape' && state.open && !state.pulled && !typing(e.target)) togglePull();
   });
   // Pointer shortcuts on the picture; every one of them also has a real button in the prompt book.
   $('ghostlight').addEventListener('click', lightsOut);

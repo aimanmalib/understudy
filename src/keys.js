@@ -21,7 +21,7 @@ const ROWS = [
 
 // Inputs that take no typed text: letters pressed on them are the page's, not the field's.
 const NO_TEXT = new Set(['range', 'checkbox', 'radio', 'button', 'submit', 'reset', 'color', 'file', 'image']);
-const typing = (el) => {
+export const typing = (el) => {
   if (el?.closest?.('textarea, select, [contenteditable]:not([contenteditable="false"]), [role="application"]')) return true;
   const input = el?.closest?.('input');
   return Boolean(input && !NO_TEXT.has(input.type));

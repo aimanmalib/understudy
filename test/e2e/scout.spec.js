@@ -131,6 +131,8 @@ test('keys: before the show K begins it; the letters still work from a check box
   await page.locator('#fader-house').focus();
   await page.keyboard.press('p');
   await expect(page.locator('#motion')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape'); // from a fader, Escape still pulls the costume off
+  await expect(page.locator('#stage')).toHaveClass(/is-pulled/);
   await page.keyboard.press('?');
   await expect(list).toContainText('Knock three times: already done, the show is on');
   expect(problems).toEqual([]);
